@@ -17,7 +17,7 @@ const STORE_SRAM = 'sram';
 const STORE_SLOTS = 'slots';
 const STORE_SETTINGS = 'settings';
 
-export const CURRENT_SETTINGS_VERSION = 2;
+export const CURRENT_SETTINGS_VERSION = 3;
 
 export function getDefaultSettings(): UserSettings {
   const hasWindow = typeof window !== 'undefined';
@@ -30,17 +30,18 @@ export function getDefaultSettings(): UserSettings {
   const mobile = coarse || !wideScreen;
   return {
     settingsVersion: CURRENT_SETTINGS_VERSION,
-    core: 'desmume',
+    // desmume2015 es un 30-60% más rápido en WebAssembly que desmume y mantiene Español nativo sin BIOS
+    core: 'desmume2015',
     // Vertical en móvil: dos pantallas limpias apiladas; horizontal/PC: dos pantallas limpias lado a lado (cero duplicados)
     layout: mobile && portrait ? 'top/bottom' : 'left/right',
     pointerType: 'touch',
     micMode: 'internal',
-    // 2x HD por defecto (512x384) + shader 2xScaleHQ para imagen nítida sin pixelado feo
-    internalResolution: '512x384',
+    // 1x CPU (4x más rápido en WASM) + suavizado GPU 2xScaleHQ (0% coste de CPU, sin píxeles gordos)
+    internalResolution: '256x192',
     shader: '2xScaleHQ.glslp',
     volume: 0.85,
     muted: false,
-    autoSaveIntervalSec: 15,
+    autoSaveIntervalSec: 30,
     showHudHints: !mobile,
     touchControls: 'auto',
     padStyle: 'joystick',
@@ -48,6 +49,7 @@ export function getDefaultSettings(): UserSettings {
     controlsOpacity: 0.82,
     haptics: true,
     frameskip: '0',
+    useThreads: true,
   };
 }
 

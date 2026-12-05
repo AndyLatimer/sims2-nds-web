@@ -61,44 +61,53 @@ export function SettingsDrawer({
           <section className="section-card">
             <h3 className="section-title">
               <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <Sparkles size={15} color="#4ade80" /> Calidad Gráfica (Nubia / HD)
+                <Sparkles size={15} color="#4ade80" /> Rendimiento y Calidad
               </span>
+              {typeof window !== 'undefined' && typeof window.SharedArrayBuffer === 'function' ? (
+                <span className="badge badge-es">
+                  Multi-hilo ({Math.min(4, Math.max(2, navigator.hardwareConcurrency || 2))} núcleos)
+                </span>
+              ) : (
+                <span className="badge badge-warn">1 hilo</span>
+              )}
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
               <button
                 type="button"
                 className={`btn btn-xs ${
-                  settings.internalResolution === '768x576' && settings.shader === '4xScaleHQ.glslp'
+                  settings.core === 'desmume2015' && settings.internalResolution === '256x192'
                     ? 'btn-primary'
                     : ''
                 }`}
                 onClick={() =>
                   onUpdateSettings(
                     {
-                      internalResolution: '768x576',
-                      shader: '4xScaleHQ.glslp',
+                      core: 'desmume2015',
+                      internalResolution: '256x192',
+                      shader: '2xScaleHQ.glslp',
                       frameskip: '0',
+                      useThreads: true,
                     },
                     true,
                   )
                 }
               >
-                Ultra 3x
+                Turbo 60 FPS
               </button>
               <button
                 type="button"
                 className={`btn btn-xs ${
-                  settings.internalResolution === '512x384' && settings.shader === '2xScaleHQ.glslp'
-                    ? 'btn-primary'
-                    : ''
+                  settings.internalResolution === '512x384' ? 'btn-primary' : ''
                 }`}
                 onClick={() =>
                   onUpdateSettings(
                     {
+                      core: 'desmume2015',
                       internalResolution: '512x384',
-                      shader: '2xScaleHQ.glslp',
+                      shader: 'bicubic',
                       frameskip: '0',
+                      useThreads: true,
                     },
                     true,
                   )
@@ -109,28 +118,28 @@ export function SettingsDrawer({
               <button
                 type="button"
                 className={`btn btn-xs ${
-                  settings.internalResolution === '256x192' && settings.shader === 'bicubic'
-                    ? 'btn-primary'
-                    : ''
+                  settings.internalResolution === '768x576' ? 'btn-primary' : ''
                 }`}
                 onClick={() =>
                   onUpdateSettings(
                     {
-                      internalResolution: '256x192',
-                      shader: 'bicubic',
+                      core: 'desmume',
+                      internalResolution: '768x576',
+                      shader: '2xScaleHQ.glslp',
                       frameskip: '0',
+                      useThreads: true,
                     },
                     true,
                   )
                 }
               >
-                Fluido
+                Ultra 3x
               </button>
             </div>
 
-            {settings.core === 'desmume' && (
+            {settings.core !== 'melonds' && (
               <div className="field-group">
-                <label htmlFor="res-select">Resolución interna 3D</label>
+                <label htmlFor="res-select">Resolución interna 3D (CPU)</label>
                 <select
                   id="res-select"
                   className="select-input"
@@ -142,16 +151,16 @@ export function SettingsDrawer({
                     )
                   }
                 >
-                  <option value="256x192">1x Nativa (256×192)</option>
-                  <option value="512x384">2x HD (512×384 · Recomendado)</option>
-                  <option value="768x576">3x Full HD (768×576 · Nubia / PC potente)</option>
-                  <option value="1024x768">4x Ultra (1024×768 · Máxima nitidez)</option>
+                  <option value="256x192">1x Nativa + Suavizado GPU (Máximo rendimiento)</option>
+                  <option value="512x384">2x HD (512×384 · Más nítido, exige más CPU)</option>
+                  <option value="768x576">3x Full HD (768×576 · PC / Nubia potente)</option>
+                  <option value="1024x768">4x Ultra (1024×768 · Solo PC rápido)</option>
                 </select>
               </div>
             )}
 
             <div className="field-group">
-              <label htmlFor="shader-select">Filtro de suavizado (al instante)</label>
+              <label htmlFor="shader-select">Filtro GPU (suaviza sin gastar CPU)</label>
               <select
                 id="shader-select"
                 className="select-input"
@@ -160,13 +169,40 @@ export function SettingsDrawer({
                   onUpdateSettings({ shader: e.target.value as VideoShader }, false)
                 }
               >
-                <option value="2xScaleHQ.glslp">Suavizado HD 2x (Recomendado · Sin pixelado)</option>
-                <option value="4xScaleHQ.glslp">Ultra Suavizado 4x (Nubia / PC)</option>
-                <option value="sabr">SABR (Bordes limpios estilo vector)</option>
-                <option value="bicubic">Bicúbico suave (Natural y rápido)</option>
-                <option value="disabled">Píxel original (Retro sin filtro)</option>
+                <option value="2xScaleHQ.glslp">Suavizado HD 2x (Recomendado · Rápido)</option>
+                <option value="bicubic">Bicúbico suave (El más ligero en GPU)</option>
+                <option value="4xScaleHQ.glslp">Ultra Suavizado 4x</option>
+                <option value="sabr">SABR (Bordes limpios)</option>
+                <option value="disabled">Sin filtro (Píxel retro)</option>
               </select>
             </div>
+
+            {settings.core !== 'melonds' && (
+              <div className="field-group">
+                <label htmlFor="frameskip-top">Salto de fotogramas (si notas tirones)</label>
+                <select
+                  id="frameskip-top"
+                  className="select-input"
+                  value={settings.frameskip}
+                  onChange={(e) =>
+                    onUpdateSettings({ frameskip: e.target.value as Frameskip }, true)
+                  }
+                >
+                  <option value="0">0 · 60 FPS completos</option>
+                  <option value="1">1 · Fluidez extra en escenas 3D</option>
+                  <option value="2">2 · Ahorro máximo de CPU</option>
+                </select>
+              </div>
+            )}
+
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={settings.useThreads}
+                onChange={(e) => onUpdateSettings({ useThreads: e.target.checked }, true)}
+              />
+              Activar multihilo WebAssembly (acelera el 3D)
+            </label>
           </section>
 
           <section className="section-card">
@@ -186,8 +222,11 @@ export function SettingsDrawer({
                   onUpdateSettings({ core: e.target.value as EmulatorCore }, true)
                 }
               >
+                <option value="desmume2015">
+                  DeSmuME 2015 Turbo (Recomendado · Más rápido + Español)
+                </option>
                 <option value="desmume">
-                  DeSmuME (Recomendado · Español automático + HD)
+                  DeSmuME Moderno (Mayor precisión · Más pesado)
                 </option>
                 <option value="melonds">
                   melonDS (Opcional · Requiere firmware.bin para Español)
@@ -374,24 +413,6 @@ export function SettingsDrawer({
               />
               Vibración al pulsar (Android)
             </label>
-
-            {settings.core === 'desmume' && (
-              <div className="field-group">
-                <label htmlFor="frameskip">Rendimiento (salto de fotogramas)</label>
-                <select
-                  id="frameskip"
-                  className="select-input"
-                  value={settings.frameskip}
-                  onChange={(e) =>
-                    onUpdateSettings({ frameskip: e.target.value as Frameskip }, true)
-                  }
-                >
-                  <option value="0">0 · Máxima calidad (PC)</option>
-                  <option value="1">1 · Equilibrado (recomendado en móvil)</option>
-                  <option value="2">2 · Móviles poco potentes</option>
-                </select>
-              </div>
-            )}
           </section>
 
           {settings.core === 'melonds' && (

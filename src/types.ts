@@ -1,4 +1,4 @@
-export type EmulatorCore = 'desmume' | 'melonds';
+export type EmulatorCore = 'desmume2015' | 'desmume' | 'melonds';
 
 export type ScreenLayout =
   | 'top only'
@@ -112,6 +112,7 @@ export interface UserSettings {
   controlsOpacity: number;
   haptics: boolean;
   frameskip: Frameskip;
+  useThreads: boolean;
 }
 
 export interface LocalRomSummary {
@@ -154,6 +155,7 @@ export interface BootPayload {
   muted: boolean;
   autoSaveIntervalSec: number;
   frameskip: Frameskip;
+  useThreads: boolean;
   touchDevice: boolean;
   initialSram?: Uint8Array;
   hotSwapState?: Uint8Array;

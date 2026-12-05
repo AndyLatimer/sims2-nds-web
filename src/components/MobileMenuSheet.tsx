@@ -102,24 +102,24 @@ export function MobileMenuSheet({
           })}
         </div>
 
-        <div className="sheet-section-label">Calidad gráfica (Nubia / HD)</div>
+        <div className="sheet-section-label">Rendimiento y Gráficos</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
           <button
             type="button"
             className={`sheet-tile compact-tile ${
-              internalResolution === '256x192' && shader === 'bicubic' ? 'active' : ''
+              internalResolution === '256x192' && shader === '2xScaleHQ.glslp' ? 'active' : ''
             }`}
-            onClick={run(() => onApplyGraphicsPreset('256x192', 'bicubic'))}
+            onClick={run(() => onApplyGraphicsPreset('256x192', '2xScaleHQ.glslp'))}
           >
             <Sparkles size={16} />
-            <span>Fluido 1x</span>
+            <span>Turbo 60 FPS</span>
           </button>
           <button
             type="button"
             className={`sheet-tile compact-tile ${
-              internalResolution === '512x384' && shader === '2xScaleHQ.glslp' ? 'active' : ''
+              internalResolution === '512x384' ? 'active' : ''
             }`}
-            onClick={run(() => onApplyGraphicsPreset('512x384', '2xScaleHQ.glslp'))}
+            onClick={run(() => onApplyGraphicsPreset('512x384', 'bicubic'))}
           >
             <Sparkles size={16} />
             <span>HD 2x</span>
@@ -127,12 +127,12 @@ export function MobileMenuSheet({
           <button
             type="button"
             className={`sheet-tile compact-tile ${
-              internalResolution === '768x576' && shader === '4xScaleHQ.glslp' ? 'active' : ''
+              internalResolution === '768x576' ? 'active' : ''
             }`}
-            onClick={run(() => onApplyGraphicsPreset('768x576', '4xScaleHQ.glslp'))}
+            onClick={run(() => onApplyGraphicsPreset('768x576', '2xScaleHQ.glslp'))}
           >
             <Sparkles size={16} />
-            <span>Nubia 3x</span>
+            <span>Ultra 3x</span>
           </button>
         </div>
 

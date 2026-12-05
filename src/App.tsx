@@ -836,7 +836,16 @@ export function App() {
             onClose={() => setMenuOpen(false)}
             onChangeLayout={handleChangeLayout}
             onApplyGraphicsPreset={(res, shader) =>
-              handleUpdateSettings({ internalResolution: res, shader, frameskip: '0' }, true)
+              handleUpdateSettings(
+                {
+                  core: res === '768x576' ? 'desmume' : 'desmume2015',
+                  internalResolution: res,
+                  shader,
+                  frameskip: '0',
+                  useThreads: true,
+                },
+                true,
+              )
             }
             onTogglePadStyle={() =>
               handleUpdateSettings(

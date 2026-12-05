@@ -12,9 +12,17 @@ export default defineConfig({
     port: 5173,
     // Escucha en la red local para poder jugar desde el móvil (mismo Wi‑Fi)
     host: true,
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp',
+    },
   },
   preview: {
     port: 4173,
     host: true,
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp',
+    },
   },
 });

@@ -99,7 +99,8 @@
               }
             }
           };
-          new MutationObserver(fixCursorAttrs).observe(document.documentElement, {
+          window.__simsCursorObserver = new MutationObserver(fixCursorAttrs);
+          window.__simsCursorObserver.observe(document.documentElement, {
             subtree: true,
             attributes: true,
             attributeFilter: ['style'],
@@ -429,7 +430,7 @@
           });
 
           window.EJS_player = '#game';
-          window.EJS_core = payload.core || 'desmume';
+          window.EJS_core = payload.core || 'desmume2015';
           window.EJS_gameUrl = romFile;
           window.EJS_gameName = payload.gameName || 'Los Sims 2';
           window.EJS_gameID = payload.gameId || 2026;
@@ -437,7 +438,8 @@
           window.EJS_language = 'es-ES';
           window.EJS_startOnLoaded = true;
           window.EJS_color = '#22c55e';
-          window.EJS_threads = false;
+          const canThread = typeof window.SharedArrayBuffer === 'function';
+          window.EJS_threads = Boolean(payload.useThreads !== false && canThread);
           // Evita que EmulatorJS sobrescriba nuestros ajustes HD / vista limpia con su caché localStorage
           window.EJS_disableLocalStorage = true;
           if (payload.touchDevice) {
@@ -469,15 +471,19 @@
             }
           }
 
-          const saveSec = Math.max(5, Number(payload.autoSaveIntervalSec) || 15);
+          const saveSec = Math.max(10, Number(payload.autoSaveIntervalSec) || 30);
           const activeShader = payload.shader || '2xScaleHQ.glslp';
-          const res = payload.internalResolution || '512x384';
+          const res = payload.internalResolution || '256x192';
+          const cpuThreads = window.EJS_threads
+            ? String(Math.min(4, Math.max(2, navigator.hardwareConcurrency || 2)))
+            : '1';
           if (window.EJS_core === 'melonds') {
             window.EJS_defaultOptions = {
               melonds_screen_layout: mapMelondsLayout(payload.layout),
               melonds_touch_mode: payload.pointerType === 'mouse' ? 'Mouse' : 'Touch',
               melonds_mic_input: payload.micMode === 'silent' ? 'None' : 'Blow Noise',
               melonds_use_fw_settings: 'enabled',
+              melonds_threaded_renderer: window.EJS_threads ? 'enabled' : 'disabled',
               shader: activeShader,
               lockMouse: 'disabled',
               'save-state-location': 'keep in browser',
@@ -485,17 +491,23 @@
               'virtual-gamepad': 'disabled',
             };
           } else {
+            // Tanto desmume2015 como desmume comparten prefijo desmume_*
             window.EJS_defaultOptions = {
               desmume_firmware_language: 'Spanish',
               desmume_screens_layout: payload.layout || 'left/right',
               desmume_pointer_type: payload.pointerType || 'touch',
               desmume_mic_mode: payload.micMode === 'silent' ? 'none' : 'internal',
+              desmume_num_cores: cpuThreads,
+              desmume_cpu_mode: 'jit',
+              desmume_advanced_timing: 'disabled',
               desmume_internal_resolution: res,
-              desmume_gfx_highres_interpolate_color: 'enabled',
-              desmume_gfx_texture_smoothing: 'enabled',
-              desmume_gfx_multisampling: res === '256x192' ? 'disabled' : '2',
-              desmume_gfx_txthack: 'enabled',
-              desmume_gfx_edgemark: 'enabled',
+              desmume_gfx_highres_interpolate_color: res === '256x192' ? 'disabled' : 'enabled',
+              desmume_gfx_texture_smoothing: 'disabled',
+              desmume_gfx_multisampling: 'disabled',
+              desmume_gfx_txthack: 'disabled',
+              desmume_gfx_edgemark: 'disabled',
+              desmume_gfx_linehack: 'disabled',
+              desmume_spu_interpolation: 'Linear',
               desmume_hybrid_layout_scale: '3',
               // 'disabled' evita duplicar la pantalla principal en el lateral derecho
               desmume_hybrid_showboth_screens: 'disabled',
@@ -610,7 +622,23 @@
             if (autoSaveTimer) clearInterval(autoSaveTimer);
             autoSaveTimer = setInterval(pushSramIfChanged, saveSec * 1000);
 
-            postToParent({ type: 'GAME_STARTED' });
+            // Reduce el MutationObserver del cursor al canvas únicamente para cero sobrecarga en juego
+            try {
+              const canvas = document.querySelector('#game canvas');
+              if (window.__simsCursorObserver && canvas) {
+                window.__simsCursorObserver.disconnect();
+                canvas.style.setProperty('cursor', 'pointer', 'important');
+                window.__simsCursorObserver.observe(canvas, {
+                  attributes: true,
+                  attributeFilter: ['style'],
+                });
+              }
+            } catch {}
+
+            postToParent({
+              type: 'GAME_STARTED',
+              threaded: Boolean(window.EJS_threads),
+            });
           };
 
           window.EJS_onSaveSave = function () {

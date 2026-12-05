@@ -252,6 +252,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
               muted: cur.settings.muted,
               autoSaveIntervalSec: cur.settings.autoSaveIntervalSec,
               frameskip: cur.settings.frameskip,
+              useThreads: cur.settings.useThreads,
               touchDevice: cur.touchDevice,
               initialSram: sramCopy,
               hotSwapState: hotSwapCopy,
@@ -372,7 +373,14 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                   ? bootStatus
                   : (
                     <>
-                      Cargando núcleo <strong>{settings.core === 'desmume' ? 'DeSmuME' : 'melonDS'}</strong>{' '}
+                      Cargando núcleo{' '}
+                      <strong>
+                        {settings.core === 'desmume2015'
+                          ? 'DeSmuME 2015 Turbo'
+                          : settings.core === 'desmume'
+                            ? 'DeSmuME'
+                            : 'melonDS'}
+                      </strong>{' '}
                       y restaurando tu partida persistente.
                     </>
                   )}
