@@ -439,7 +439,7 @@
           window.EJS_startOnLoaded = true;
           window.EJS_color = '#22c55e';
           const canThread = typeof window.SharedArrayBuffer === 'function';
-          window.EJS_threads = Boolean(payload.useThreads !== false && canThread);
+          window.EJS_threads = Boolean(payload.useThreads === true && canThread);
           // Evita que EmulatorJS sobrescriba nuestros ajustes HD / vista limpia con su caché localStorage
           window.EJS_disableLocalStorage = true;
           if (payload.touchDevice) {
@@ -472,11 +472,11 @@
           }
 
           const saveSec = Math.max(10, Number(payload.autoSaveIntervalSec) || 30);
-          const activeShader = payload.shader || '2xScaleHQ.glslp';
+          const activeShader = payload.shader || 'bicubic';
           const res = payload.internalResolution || '256x192';
-          const cpuThreads = window.EJS_threads
-            ? String(Math.min(4, Math.max(2, navigator.hardwareConcurrency || 2)))
-            : '1';
+          const vsyncVal = payload.vsync ? 'enabled' : 'disabled';
+          const fpsVal = payload.showFps ? 'show' : 'hide';
+          const cpuThreads = window.EJS_threads ? '2' : '1';
           if (window.EJS_core === 'melonds') {
             window.EJS_defaultOptions = {
               melonds_screen_layout: mapMelondsLayout(payload.layout),
@@ -485,6 +485,8 @@
               melonds_use_fw_settings: 'enabled',
               melonds_threaded_renderer: window.EJS_threads ? 'enabled' : 'disabled',
               shader: activeShader,
+              vsync: vsyncVal,
+              fps: fpsVal,
               lockMouse: 'disabled',
               'save-state-location': 'keep in browser',
               'save-save-interval': String(saveSec),
@@ -507,13 +509,15 @@
               desmume_gfx_txthack: 'disabled',
               desmume_gfx_edgemark: 'disabled',
               desmume_gfx_linehack: 'disabled',
-              desmume_spu_interpolation: 'Linear',
+              desmume_spu_interpolation: 'None',
               desmume_hybrid_layout_scale: '3',
               // 'disabled' evita duplicar la pantalla principal en el lateral derecho
               desmume_hybrid_showboth_screens: 'disabled',
               desmume_screens_gap: '0',
-              desmume_frameskip: String(payload.frameskip || '0'),
+              desmume_frameskip: String(payload.frameskip ?? '1'),
               shader: activeShader,
+              vsync: vsyncVal,
+              fps: fpsVal,
               lockMouse: 'disabled',
               'save-state-location': 'keep in browser',
               'save-save-interval': String(saveSec),
@@ -586,6 +590,11 @@
               emu.enableMouseLock = false;
               if (typeof emu.menuOptionChanged === 'function') {
                 try { emu.menuOptionChanged('lockMouse', 'disabled'); } catch {}
+                try { emu.menuOptionChanged('vsync', vsyncVal); } catch {}
+                try { emu.menuOptionChanged('fps', fpsVal); } catch {}
+                if (window.EJS_core !== 'melonds') {
+                  try { emu.menuOptionChanged('desmume_frameskip', String(payload.frameskip ?? '1')); } catch {}
+                }
               }
             }
             if (document.pointerLockElement && document.exitPointerLock) {

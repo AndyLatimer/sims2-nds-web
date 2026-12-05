@@ -252,6 +252,8 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
               muted: cur.settings.muted,
               autoSaveIntervalSec: cur.settings.autoSaveIntervalSec,
               frameskip: cur.settings.frameskip,
+              vsync: cur.settings.vsync,
+              showFps: cur.settings.showFps,
               useThreads: cur.settings.useThreads,
               touchDevice: cur.touchDevice,
               initialSram: sramCopy,

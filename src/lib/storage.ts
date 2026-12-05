@@ -17,7 +17,7 @@ const STORE_SRAM = 'sram';
 const STORE_SLOTS = 'slots';
 const STORE_SETTINGS = 'settings';
 
-export const CURRENT_SETTINGS_VERSION = 3;
+export const CURRENT_SETTINGS_VERSION = 4;
 
 export function getDefaultSettings(): UserSettings {
   const hasWindow = typeof window !== 'undefined';
@@ -30,15 +30,15 @@ export function getDefaultSettings(): UserSettings {
   const mobile = coarse || !wideScreen;
   return {
     settingsVersion: CURRENT_SETTINGS_VERSION,
-    // desmume2015 es un 30-60% más rápido en WebAssembly que desmume y mantiene Español nativo sin BIOS
+    // desmume2015 es el núcleo NDS más rápido en WebAssembly y mantiene Español automático sin BIOS
     core: 'desmume2015',
     // Vertical en móvil: dos pantallas limpias apiladas; horizontal/PC: dos pantallas limpias lado a lado (cero duplicados)
     layout: mobile && portrait ? 'top/bottom' : 'left/right',
     pointerType: 'touch',
     micMode: 'internal',
-    // 1x CPU (4x más rápido en WASM) + suavizado GPU 2xScaleHQ (0% coste de CPU, sin píxeles gordos)
+    // 1x CPU + filtro bicúbico ligero + frameskip 1 + VSync off = velocidad real 100% y música fluida
     internalResolution: '256x192',
-    shader: '2xScaleHQ.glslp',
+    shader: 'bicubic',
     volume: 0.85,
     muted: false,
     autoSaveIntervalSec: 30,
@@ -48,8 +48,13 @@ export function getDefaultSettings(): UserSettings {
     controlsScale: 'm',
     controlsOpacity: 0.82,
     haptics: true,
-    frameskip: '0',
-    useThreads: true,
+    // Frameskip 1 recorta a la mitad el coste 3D por software y mantiene el audio al 100% de velocidad
+    frameskip: '1',
+    // VSync desactivado evita caídas a 30 FPS / audio lento en pantallas de 120Hz/144Hz (Nubia y PC)
+    vsync: false,
+    showFps: false,
+    // En WASM sin JIT, 1 hilo suele evitar overhead de Atomics/workers; activable en Ajustes para probar
+    useThreads: false,
   };
 }
 

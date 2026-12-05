@@ -63,12 +63,12 @@ export function SettingsDrawer({
               <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                 <Sparkles size={15} color="#4ade80" /> Rendimiento y Calidad
               </span>
-              {typeof window !== 'undefined' && typeof window.SharedArrayBuffer === 'function' ? (
-                <span className="badge badge-es">
-                  Multi-hilo ({Math.min(4, Math.max(2, navigator.hardwareConcurrency || 2))} núcleos)
-                </span>
+              {settings.useThreads &&
+              typeof window !== 'undefined' &&
+              typeof window.SharedArrayBuffer === 'function' ? (
+                <span className="badge badge-es">Multi-hilo activo</span>
               ) : (
-                <span className="badge badge-warn">1 hilo</span>
+                <span className="badge badge-sync">1 hilo · Frameskip {settings.frameskip}</span>
               )}
             </h3>
 
@@ -76,7 +76,7 @@ export function SettingsDrawer({
               <button
                 type="button"
                 className={`btn btn-xs ${
-                  settings.core === 'desmume2015' && settings.internalResolution === '256x192'
+                  settings.frameskip === '2' && settings.internalResolution === '256x192'
                     ? 'btn-primary'
                     : ''
                 }`}
@@ -85,15 +85,37 @@ export function SettingsDrawer({
                     {
                       core: 'desmume2015',
                       internalResolution: '256x192',
-                      shader: '2xScaleHQ.glslp',
-                      frameskip: '0',
-                      useThreads: true,
+                      shader: 'disabled',
+                      frameskip: '2',
+                      vsync: false,
                     },
-                    true,
+                    settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
                   )
                 }
               >
-                Turbo 60 FPS
+                Ultra Rápido
+              </button>
+              <button
+                type="button"
+                className={`btn btn-xs ${
+                  settings.frameskip === '1' && settings.internalResolution === '256x192'
+                    ? 'btn-primary'
+                    : ''
+                }`}
+                onClick={() =>
+                  onUpdateSettings(
+                    {
+                      core: 'desmume2015',
+                      internalResolution: '256x192',
+                      shader: 'bicubic',
+                      frameskip: '1',
+                      vsync: false,
+                    },
+                    settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                  )
+                }
+              >
+                Fluido 100%
               </button>
               <button
                 type="button"
@@ -105,9 +127,9 @@ export function SettingsDrawer({
                     {
                       core: 'desmume2015',
                       internalResolution: '512x384',
-                      shader: 'bicubic',
-                      frameskip: '0',
-                      useThreads: true,
+                      shader: '2xScaleHQ.glslp',
+                      frameskip: '1',
+                      vsync: false,
                     },
                     true,
                   )
@@ -115,26 +137,45 @@ export function SettingsDrawer({
               >
                 HD 2x
               </button>
-              <button
-                type="button"
-                className={`btn btn-xs ${
-                  settings.internalResolution === '768x576' ? 'btn-primary' : ''
-                }`}
-                onClick={() =>
-                  onUpdateSettings(
-                    {
-                      core: 'desmume',
-                      internalResolution: '768x576',
-                      shader: '2xScaleHQ.glslp',
-                      frameskip: '0',
-                      useThreads: true,
-                    },
-                    true,
-                  )
+            </div>
+
+            {settings.core !== 'melonds' && (
+              <div className="field-group">
+                <label htmlFor="frameskip-top">
+                  Salto de fotogramas (al instante · arregla música lenta)
+                </label>
+                <select
+                  id="frameskip-top"
+                  className="select-input"
+                  value={settings.frameskip}
+                  onChange={(e) =>
+                    onUpdateSettings({ frameskip: e.target.value as Frameskip }, false)
+                  }
+                >
+                  <option value="0">0 · Sin salto (solo PC muy rápido)</option>
+                  <option value="1">1 · Recomendado (música al 100% y fluido)</option>
+                  <option value="2">2 · Máxima velocidad (móvil / navegador lento)</option>
+                  <option value="3">3 · Extremo (si sigue yendo lento)</option>
+                </select>
+              </div>
+            )}
+
+            <div className="field-group">
+              <label htmlFor="shader-select">Filtro GPU (al instante)</label>
+              <select
+                id="shader-select"
+                className="select-input"
+                value={settings.shader}
+                onChange={(e) =>
+                  onUpdateSettings({ shader: e.target.value as VideoShader }, false)
                 }
               >
-                Ultra 3x
-              </button>
+                <option value="bicubic">Bicúbico suave (Recomendado · Ultra ligero)</option>
+                <option value="disabled">Sin filtro (0% GPU · Máxima velocidad)</option>
+                <option value="2xScaleHQ.glslp">Suavizado HD 2x (Más pesado en GPU)</option>
+                <option value="4xScaleHQ.glslp">Ultra Suavizado 4x</option>
+                <option value="sabr">SABR (Bordes limpios)</option>
+              </select>
             </div>
 
             {settings.core !== 'melonds' && (
@@ -151,46 +192,10 @@ export function SettingsDrawer({
                     )
                   }
                 >
-                  <option value="256x192">1x Nativa + Suavizado GPU (Máximo rendimiento)</option>
-                  <option value="512x384">2x HD (512×384 · Más nítido, exige más CPU)</option>
-                  <option value="768x576">3x Full HD (768×576 · PC / Nubia potente)</option>
-                  <option value="1024x768">4x Ultra (1024×768 · Solo PC rápido)</option>
-                </select>
-              </div>
-            )}
-
-            <div className="field-group">
-              <label htmlFor="shader-select">Filtro GPU (suaviza sin gastar CPU)</label>
-              <select
-                id="shader-select"
-                className="select-input"
-                value={settings.shader}
-                onChange={(e) =>
-                  onUpdateSettings({ shader: e.target.value as VideoShader }, false)
-                }
-              >
-                <option value="2xScaleHQ.glslp">Suavizado HD 2x (Recomendado · Rápido)</option>
-                <option value="bicubic">Bicúbico suave (El más ligero en GPU)</option>
-                <option value="4xScaleHQ.glslp">Ultra Suavizado 4x</option>
-                <option value="sabr">SABR (Bordes limpios)</option>
-                <option value="disabled">Sin filtro (Píxel retro)</option>
-              </select>
-            </div>
-
-            {settings.core !== 'melonds' && (
-              <div className="field-group">
-                <label htmlFor="frameskip-top">Salto de fotogramas (si notas tirones)</label>
-                <select
-                  id="frameskip-top"
-                  className="select-input"
-                  value={settings.frameskip}
-                  onChange={(e) =>
-                    onUpdateSettings({ frameskip: e.target.value as Frameskip }, true)
-                  }
-                >
-                  <option value="0">0 · 60 FPS completos</option>
-                  <option value="1">1 · Fluidez extra en escenas 3D</option>
-                  <option value="2">2 · Ahorro máximo de CPU</option>
+                  <option value="256x192">1x Nativa (Recomendado · 4× más rápido)</option>
+                  <option value="512x384">2x HD (512×384 · Más nítido, exige mucha CPU)</option>
+                  <option value="768x576">3x Full HD (768×576 · Solo PC muy potente)</option>
+                  <option value="1024x768">4x Ultra (1024×768)</option>
                 </select>
               </div>
             )}
@@ -198,10 +203,28 @@ export function SettingsDrawer({
             <label className="check-row">
               <input
                 type="checkbox"
+                checked={!settings.vsync}
+                onChange={(e) => onUpdateSettings({ vsync: !e.target.checked }, false)}
+              />
+              Desactivar VSync (evita bloqueo a 30 FPS en pantallas 120/144 Hz)
+            </label>
+
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={settings.showFps}
+                onChange={(e) => onUpdateSettings({ showFps: e.target.checked }, false)}
+              />
+              Mostrar contador de FPS en pantalla
+            </label>
+
+            <label className="check-row">
+              <input
+                type="checkbox"
                 checked={settings.useThreads}
                 onChange={(e) => onUpdateSettings({ useThreads: e.target.checked }, true)}
               />
-              Activar multihilo WebAssembly (acelera el 3D)
+              Probar modo multihilo WASM (experimental)
             </label>
           </section>
 

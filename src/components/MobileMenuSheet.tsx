@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type {
+  Frameskip,
   InternalResolution,
   ScreenLayout,
   TouchPadStyle,
@@ -22,6 +23,7 @@ interface MobileMenuSheetProps {
   layout: ScreenLayout;
   internalResolution: InternalResolution;
   shader: VideoShader;
+  frameskip: Frameskip;
   padStyle: TouchPadStyle;
   emulatorReady: boolean;
   touchControlsVisible: boolean;
@@ -31,7 +33,7 @@ interface MobileMenuSheetProps {
   standalone: boolean;
   onClose: () => void;
   onChangeLayout: (layout: ScreenLayout) => void;
-  onApplyGraphicsPreset: (res: InternalResolution, shader: VideoShader) => void;
+  onApplySpeedMode: (mode: 'ultra' | 'balanced' | 'hd') => void;
   onTogglePadStyle: () => void;
   onFlushSram: () => void;
   onOpenSaves: () => void;
@@ -47,6 +49,7 @@ export function MobileMenuSheet({
   layout,
   internalResolution,
   shader,
+  frameskip,
   padStyle,
   emulatorReady,
   touchControlsVisible,
@@ -56,7 +59,7 @@ export function MobileMenuSheet({
   standalone,
   onClose,
   onChangeLayout,
-  onApplyGraphicsPreset,
+  onApplySpeedMode,
   onTogglePadStyle,
   onFlushSram,
   onOpenSaves,
@@ -102,37 +105,39 @@ export function MobileMenuSheet({
           })}
         </div>
 
-        <div className="sheet-section-label">Rendimiento y Gráficos</div>
+        <div className="sheet-section-label">Velocidad y Gráficos (al instante)</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
           <button
             type="button"
             className={`sheet-tile compact-tile ${
-              internalResolution === '256x192' && shader === '2xScaleHQ.glslp' ? 'active' : ''
+              frameskip === '2' && internalResolution === '256x192' ? 'active' : ''
             }`}
-            onClick={run(() => onApplyGraphicsPreset('256x192', '2xScaleHQ.glslp'))}
+            onClick={run(() => onApplySpeedMode('ultra'))}
           >
             <Sparkles size={16} />
-            <span>Turbo 60 FPS</span>
+            <span>Ultra Rápido</span>
+          </button>
+          <button
+            type="button"
+            className={`sheet-tile compact-tile ${
+              frameskip === '1' && internalResolution === '256x192' && shader === 'bicubic'
+                ? 'active'
+                : ''
+            }`}
+            onClick={run(() => onApplySpeedMode('balanced'))}
+          >
+            <Sparkles size={16} />
+            <span>Fluido 100%</span>
           </button>
           <button
             type="button"
             className={`sheet-tile compact-tile ${
               internalResolution === '512x384' ? 'active' : ''
             }`}
-            onClick={run(() => onApplyGraphicsPreset('512x384', 'bicubic'))}
+            onClick={run(() => onApplySpeedMode('hd'))}
           >
             <Sparkles size={16} />
             <span>HD 2x</span>
-          </button>
-          <button
-            type="button"
-            className={`sheet-tile compact-tile ${
-              internalResolution === '768x576' ? 'active' : ''
-            }`}
-            onClick={run(() => onApplyGraphicsPreset('768x576', '2xScaleHQ.glslp'))}
-          >
-            <Sparkles size={16} />
-            <span>Ultra 3x</span>
           </button>
         </div>
 

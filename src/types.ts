@@ -30,7 +30,7 @@ export type TouchControlsMode = 'auto' | 'on' | 'off';
 
 export type ControlsScale = 's' | 'm' | 'l';
 
-export type Frameskip = '0' | '1' | '2';
+export type Frameskip = '0' | '1' | '2' | '3';
 
 export type SlotId = 'quick' | '1' | '2' | '3' | '4' | '5' | '6';
 
@@ -112,6 +112,8 @@ export interface UserSettings {
   controlsOpacity: number;
   haptics: boolean;
   frameskip: Frameskip;
+  vsync: boolean;
+  showFps: boolean;
   useThreads: boolean;
 }
 
@@ -155,6 +157,8 @@ export interface BootPayload {
   muted: boolean;
   autoSaveIntervalSec: number;
   frameskip: Frameskip;
+  vsync: boolean;
+  showFps: boolean;
   useThreads: boolean;
   touchDevice: boolean;
   initialSram?: Uint8Array;

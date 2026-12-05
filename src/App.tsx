@@ -446,6 +446,15 @@ export function App() {
         if (patch.shader !== undefined) {
           stageRef.current?.setLiveOption('shader', next.shader);
         }
+        if (patch.frameskip !== undefined && next.core !== 'melonds') {
+          stageRef.current?.setLiveOption('desmume_frameskip', next.frameskip);
+        }
+        if (patch.vsync !== undefined) {
+          stageRef.current?.setLiveOption('vsync', next.vsync ? 'enabled' : 'disabled');
+        }
+        if (patch.showFps !== undefined) {
+          stageRef.current?.setLiveOption('fps', next.showFps ? 'show' : 'hide');
+        }
       }
     },
     [settings, rebootWithHotSwap],
@@ -826,6 +835,7 @@ export function App() {
             layout={settings.layout}
             internalResolution={settings.internalResolution}
             shader={settings.shader}
+            frameskip={settings.frameskip}
             padStyle={settings.padStyle}
             emulatorReady={emulatorReady}
             touchControlsVisible={touchControlsVisible}
@@ -835,18 +845,42 @@ export function App() {
             standalone={device.standalone}
             onClose={() => setMenuOpen(false)}
             onChangeLayout={handleChangeLayout}
-            onApplyGraphicsPreset={(res, shader) =>
-              handleUpdateSettings(
-                {
-                  core: res === '768x576' ? 'desmume' : 'desmume2015',
-                  internalResolution: res,
-                  shader,
-                  frameskip: '0',
-                  useThreads: true,
-                },
-                true,
-              )
-            }
+            onApplySpeedMode={(mode) => {
+              if (mode === 'ultra') {
+                handleUpdateSettings(
+                  {
+                    core: 'desmume2015',
+                    internalResolution: '256x192',
+                    shader: 'disabled',
+                    frameskip: '2',
+                    vsync: false,
+                  },
+                  settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                );
+              } else if (mode === 'balanced') {
+                handleUpdateSettings(
+                  {
+                    core: 'desmume2015',
+                    internalResolution: '256x192',
+                    shader: 'bicubic',
+                    frameskip: '1',
+                    vsync: false,
+                  },
+                  settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                );
+              } else {
+                handleUpdateSettings(
+                  {
+                    core: 'desmume2015',
+                    internalResolution: '512x384',
+                    shader: '2xScaleHQ.glslp',
+                    frameskip: '1',
+                    vsync: false,
+                  },
+                  true,
+                );
+              }
+            }}
             onTogglePadStyle={() =>
               handleUpdateSettings(
                 { padStyle: settings.padStyle === 'joystick' ? 'dpad' : 'joystick' },
