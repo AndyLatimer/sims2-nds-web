@@ -51,6 +51,7 @@ interface EmulatorStageProps {
   touchDevice: boolean;
   compact: boolean;
   gamepadFamily: GamepadFamily | null;
+  stylusModeActive: boolean;
   onReadyChange: (ready: boolean) => void;
   onSramUpdate: (bytes: Uint8Array) => void;
   onError: (message: string) => void;
@@ -73,6 +74,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
       touchDevice,
       compact,
       gamepadFamily,
+      stylusModeActive,
       onReadyChange,
       onSramUpdate,
       onError,
@@ -452,28 +454,41 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
 
           {!booting && !errorMsg && settings.showHudHints && !compact && (
             <div className="hud-hints-bar">
-              {gamepadFamily === 'playstation' ? (
+              {stylusModeActive ? (
+                <>
+                  <span style={{ color: '#86efac', fontWeight: 700 }}>Modo Lápiz Táctil</span>
+                  <span>
+                    <kbd>Stick Der</kbd> Mover puntero
+                  </span>
+                  <span>
+                    <kbd>{gamepadFamily === 'playstation' ? 'R2 / ✕' : 'RT / A'}</kbd> Tocar y arrastrar
+                  </span>
+                  <span>
+                    <kbd>{gamepadFamily === 'playstation' ? 'Soltar L2 / R3' : 'Soltar LT / R3'}</kbd> Volver a cámara
+                  </span>
+                </>
+              ) : gamepadFamily === 'playstation' ? (
                 <>
                   <span>
                     <kbd>Stick Izq</kbd> Mover
                   </span>
                   <span>
+                    <kbd>Stick Der</kbd> Cámara
+                  </span>
+                  <span>
                     <kbd>✕</kbd> Aceptar
                   </span>
                   <span>
-                    <kbd>○</kbd> Correr/Atrás
+                    <kbd>○</kbd> Correr
                   </span>
                   <span>
-                    <kbd>Stick Der + R2</kbd> Táctil
+                    <kbd>L2 / R3</kbd> Lápiz táctil
+                  </span>
+                  <span>
+                    <kbd>R2</kbd> 2×
                   </span>
                   <span>
                     <kbd>Touchpad</kbd> Vista
-                  </span>
-                  <span>
-                    <kbd>L2</kbd> 2×
-                  </span>
-                  <span>
-                    <kbd>Create+R1</kbd> Guardar
                   </span>
                 </>
               ) : gamepadFamily ? (
@@ -482,22 +497,19 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                     <kbd>Stick Izq</kbd> Mover
                   </span>
                   <span>
+                    <kbd>Stick Der</kbd> Cámara
+                  </span>
+                  <span>
                     <kbd>A</kbd> Aceptar
                   </span>
                   <span>
-                    <kbd>B</kbd> Correr/Atrás
+                    <kbd>B</kbd> Correr
                   </span>
                   <span>
-                    <kbd>Stick Der + RT</kbd> Táctil
+                    <kbd>LT / R3</kbd> Lápiz táctil
                   </span>
                   <span>
-                    <kbd>LT</kbd> Vista / 2×
-                  </span>
-                  <span>
-                    <kbd>L3</kbd> Mic
-                  </span>
-                  <span>
-                    <kbd>View+RB</kbd> Guardar
+                    <kbd>RT</kbd> 2×
                   </span>
                 </>
               ) : (

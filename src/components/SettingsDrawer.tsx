@@ -400,10 +400,10 @@ export function SettingsDrawer({
                 }
               >
                 <option value="modern">
-                  DualSense / PS5 Moderno (Recomendado · R2 táctil + Touchpad vista + L2 2×)
+                  DualSense / PS5 Moderno (Stick Der = Cámara · L2/R3 = Lápiz táctil)
                 </option>
                 <option value="xbox">
-                  Xbox Clásico (A/B modernos + R3 táctil + R2 2×)
+                  Xbox Clásico (A/B modernos · Stick Der = Cámara)
                 </option>
                 <option value="nintendo">
                   Nintendo DS Clásico (Posición física DS original)
@@ -417,7 +417,7 @@ export function SettingsDrawer({
                 checked={settings.gamepadStylus !== false}
                 onChange={(e) => onUpdateSettings({ gamepadStylus: e.target.checked }, false)}
               />
-              Stick derecho como lápiz táctil DS (con R2 / R3 para tocar)
+              Activar Modo Lápiz Táctil con L2 (mantener), R3 (fijar) o vista Solo Táctil
             </label>
 
             <label className="check-row">
@@ -430,11 +430,12 @@ export function SettingsDrawer({
             </label>
 
             <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              <strong>DualSense Moderno:</strong> <strong>✕</strong> aceptar · <strong>○</strong>{' '}
-              correr/atrás · <strong>□</strong> acción · <strong>△</strong> inventario ·{' '}
-              <strong>Stick Der + R2</strong> lápiz táctil · <strong>Touchpad</strong> (o toque{' '}
-              <strong>L2</strong>) cambiar pantalla · mantener <strong>L2</strong> velocidad 2× ·{' '}
-              <strong>L3</strong> soplar mic · <strong>Create + R1/L1</strong> guardar/cargar.
+              <strong>Exploración:</strong> <strong>Stick Izq</strong> mover ·{' '}
+              <strong>Stick Der</strong> girar cámara · <strong>✕/○/□/△</strong> acciones ·{' '}
+              <strong>R2</strong> velocidad 2× · <strong>Touchpad</strong> cambiar vista.{' '}
+              <strong>Táctil:</strong> mantén <strong>L2</strong> (o pulsa <strong>R3</strong>) y
+              mueve el <strong>Stick Der</strong> dentro de la pantalla táctil; pulsa{' '}
+              <strong>R2</strong> o <strong>✕</strong> para tocar.
             </div>
           </section>
 

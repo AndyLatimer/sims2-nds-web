@@ -682,6 +682,14 @@ export function App() {
     onQuickSave: () => handleSaveSlot('quick', 'Guardado rápido'),
     onQuickLoad: () => handleLoadSlot('quick'),
     onToggleMenu: () => setMenuOpen((prev) => !prev),
+    onStylusModeChange: (active) => {
+      pushToast(
+        'info',
+        active
+          ? 'Modo Lápiz Táctil fijado (Stick Der mover · R2/✕ tocar · R3 salir)'
+          : 'Stick Derecho vuelto a Cámara',
+      );
+    },
     onConnectChange: (connected, name, family) => {
       if (connected) {
         if (family === 'playstation') {
@@ -798,6 +806,7 @@ export function App() {
               touchDevice={device.touch}
               compact={device.compact}
               gamepadFamily={gamepad.connected ? gamepad.family : null}
+              stylusModeActive={gamepad.stylusMode}
               onReadyChange={setEmulatorReady}
               onSramUpdate={handleSramUpdate}
               onError={(msg) => pushToast('error', msg)}

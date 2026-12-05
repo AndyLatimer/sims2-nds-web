@@ -64,8 +64,10 @@ export function GuideDrawer({ open, onClose }: GuideDrawerProps) {
               </span>
             </h3>
             <div className="control-table">
-              <span>Mover al Sim (8 direcciones suaves)</span>
+              <span>Mover al Sim (8 direcciones)</span>
               <kbd>Stick Izq / Cruceta</kbd>
+              <span>Girar la cámara</span>
+              <kbd>Stick Der (← / →)</kbd>
               <span>Aceptar / Interactuar</span>
               <kbd>✕ (A)</kbd>
               <span>Cancelar / Correr</span>
@@ -74,17 +76,19 @@ export function GuideDrawer({ open, onClose }: GuideDrawerProps) {
               <kbd>□ (X)</kbd>
               <span>Inventario / Menú Sim</span>
               <kbd>△ (Y)</kbd>
-              <span>Girar / Pestañas · Pausa / Mapa</span>
+              <span>L / R · Pausa / Mapa</span>
               <kbd>L1 / R1 · Options / Create</kbd>
-              <span>Lápiz táctil DS de precisión (tocar y arrastrar)</span>
-              <kbd>Stick Der + R2 (o R3)</kbd>
-              <span>Cambiar vista de pantalla al instante (0 ms)</span>
-              <kbd>Touchpad (o toque L2)</kbd>
-              <span>Acelerar 2× (mantener pulsado)</span>
-              <kbd>Mantener L2</kbd>
-              <span>Soplar al micrófono (con háptica)</span>
+              <span>Modo Lápiz Táctil (acotado a pantalla táctil)</span>
+              <kbd>Mantener L2 o pulsar R3</kbd>
+              <span>En Modo Lápiz: mover y tocar / arrastrar</span>
+              <kbd>Stick Der + R2 / ✕</kbd>
+              <span>Cambiar vista de pantalla (Solo Táctil activa lápiz)</span>
+              <kbd>Touchpad</kbd>
+              <span>Acelerar 2× (mantener en modo cámara)</span>
+              <kbd>R2 (RT)</kbd>
+              <span>Soplar al micrófono</span>
               <kbd>L3</kbd>
-              <span>Guardado / Carga rápida (pulso háptico)</span>
+              <span>Guardado / Carga rápida</span>
               <kbd>Create + R1 / L1</kbd>
             </div>
           </section>
