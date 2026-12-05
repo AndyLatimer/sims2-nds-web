@@ -1,0 +1,142 @@
+export type EmulatorCore = 'desmume' | 'melonds';
+
+export type ScreenLayout =
+  | 'hybrid/top'
+  | 'left/right'
+  | 'top/bottom'
+  | 'hybrid/bottom';
+
+export type PointerType = 'touch' | 'mouse';
+
+export type MicMode = 'internal' | 'silent';
+
+export type InternalResolution = '256x192' | '512x384';
+
+export type TouchControlsMode = 'auto' | 'on' | 'off';
+
+export type ControlsScale = 's' | 'm' | 'l';
+
+export type Frameskip = '0' | '1' | '2';
+
+export type SlotId = 'quick' | '1' | '2' | '3' | '4' | '5' | '6';
+
+export type BiosKind = 'bios7' | 'bios9' | 'firmware';
+
+export interface NdsHeaderInfo {
+  title: string;
+  gameCode: string;
+  makerCode: string;
+  romVersion: number;
+  regionCode: string;
+  regionLabel: string;
+  supportsSpanish: boolean;
+  isSims2: boolean;
+}
+
+export interface GameIdentity {
+  gameKey: string;
+  gameId: number;
+  hashPrefix: string;
+  header: NdsHeaderInfo;
+}
+
+export interface ActiveRomRecord {
+  id: 'active-rom';
+  fileName: string;
+  byteLength: number;
+  updatedAt: number;
+  gameKey: string;
+  gameId: number;
+  header: NdsHeaderInfo;
+  buffer: ArrayBuffer;
+}
+
+export interface BiosFileRecord {
+  id: BiosKind;
+  fileName: string;
+  byteLength: number;
+  updatedAt: number;
+  data: Uint8Array;
+}
+
+export interface SramRecord {
+  gameKey: string;
+  data: Uint8Array;
+  updatedAt: number;
+  byteLength: number;
+}
+
+export interface SaveSlotMeta {
+  slotId: SlotId;
+  label: string;
+  updatedAt: number;
+  byteLength: number;
+  screenshotDataUrl?: string;
+}
+
+export interface SaveSlotRecord extends SaveSlotMeta {
+  id: string; // `${gameKey}:${slotId}`
+  gameKey: string;
+  data: Uint8Array;
+}
+
+export interface UserSettings {
+  core: EmulatorCore;
+  layout: ScreenLayout;
+  pointerType: PointerType;
+  micMode: MicMode;
+  internalResolution: InternalResolution;
+  volume: number;
+  muted: boolean;
+  autoSaveIntervalSec: number;
+  showHudHints: boolean;
+  touchControls: TouchControlsMode;
+  controlsScale: ControlsScale;
+  controlsOpacity: number;
+  haptics: boolean;
+  frameskip: Frameskip;
+}
+
+export interface LocalRomSummary {
+  name: string;
+  size: number;
+  mtimeMs: number;
+}
+
+export interface StorageStatus {
+  localDiskAvailable: boolean;
+  lastSavedAt: number | null;
+  savingNow: boolean;
+  saveSource: 'browser' | 'browser+disk';
+  persistentStorage: boolean | null;
+}
+
+export interface NetworkInfo {
+  port: number;
+  urls: string[];
+}
+
+export interface ToastMessage {
+  id: number;
+  tone: 'success' | 'info' | 'warning' | 'error';
+  text: string;
+}
+
+export interface BootPayload {
+  romBuffer: ArrayBuffer;
+  gameName: string;
+  gameId: number;
+  core: EmulatorCore;
+  layout: ScreenLayout;
+  pointerType: PointerType;
+  micMode: MicMode;
+  internalResolution: InternalResolution;
+  volume: number;
+  muted: boolean;
+  autoSaveIntervalSec: number;
+  frameskip: Frameskip;
+  touchDevice: boolean;
+  initialSram?: Uint8Array;
+  hotSwapState?: Uint8Array;
+  biosFiles?: Partial<Record<BiosKind, Uint8Array>>;
+}

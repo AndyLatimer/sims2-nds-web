@@ -1,0 +1,19 @@
+{
+  "name": "Los Sims 2 · Nintendo DS Web",
+  "short_name": "Los Sims 2 DS",
+  "description": "Juega a Los Sims 2 de Nintendo DS en español desde el navegador con partidas persistentes.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070d14",
+  "theme_color": "#0b131d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

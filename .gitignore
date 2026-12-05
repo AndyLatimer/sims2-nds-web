@@ -1,0 +1,12 @@
+node_modules/
+dist/
+roms/*.nds
+roms/*.NDS
+roms/*.bin
+roms/*.zip
+saves/*
+!roms/.gitkeep
+!roms/LEEME.txt
+!saves/.gitkeep
+.DS_Store
+*.local

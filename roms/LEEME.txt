@@ -1,0 +1,16 @@
+Carpeta local de ROMs (.nds)
+=============================
+
+Coloca aquí tu copia legal en formato `.nds` de *Los Sims 2* para Nintendo DS
+(preferiblemente la edición Europa / Multi-idioma para que arranque automáticamente
+en Español, por ejemplo código `AS2P` o similar).
+
+Cuando inicies la aplicación con `npm run dev` o `npm run preview`, aparecerá
+automáticamente un botón de acceso rápido para cargar cualquier `.nds` que hayas
+colocado en esta carpeta, sin necesidad de arrastrarlo cada vez.
+
+También puedes arrastrar el archivo `.nds` directamente sobre la ventana del
+navegador en cualquier momento (se guardará en la caché local IndexedDB del
+navegador).
+
+Nota: Los archivos `.nds`, `.bin` y `.zip` colocados aquí están ignorados por Git.

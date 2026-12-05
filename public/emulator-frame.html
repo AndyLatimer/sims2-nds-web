@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NDS Runtime</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #081018;
+        user-select: none;
+      }
+      #game {
+        width: 100vw;
+        height: 100vh;
+      }
+      html,
+      body,
+      #game,
+      #game canvas {
+        touch-action: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      /* Usamos nuestro propio mando táctil fuera del juego: así no tapa la pantalla táctil de la DS */
+      .ejs_virtualGamepad_parent,
+      [class*='virtualGamepad'] {
+        display: none !important;
+      }
+      /* En móvil, la barra de EmulatorJS se oculta: la app ya ofrece guardar/cargar/volumen */
+      body.touch-device .ejs_menu_bar {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <script>
+      (function () {
+        const CDN_DATA = 'https://cdn.emulatorjs.org/stable/data/';
+        let booted = false;
+        let romBlobUrl = null;
+        let biosBlobUrl = null;
+        let isFastForward = false;
+        let isPaused = false;
+        let activeBootPayload = null;
+
+        function postToParent(msg, transferables) {
+          if (!window.parent || window.parent === window) return;
+          try {
+            window.parent.postMessage(msg, window.location.origin, transferables || []);
+          } catch {
+            window.parent.postMessage(msg, '*', transferables || []);
+          }
+        }
+
+        function getEmulator() {
+          return window.EJS_emulator || null;
+        }
+
+        function getGameManager() {
+          const emu = getEmulator();
+          return emu && emu.gameManager ? emu.gameManager : null;
+        }
+
+        function toTransferableBuffer(uint8) {
+          if (!uint8) return null;
+          const copy = new Uint8Array(uint8.byteLength);
+          copy.set(uint8);
+          return copy.buffer;
+        }
+
+        function crc32(bytes) {
+          let crc = 0xffffffff;
+          for (let i = 0; i < bytes.length; i++) {
+            crc ^= bytes[i];
+            for (let j = 0; j < 8; j++) {
+              const mask = -(crc & 1);
+              crc = (crc >>> 1) ^ (0xedb88320 & mask);
+            }
+          }
+          return (crc ^ 0xffffffff) >>> 0;
+        }
+
+        function createUncompressedZipBlobUrl(entries) {
+          // entries: Array<{ name: string, data: Uint8Array }>
+          const encoder = new TextEncoder();
+          const localParts = [];
+          const centralParts = [];
+          let offset = 0;
+
+          for (const entry of entries) {
+            const nameBytes = encoder.encode(entry.name);
+            const data = entry.data;
+            const crc = crc32(data);
+
+            const localHeader = new ArrayBuffer(30 + nameBytes.length);
+            const lv = new DataView(localHeader);
+            lv.setUint32(0, 0x04034b50, true);
+            lv.setUint16(4, 20, true);
+            lv.setUint16(6, 0, true);
+            lv.setUint16(8, 0, true); // store (no compression)
+            lv.setUint16(10, 0, true);
+            lv.setUint16(12, 0, true);
+            lv.setUint32(14, crc, true);
+            lv.setUint32(18, data.byteLength, true);
+            lv.setUint32(22, data.byteLength, true);
+            lv.setUint16(26, nameBytes.length, true);
+            lv.setUint16(28, 0, true);
+            new Uint8Array(localHeader, 30).set(nameBytes);
+
+            localParts.push(new Uint8Array(localHeader), data);
+
+            const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+            const cv = new DataView(centralHeader);
+            cv.setUint32(0, 0x02014b50, true);
+            cv.setUint16(4, 20, true);
+            cv.setUint16(6, 20, true);
+            cv.setUint16(8, 0, true);
+            cv.setUint16(10, 0, true);
+            cv.setUint16(12, 0, true);
+            cv.setUint16(14, 0, true);
+            cv.setUint32(16, crc, true);
+            cv.setUint32(20, data.byteLength, true);
+            cv.setUint32(24, data.byteLength, true);
+            cv.setUint16(28, nameBytes.length, true);
+            cv.setUint16(30, 0, true);
+            cv.setUint16(32, 0, true);
+            cv.setUint16(34, 0, true);
+            cv.setUint16(36, 0, true);
+            cv.setUint32(38, 0, true);
+            cv.setUint32(42, offset, true);
+            new Uint8Array(centralHeader, 46).set(nameBytes);
+
+            centralParts.push(new Uint8Array(centralHeader));
+            offset += 30 + nameBytes.length + data.byteLength;
+          }
+
+          let centralSize = 0;
+          for (const part of centralParts) centralSize += part.byteLength;
+
+          const eocd = new ArrayBuffer(22);
+          const ev = new DataView(eocd);
+          ev.setUint32(0, 0x06054b50, true);
+          ev.setUint16(4, 0, true);
+          ev.setUint16(6, 0, true);
+          ev.setUint16(8, entries.length, true);
+          ev.setUint16(10, entries.length, true);
+          ev.setUint32(12, centralSize, true);
+          ev.setUint32(16, offset, true);
+          ev.setUint16(20, 0, true);
+
+          const blob = new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+            type: 'application/zip',
+          });
+          return URL.createObjectURL(blob);
+        }
+
+        function mapMelondsLayout(layout) {
+          switch (layout) {
+            case 'left/right':
+              return 'Left/Right';
+            case 'top/bottom':
+              return 'Top/Bottom';
+            case 'hybrid/bottom':
+              return 'Hybrid Bottom';
+            case 'hybrid/top':
+            default:
+              return 'Hybrid Top';
+          }
+        }
+
+        function resolveSavePath(gm) {
+          if (!gm) return null;
+          if (typeof gm.getSaveFilePath === 'function') {
+            try {
+              const p = gm.getSaveFilePath();
+              if (p) return p;
+            } catch {}
+          }
+          if (gm.FS && typeof gm.FS.readdir === 'function') {
+            try {
+              const entries = gm.FS.readdir('/data/saves');
+              for (const name of entries) {
+                if (name !== '.' && name !== '..' && !name.startsWith('.')) {
+                  return '/data/saves/' + name;
+                }
+              }
+            } catch {}
+          }
+          return null;
+        }
+
+        function readCurrentSramBytes() {
+          const gm = getGameManager();
+          if (!gm) return null;
+          if (typeof gm.getSaveFile === 'function') {
+            try {
+              const data = gm.getSaveFile();
+              if (data && data.byteLength > 0) {
+                return data instanceof Uint8Array ? data : new Uint8Array(data);
+              }
+            } catch {}
+          }
+          const savePath = resolveSavePath(gm);
+          if (savePath && gm.FS && typeof gm.FS.readFile === 'function') {
+            try {
+              const data = gm.FS.readFile(savePath);
+              if (data && data.byteLength > 0) return data;
+            } catch {}
+          }
+          return null;
+        }
+
+        function writeSramToEmscripten(sramUint8) {
+          const gm = getGameManager();
+          if (!gm || !gm.FS || !sramUint8 || sramUint8.byteLength === 0) return false;
+          try {
+            if (typeof gm.FS.mkdirTree === 'function') {
+              gm.FS.mkdirTree('/data/saves');
+            }
+          } catch {}
+          const savePath = resolveSavePath(gm);
+          if (!savePath) return false;
+          try {
+            gm.FS.writeFile(savePath, sramUint8);
+            if (typeof gm.loadSaveFiles === 'function') {
+              gm.loadSaveFiles();
+            }
+            return true;
+          } catch {
+            return false;
+          }
+        }
+
+        async function captureScreenshotDataUrl() {
+          const gm = getGameManager();
+          if (gm && typeof gm.screenshot === 'function') {
+            try {
+              const shot = await gm.screenshot();
+              if (typeof shot === 'string' && shot.startsWith('data:image')) {
+                return shot;
+              }
+              if (shot instanceof Uint8Array || shot instanceof ArrayBuffer) {
+                const blob = new Blob([shot], { type: 'image/png' });
+                return await new Promise((resolve) => {
+                  const reader = new FileReader();
+                  reader.onloadend = () =>
+                    resolve(typeof reader.result === 'string' ? reader.result : undefined);
+                  reader.readAsDataURL(blob);
+                });
+              }
+            } catch {}
+          }
+          const canvas = document.querySelector('#game canvas');
+          if (canvas && typeof canvas.toDataURL === 'function') {
+            try {
+              return canvas.toDataURL('image/png');
+            } catch {}
+          }
+          return undefined;
+        }
+
+        function applyAudioSettings(volume, muted) {
+          const emu = getEmulator();
+          if (!emu) return;
+          try {
+            if (typeof emu.setVolume === 'function') {
+              emu.setVolume(muted ? 0 : volume);
+            }
+            if (muted && typeof emu.mute === 'function') {
+              emu.mute();
+            } else if (!muted && typeof emu.unmute === 'function') {
+              emu.unmute();
+            }
+          } catch {}
+        }
+
+        function bootEmulator(payload) {
+          if (booted) return;
+          booted = true;
+          activeBootPayload = payload;
+
+          const romBlob = new Blob([payload.romBuffer], { type: 'application/octet-stream' });
+          romBlobUrl = URL.createObjectURL(romBlob);
+
+          window.EJS_player = '#game';
+          window.EJS_core = payload.core || 'desmume';
+          window.EJS_gameUrl = romBlobUrl;
+          window.EJS_gameName = payload.gameName || 'Los Sims 2';
+          window.EJS_gameID = payload.gameId || 2026;
+          window.EJS_pathtodata = CDN_DATA;
+          window.EJS_language = 'es-ES';
+          window.EJS_startOnLoaded = true;
+          window.EJS_color = '#22c55e';
+          window.EJS_threads = false;
+          window.EJS_fixedSaveInterval =
+            Math.max(5, Number(payload.autoSaveIntervalSec) || 15) * 1000;
+          if (payload.touchDevice) {
+            document.body.classList.add('touch-device');
+          }
+
+          if (payload.core === 'melonds' && payload.biosFiles) {
+            const entries = [];
+            if (payload.biosFiles.bios7) {
+              entries.push({ name: 'bios7.bin', data: new Uint8Array(payload.biosFiles.bios7) });
+            }
+            if (payload.biosFiles.bios9) {
+              entries.push({ name: 'bios9.bin', data: new Uint8Array(payload.biosFiles.bios9) });
+            }
+            if (payload.biosFiles.firmware) {
+              entries.push({
+                name: 'firmware.bin',
+                data: new Uint8Array(payload.biosFiles.firmware),
+              });
+            }
+            if (entries.length > 0) {
+              biosBlobUrl = createUncompressedZipBlobUrl(entries);
+              window.EJS_biosUrl = biosBlobUrl;
+            }
+          }
+
+          if (window.EJS_core === 'melonds') {
+            window.EJS_defaultOptions = {
+              melonds_screen_layout: mapMelondsLayout(payload.layout),
+              melonds_touch_mode: payload.pointerType === 'mouse' ? 'Mouse' : 'Touch',
+              melonds_mic_input: payload.micMode === 'silent' ? 'None' : 'Blow Noise',
+              melonds_use_fw_settings: 'enabled',
+              'save-state-location': 'keep in browser',
+              'virtual-gamepad': 'disabled',
+            };
+          } else {
+            window.EJS_defaultOptions = {
+              desmume_firmware_language: 'Spanish',
+              desmume_screens_layout: payload.layout || 'hybrid/top',
+              desmume_pointer_type: payload.pointerType || 'touch',
+              desmume_mic_mode: payload.micMode === 'silent' ? 'none' : 'internal',
+              desmume_internal_resolution: payload.internalResolution || '256x192',
+              desmume_hybrid_layout_scale: '3',
+              desmume_hybrid_showboth_screens: 'enabled',
+              desmume_screens_gap: '0',
+              desmume_frameskip: String(payload.frameskip || '0'),
+              'save-state-location': 'keep in browser',
+              'virtual-gamepad': 'disabled',
+            };
+          }
+
+          // Comfortable Spanish PC keyboard layout for Nintendo DS
+          window.EJS_defaultControls = {
+            0: {
+              0: { value: 'z', value2: 'BUTTON_2' }, // B
+              1: { value: 'a', value2: 'BUTTON_4' }, // Y
+              2: { value: 'shift', value2: 'SELECT' }, // Select
+              3: { value: 'enter', value2: 'START' }, // Start
+              4: { value: 'up arrow', value2: 'DPAD_UP' },
+              5: { value: 'down arrow', value2: 'DPAD_DOWN' },
+              6: { value: 'left arrow', value2: 'DPAD_LEFT' },
+              7: { value: 'right arrow', value2: 'DPAD_RIGHT' },
+              8: { value: 'x', value2: 'BUTTON_1' }, // A
+              9: { value: 's', value2: 'BUTTON_3' }, // X
+              10: { value: 'q', value2: 'LEFT_TOP_SHOULDER' }, // L
+              11: { value: 'e', value2: 'RIGHT_TOP_SHOULDER' }, // R
+              14: { value: 'm', value2: 'LEFT_STICK' }, // L3 = micrófono (DeSmuME)
+            },
+          };
+
+          window.EJS_onGameStart = function () {
+            applyAudioSettings(
+              typeof payload.volume === 'number' ? payload.volume : 0.85,
+              Boolean(payload.muted),
+            );
+
+            if (payload.initialSram && payload.initialSram.byteLength > 0) {
+              const sramBytes = new Uint8Array(payload.initialSram);
+              writeSramToEmscripten(sramBytes);
+            }
+
+            if (payload.hotSwapState && payload.hotSwapState.byteLength > 0) {
+              const gm = getGameManager();
+              const stateBytes = new Uint8Array(payload.hotSwapState);
+              setTimeout(() => {
+                try {
+                  if (gm && typeof gm.loadState === 'function') {
+                    gm.loadState(stateBytes);
+                  }
+                } catch {}
+              }, 160);
+            }
+
+            postToParent({ type: 'GAME_STARTED' });
+          };
+
+          window.EJS_onSaveUpdate = function () {
+            const bytes = readCurrentSramBytes();
+            if (!bytes) return;
+            const buf = toTransferableBuffer(bytes);
+            if (buf) {
+              postToParent({ type: 'SRAM_UPDATED', data: buf }, [buf]);
+            }
+          };
+
+          const loader = document.createElement('script');
+          loader.src = CDN_DATA + 'loader.js';
+          loader.async = true;
+          loader.onerror = function () {
+            postToParent({
+              type: 'ERROR',
+              message:
+                'No se pudo descargar el núcleo de emulación desde cdn.emulatorjs.org. Comprueba tu conexión a internet.',
+            });
+          };
+          document.body.appendChild(loader);
+        }
+
+        window.addEventListener('message', async (event) => {
+          if (event.origin !== window.location.origin) return;
+          const msg = event.data;
+          if (!msg || typeof msg.type !== 'string') return;
+
+          try {
+            switch (msg.type) {
+              case 'BOOT': {
+                bootEmulator(msg.payload);
+                break;
+              }
+              case 'SIMULATE_INPUT': {
+                const gm = getGameManager();
+                if (!gm) break;
+                const index = Number(msg.index);
+                const value = msg.pressed ? 1 : 0;
+                if (typeof gm.simulateInput === 'function') {
+                  gm.simulateInput(0, index, value);
+                } else if (gm.functions && typeof gm.functions.simulateInput === 'function') {
+                  gm.functions.simulateInput(0, index, value);
+                }
+                break;
+              }
+              case 'FLUSH_SRAM': {
+                const gm = getGameManager();
+                if (gm && typeof gm.saveSaveFiles === 'function') {
+                  try {
+                    gm.saveSaveFiles();
+                  } catch {}
+                }
+                const bytes = readCurrentSramBytes();
+                const buf = toTransferableBuffer(bytes);
+                postToParent(
+                  {
+                    type: 'SRAM_SAVED',
+                    requestId: msg.requestId,
+                    data: buf,
+                  },
+                  buf ? [buf] : [],
+                );
+                break;
+              }
+              case 'CAPTURE_STATE': {
+                const gm = getGameManager();
+                if (!gm || typeof gm.getState !== 'function') {
+                  postToParent({
+                    type: 'ERROR',
+                    requestId: msg.requestId,
+                    message: 'El emulador aún no está listo para guardar estado.',
+                  });
+                  break;
+                }
+                const rawState = gm.getState();
+                const stateBytes =
+                  rawState instanceof Uint8Array ? rawState : new Uint8Array(rawState);
+                const buf = toTransferableBuffer(stateBytes);
+                const screenshotDataUrl = await captureScreenshotDataUrl();
+                postToParent(
+                  {
+                    type: 'STATE_CAPTURED',
+                    requestId: msg.requestId,
+                    slotId: msg.slotId,
+                    data: buf,
+                    screenshotDataUrl,
+                  },
+                  buf ? [buf] : [],
+                );
+                break;
+              }
+              case 'LOAD_STATE': {
+                const gm = getGameManager();
+                if (!gm || typeof gm.loadState !== 'function') {
+                  postToParent({
+                    type: 'ERROR',
+                    requestId: msg.requestId,
+                    message: 'No se pudo cargar el estado en este momento.',
+                  });
+                  break;
+                }
+                gm.loadState(new Uint8Array(msg.data));
+                postToParent({
+                  type: 'STATE_LOADED',
+                  requestId: msg.requestId,
+                  slotId: msg.slotId,
+                });
+                break;
+              }
+              case 'INJECT_SRAM': {
+                const ok = writeSramToEmscripten(new Uint8Array(msg.data));
+                const gm = getGameManager();
+                if (ok && gm && typeof gm.restart === 'function') {
+                  gm.restart();
+                } else {
+                  const emu = getEmulator();
+                  if (ok && emu && typeof emu.restart === 'function') {
+                    emu.restart();
+                  }
+                }
+                postToParent({
+                  type: 'SRAM_INJECTED',
+                  requestId: msg.requestId,
+                  ok,
+                });
+                break;
+              }
+              case 'SET_FAST_FORWARD': {
+                const nextState = Boolean(msg.enabled);
+                const emu = getEmulator();
+                const gm = getGameManager();
+                if (emu && typeof emu.toggleFastForward === 'function' && nextState !== isFastForward) {
+                  emu.toggleFastForward(nextState ? 1 : 0);
+                } else if (gm && typeof gm.toggleFastForward === 'function' && nextState !== isFastForward) {
+                  gm.toggleFastForward(nextState ? 1 : 0);
+                }
+                isFastForward = nextState;
+                break;
+              }
+              case 'SET_VOLUME': {
+                applyAudioSettings(Number(msg.volume ?? 0.85), Boolean(msg.muted));
+                break;
+              }
+              case 'TOGGLE_PAUSE': {
+                const emu = getEmulator();
+                if (emu && typeof emu.pause === 'function' && typeof emu.play === 'function') {
+                  if (isPaused) {
+                    emu.play();
+                  } else {
+                    emu.pause();
+                  }
+                  isPaused = !isPaused;
+                }
+                break;
+              }
+              case 'RESTART': {
+                const gm = getGameManager();
+                const emu = getEmulator();
+                if (gm && typeof gm.restart === 'function') {
+                  gm.restart();
+                } else if (emu && typeof emu.restart === 'function') {
+                  emu.restart();
+                } else if (activeBootPayload) {
+                  window.location.reload();
+                }
+                break;
+              }
+              default:
+                break;
+            }
+          } catch (err) {
+            postToParent({
+              type: 'ERROR',
+              requestId: msg.requestId,
+              message: err && err.message ? err.message : 'Error en el runtime NDS',
+            });
+          }
+        });
+
+        window.addEventListener('beforeunload', () => {
+          if (romBlobUrl) URL.revokeObjectURL(romBlobUrl);
+          if (biosBlobUrl) URL.revokeObjectURL(biosBlobUrl);
+        });
+
+        window.addEventListener('error', (e) => {
+          postToParent({
+            type: 'ERROR',
+            message: e.message || 'Error inesperado en el emulador',
+          });
+        });
+
+        postToParent({ type: 'FRAME_READY' });
+      })();
+    </script>
+  </body>
+</html>

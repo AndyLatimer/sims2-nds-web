@@ -1,0 +1,378 @@
+import { useRef } from 'react';
+import { Cpu, FolderSync, Gamepad2, Settings, Trash2, Upload, Volume2, X } from 'lucide-react';
+import type {
+  ActiveRomRecord,
+  BiosFileRecord,
+  BiosKind,
+  ControlsScale,
+  EmulatorCore,
+  Frameskip,
+  InternalResolution,
+  MicMode,
+  PointerType,
+  TouchControlsMode,
+  UserSettings,
+} from '../types';
+
+interface SettingsDrawerProps {
+  open: boolean;
+  rom: ActiveRomRecord;
+  settings: UserSettings;
+  biosFiles: Partial<Record<BiosKind, BiosFileRecord>>;
+  onClose: () => void;
+  onUpdateSettings: (patch: Partial<UserSettings>, requiresReboot?: boolean) => void;
+  onUploadBios: (kind: BiosKind, file: File) => void;
+  onClearBios: (kind: BiosKind) => void;
+  onReplaceRom: () => void;
+}
+
+export function SettingsDrawer({
+  open,
+  rom,
+  settings,
+  biosFiles,
+  onClose,
+  onUpdateSettings,
+  onUploadBios,
+  onClearBios,
+  onReplaceRom,
+}: SettingsDrawerProps) {
+  const bios7Ref = useRef<HTMLInputElement | null>(null);
+  const bios9Ref = useRef<HTMLInputElement | null>(null);
+  const fwRef = useRef<HTMLInputElement | null>(null);
+
+  if (!open) return null;
+
+  return (
+    <div className="drawer-backdrop" onClick={onClose}>
+      <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="drawer-header">
+          <h2>
+            <Settings size={18} color="#4ade80" /> Ajustes del Emulador
+          </h2>
+          <button type="button" className="btn btn-icon" onClick={onClose}>
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="drawer-body">
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <Cpu size={15} color="#4ade80" /> Núcleo y Vídeo
+              </span>
+            </h3>
+
+            <div className="field-group">
+              <label htmlFor="core-select">Núcleo Nintendo DS</label>
+              <select
+                id="core-select"
+                className="select-input"
+                value={settings.core}
+                onChange={(e) =>
+                  onUpdateSettings({ core: e.target.value as EmulatorCore }, true)
+                }
+              >
+                <option value="desmume">
+                  DeSmuME (Recomendado · Español automático sin BIOS)
+                </option>
+                <option value="melonds">
+                  melonDS (Opcional · Requiere firmware.bin para Español)
+                </option>
+              </select>
+            </div>
+
+            {settings.core === 'desmume' && (
+              <div className="field-group">
+                <label htmlFor="res-select">Resolución interna 3D</label>
+                <select
+                  id="res-select"
+                  className="select-input"
+                  value={settings.internalResolution}
+                  onChange={(e) =>
+                    onUpdateSettings(
+                      { internalResolution: e.target.value as InternalResolution },
+                      true,
+                    )
+                  }
+                >
+                  <option value="256x192">1x Nativa (256×192 · Máxima fluidez)</option>
+                  <option value="512x384">2x HD (512×384 · Modelos 3D más nítidos)</option>
+                </select>
+              </div>
+            )}
+
+            <div className="field-group">
+              <label htmlFor="pointer-select">Modo del lápiz táctil</label>
+              <select
+                id="pointer-select"
+                className="select-input"
+                value={settings.pointerType}
+                onChange={(e) =>
+                  onUpdateSettings({ pointerType: e.target.value as PointerType }, true)
+                }
+              >
+                <option value="touch">Táctil directo (Recomendado para ratón y dedo)</option>
+                <option value="mouse">Ratón clásico (Cursor relativo)</option>
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="mic-select">Micrófono (tecla M)</label>
+              <select
+                id="mic-select"
+                className="select-input"
+                value={settings.micMode}
+                onChange={(e) =>
+                  onUpdateSettings({ micMode: e.target.value as MicMode }, true)
+                }
+              >
+                <option value="internal">Ruido de soplido simulado</option>
+                <option value="silent">Desactivado (Silencio)</option>
+              </select>
+            </div>
+          </section>
+
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <Volume2 size={15} color="#38bdf8" /> Audio y Autoguardado
+              </span>
+            </h3>
+
+            <div className="field-group">
+              <label htmlFor="volume-range">
+                Volumen ({settings.muted ? 'Silenciado' : `${Math.round(settings.volume * 100)}%`})
+              </label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <input
+                  id="volume-range"
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={settings.volume}
+                  style={{ flex: 1 }}
+                  onChange={(e) =>
+                    onUpdateSettings({ volume: Number(e.target.value), muted: false }, false)
+                  }
+                />
+                <button
+                  type="button"
+                  className={`btn btn-xs ${settings.muted ? 'btn-amber' : ''}`}
+                  onClick={() => onUpdateSettings({ muted: !settings.muted }, false)}
+                >
+                  {settings.muted ? 'Activar' : 'Silenciar'}
+                </button>
+              </div>
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="autosave-select">Intervalo de autoguardado SRAM</label>
+              <select
+                id="autosave-select"
+                className="select-input"
+                value={settings.autoSaveIntervalSec}
+                onChange={(e) =>
+                  onUpdateSettings({ autoSaveIntervalSec: Number(e.target.value) }, true)
+                }
+              >
+                <option value={10}>Cada 10 segundos</option>
+                <option value={15}>Cada 15 segundos (Recomendado)</option>
+                <option value={30}>Cada 30 segundos</option>
+                <option value={60}>Cada 60 segundos</option>
+              </select>
+            </div>
+
+            <label
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                fontSize: '0.82rem',
+                cursor: 'pointer',
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={settings.showHudHints}
+                onChange={(e) => onUpdateSettings({ showHudHints: e.target.checked }, false)}
+              />
+              Mostrar barra inferior de atajos rápidos
+            </label>
+          </section>
+
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <Gamepad2 size={15} color="#fcd34d" /> Mando táctil (móvil)
+              </span>
+            </h3>
+
+            <div className="field-group">
+              <label htmlFor="tc-mode">Mostrar mando en pantalla</label>
+              <select
+                id="tc-mode"
+                className="select-input"
+                value={settings.touchControls}
+                onChange={(e) =>
+                  onUpdateSettings({ touchControls: e.target.value as TouchControlsMode }, false)
+                }
+              >
+                <option value="auto">Automático (en móvil; se oculta si conectas un mando)</option>
+                <option value="on">Siempre visible</option>
+                <option value="off">Oculto</option>
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="tc-scale">Tamaño de los botones</label>
+              <select
+                id="tc-scale"
+                className="select-input"
+                value={settings.controlsScale}
+                onChange={(e) =>
+                  onUpdateSettings({ controlsScale: e.target.value as ControlsScale }, false)
+                }
+              >
+                <option value="s">Pequeño</option>
+                <option value="m">Mediano</option>
+                <option value="l">Grande</option>
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="tc-opacity">
+                Opacidad ({Math.round(settings.controlsOpacity * 100)}%)
+              </label>
+              <input
+                id="tc-opacity"
+                type="range"
+                min={0.3}
+                max={1}
+                step={0.05}
+                value={settings.controlsOpacity}
+                onChange={(e) =>
+                  onUpdateSettings({ controlsOpacity: Number(e.target.value) }, false)
+                }
+              />
+            </div>
+
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={settings.haptics}
+                onChange={(e) => onUpdateSettings({ haptics: e.target.checked }, false)}
+              />
+              Vibración al pulsar (Android)
+            </label>
+
+            {settings.core === 'desmume' && (
+              <div className="field-group">
+                <label htmlFor="frameskip">Rendimiento (salto de fotogramas)</label>
+                <select
+                  id="frameskip"
+                  className="select-input"
+                  value={settings.frameskip}
+                  onChange={(e) =>
+                    onUpdateSettings({ frameskip: e.target.value as Frameskip }, true)
+                  }
+                >
+                  <option value="0">0 · Máxima calidad (PC)</option>
+                  <option value="1">1 · Equilibrado (recomendado en móvil)</option>
+                  <option value="2">2 · Móviles poco potentes</option>
+                </select>
+              </div>
+            )}
+          </section>
+
+          {settings.core === 'melonds' && (
+            <section className="section-card">
+              <h3 className="section-title">
+                <span>BIOS y Firmware propios (melonDS)</span>
+              </h3>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                Opcional. Si usas melonDS y quieres forzar menús en Español mediante tu propio
+                volcado de consola DS, carga aquí <code>bios7.bin</code>, <code>bios9.bin</code> y{' '}
+                <code>firmware.bin</code>.
+              </div>
+              {(
+                [
+                  { kind: 'bios7' as BiosKind, label: 'bios7.bin', ref: bios7Ref },
+                  { kind: 'bios9' as BiosKind, label: 'bios9.bin', ref: bios9Ref },
+                  { kind: 'firmware' as BiosKind, label: 'firmware.bin', ref: fwRef },
+                ] as const
+              ).map((item) => {
+                const loaded = biosFiles[item.kind];
+                return (
+                  <div key={item.kind} className="local-rom-item">
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.82rem' }}>{item.label}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                        {loaded ? `${loaded.fileName} (${Math.round(loaded.byteLength / 1024)} KB)` : 'No cargado'}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="btn btn-xs"
+                        onClick={() => item.ref.current?.click()}
+                      >
+                        <Upload size={12} /> Cargar
+                      </button>
+                      {loaded && (
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-xs"
+                          onClick={() => onClearBios(item.kind)}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      )}
+                      <input
+                        ref={item.ref}
+                        type="file"
+                        accept=".bin"
+                        style={{ display: 'none' }}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) onUploadBios(item.kind, f);
+                          e.target.value = '';
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
+          )}
+
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <FolderSync size={15} color="#fcd34d" /> Cartucho Activo
+              </span>
+            </h3>
+            <div style={{ fontSize: '0.79rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div>
+                <strong>Archivo:</strong> {rom.fileName}
+              </div>
+              <div>
+                <strong>Título cabecera:</strong> {rom.header.title} ({rom.header.gameCode})
+              </div>
+              <div>
+                <strong>Región:</strong> {rom.header.regionLabel}
+              </div>
+              <div>
+                <strong>Clave de guardado:</strong> <code>{rom.gameKey}</code>
+              </div>
+            </div>
+            <button type="button" className="btn btn-danger" onClick={onReplaceRom}>
+              <Trash2 size={14} /> Cambiar o quitar ROM guardada
+            </button>
+          </section>
+        </div>
+      </aside>
+    </div>
+  );
+}
