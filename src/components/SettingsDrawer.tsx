@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Cpu, FolderSync, Gamepad2, Settings, Trash2, Upload, Volume2, X } from 'lucide-react';
+import { Cpu, FolderSync, Gamepad2, Settings, Sparkles, Trash2, Upload, Volume2, X } from 'lucide-react';
 import type {
   ActiveRomRecord,
   BiosFileRecord,
@@ -11,7 +11,9 @@ import type {
   MicMode,
   PointerType,
   TouchControlsMode,
+  TouchPadStyle,
   UserSettings,
+  VideoShader,
 } from '../types';
 
 interface SettingsDrawerProps {
@@ -59,27 +61,71 @@ export function SettingsDrawer({
           <section className="section-card">
             <h3 className="section-title">
               <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <Cpu size={15} color="#4ade80" /> Núcleo y Vídeo
+                <Sparkles size={15} color="#4ade80" /> Calidad Gráfica (Nubia / HD)
               </span>
             </h3>
 
-            <div className="field-group">
-              <label htmlFor="core-select">Núcleo Nintendo DS</label>
-              <select
-                id="core-select"
-                className="select-input"
-                value={settings.core}
-                onChange={(e) =>
-                  onUpdateSettings({ core: e.target.value as EmulatorCore }, true)
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <button
+                type="button"
+                className={`btn btn-xs ${
+                  settings.internalResolution === '768x576' && settings.shader === '4xScaleHQ.glslp'
+                    ? 'btn-primary'
+                    : ''
+                }`}
+                onClick={() =>
+                  onUpdateSettings(
+                    {
+                      internalResolution: '768x576',
+                      shader: '4xScaleHQ.glslp',
+                      frameskip: '0',
+                    },
+                    true,
+                  )
                 }
               >
-                <option value="desmume">
-                  DeSmuME (Recomendado · Español automático sin BIOS)
-                </option>
-                <option value="melonds">
-                  melonDS (Opcional · Requiere firmware.bin para Español)
-                </option>
-              </select>
+                Ultra 3x
+              </button>
+              <button
+                type="button"
+                className={`btn btn-xs ${
+                  settings.internalResolution === '512x384' && settings.shader === '2xScaleHQ.glslp'
+                    ? 'btn-primary'
+                    : ''
+                }`}
+                onClick={() =>
+                  onUpdateSettings(
+                    {
+                      internalResolution: '512x384',
+                      shader: '2xScaleHQ.glslp',
+                      frameskip: '0',
+                    },
+                    true,
+                  )
+                }
+              >
+                HD 2x
+              </button>
+              <button
+                type="button"
+                className={`btn btn-xs ${
+                  settings.internalResolution === '256x192' && settings.shader === 'bicubic'
+                    ? 'btn-primary'
+                    : ''
+                }`}
+                onClick={() =>
+                  onUpdateSettings(
+                    {
+                      internalResolution: '256x192',
+                      shader: 'bicubic',
+                      frameskip: '0',
+                    },
+                    true,
+                  )
+                }
+              >
+                Fluido
+              </button>
             </div>
 
             {settings.core === 'desmume' && (
@@ -96,11 +142,58 @@ export function SettingsDrawer({
                     )
                   }
                 >
-                  <option value="256x192">1x Nativa (256×192 · Máxima fluidez)</option>
-                  <option value="512x384">2x HD (512×384 · Modelos 3D más nítidos)</option>
+                  <option value="256x192">1x Nativa (256×192)</option>
+                  <option value="512x384">2x HD (512×384 · Recomendado)</option>
+                  <option value="768x576">3x Full HD (768×576 · Nubia / PC potente)</option>
+                  <option value="1024x768">4x Ultra (1024×768 · Máxima nitidez)</option>
                 </select>
               </div>
             )}
+
+            <div className="field-group">
+              <label htmlFor="shader-select">Filtro de suavizado (al instante)</label>
+              <select
+                id="shader-select"
+                className="select-input"
+                value={settings.shader}
+                onChange={(e) =>
+                  onUpdateSettings({ shader: e.target.value as VideoShader }, false)
+                }
+              >
+                <option value="2xScaleHQ.glslp">Suavizado HD 2x (Recomendado · Sin pixelado)</option>
+                <option value="4xScaleHQ.glslp">Ultra Suavizado 4x (Nubia / PC)</option>
+                <option value="sabr">SABR (Bordes limpios estilo vector)</option>
+                <option value="bicubic">Bicúbico suave (Natural y rápido)</option>
+                <option value="disabled">Píxel original (Retro sin filtro)</option>
+              </select>
+            </div>
+          </section>
+
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <Cpu size={15} color="#4ade80" /> Núcleo y Controles DS
+              </span>
+            </h3>
+
+            <div className="field-group">
+              <label htmlFor="core-select">Núcleo Nintendo DS</label>
+              <select
+                id="core-select"
+                className="select-input"
+                value={settings.core}
+                onChange={(e) =>
+                  onUpdateSettings({ core: e.target.value as EmulatorCore }, true)
+                }
+              >
+                <option value="desmume">
+                  DeSmuME (Recomendado · Español automático + HD)
+                </option>
+                <option value="melonds">
+                  melonDS (Opcional · Requiere firmware.bin para Español)
+                </option>
+              </select>
+            </div>
 
             <div className="field-group">
               <label htmlFor="pointer-select">Modo del lápiz táctil</label>
@@ -222,6 +315,21 @@ export function SettingsDrawer({
                 <option value="auto">Automático (en móvil; se oculta si conectas un mando)</option>
                 <option value="on">Siempre visible</option>
                 <option value="off">Oculto</option>
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="pad-style">Control de movimiento</label>
+              <select
+                id="pad-style"
+                className="select-input"
+                value={settings.padStyle}
+                onChange={(e) =>
+                  onUpdateSettings({ padStyle: e.target.value as TouchPadStyle }, false)
+                }
+              >
+                <option value="joystick">Joystick táctil (Estilo juego móvil)</option>
+                <option value="dpad">Cruceta clásica Nintendo DS</option>
               </select>
             </div>
 

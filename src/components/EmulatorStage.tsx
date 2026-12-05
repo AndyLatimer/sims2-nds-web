@@ -25,6 +25,7 @@ export interface EmulatorStageHandle {
   loadState: (slotId: SlotId, data: Uint8Array) => Promise<boolean>;
   injectSram: (data: Uint8Array) => Promise<boolean>;
   setFastForward: (enabled: boolean) => void;
+  setLiveOption: (key: string, value: string) => void;
   pressButton: (index: number, pressed: boolean) => void;
   setVolume: (volume: number, muted: boolean) => void;
   togglePause: () => void;
@@ -140,6 +141,12 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
           window.location.origin,
         );
       },
+      setLiveOption: (key: string, value: string) => {
+        iframeRef.current?.contentWindow?.postMessage(
+          { type: 'SET_LIVE_OPTION', key, value },
+          window.location.origin,
+        );
+      },
       pressButton: (index: number, pressed: boolean) => {
         iframeRef.current?.contentWindow?.postMessage(
           { type: 'SIMULATE_INPUT', index, pressed },
@@ -240,6 +247,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
               pointerType: cur.settings.pointerType,
               micMode: cur.settings.micMode,
               internalResolution: cur.settings.internalResolution,
+              shader: cur.settings.shader,
               volume: cur.settings.volume,
               muted: cur.settings.muted,
               autoSaveIntervalSec: cur.settings.autoSaveIntervalSec,

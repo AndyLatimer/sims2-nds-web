@@ -754,6 +754,7 @@ select {
 }
 
 .play-area {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -761,33 +762,109 @@ select {
   overflow: hidden;
 }
 
-.play-area.pad-landscape {
-  flex-direction: row;
-  align-items: stretch;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
-}
-
 .is-compact .stage-wrapper {
-  padding: 4px;
+  padding: 0;
 }
 
 .is-compact .emulator-frame-shell {
-  border-radius: 12px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
 }
 
-/* On-Screen Touch Controller (Outside DS canvas so stylus is never blocked) */
+/* Landscape Fullscreen Mobile Game Mode (Nubia OLED edge-to-edge) */
+.play-area.pad-floating {
+  background: #050a10;
+}
+
+.play-area.pad-floating .stage-wrapper {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.floating-hud-pill {
+  position: absolute;
+  top: max(6px, env(safe-area-inset-top, 6px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(8, 15, 24, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.floating-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.floating-hud-btn.accent {
+  background: rgba(34, 197, 94, 0.28);
+  color: #86efac;
+}
+
+.floating-hud-btn.active {
+  background: rgba(245, 158, 11, 0.34);
+  color: #fde68a;
+}
+
+.floating-hud-btn.menu {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+.floating-hud-btn:disabled {
+  opacity: 0.45;
+}
+
+/* Floating translucent overlay controls (landscape) */
+.tc-floating-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 12px calc(18px + env(safe-area-inset-right, 0px))
+    calc(14px + env(safe-area-inset-bottom, 0px))
+    calc(18px + env(safe-area-inset-left, 0px));
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tc-floating-overlay .tc-cluster {
+  pointer-events: auto;
+  opacity: var(--tc-opacity, 0.82);
+}
+
+/* Docked Portrait Touch Deck (never overlaps bottom DS touch screen) */
 .tc-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 8px calc(14px + env(safe-area-inset-right, 0px))
-    calc(12px + env(safe-area-inset-bottom, 0px))
+    calc(10px + env(safe-area-inset-bottom, 0px))
     calc(14px + env(safe-area-inset-left, 0px));
-  background: linear-gradient(180deg, rgba(10, 18, 28, 0.96), rgba(6, 11, 18, 0.99));
+  background: linear-gradient(180deg, rgba(10, 18, 28, 0.96), rgba(5, 10, 16, 0.99));
   border-top: 1px solid var(--border-subtle);
   flex-shrink: 0;
   user-select: none;
@@ -796,59 +873,26 @@ select {
   opacity: var(--tc-opacity, 0.9);
 }
 
-.tc-side {
+.tc-cluster {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  user-select: none;
-  -webkit-user-select: none;
   touch-action: none;
 }
 
-.play-area.pad-landscape .tc-side {
-  width: clamp(148px, 24vw, 210px);
-  padding: 8px 10px;
-  background: rgba(9, 16, 24, 0.96);
-  opacity: var(--tc-opacity, 0.9);
-  flex-shrink: 0;
-}
-
-.play-area.pad-landscape .tc-side.left {
-  border-right: 1px solid var(--border-subtle);
-}
-
-.play-area.pad-landscape .tc-side.right {
-  border-left: 1px solid var(--border-subtle);
-}
-
-.tc-top-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-}
-
-.tc-mini-btn {
-  min-width: 36px;
-  min-height: 34px;
-  padding: 6px 8px;
-  border-radius: 8px;
-}
-
 .tc-shoulder {
-  width: 78%;
-  max-width: 120px;
-  height: 30px;
-  border-radius: 10px 10px 6px 6px;
-  background: rgba(30, 47, 68, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  min-width: 52px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(20, 34, 52, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  backdrop-filter: blur(8px);
   color: var(--text-primary);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -857,10 +901,65 @@ select {
 }
 
 .tc-shoulder.on {
-  background: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.42);
   border-color: var(--plumbob-bright);
   color: #dcfce7;
-  transform: scale(0.96);
+  transform: scale(0.94);
+}
+
+/* Smooth Mobile Virtual Joystick */
+.tc-joystick {
+  position: relative;
+  width: var(--tc-size, 136px);
+  height: var(--tc-size, 136px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.tc-joy-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24, 39, 58, 0.48), rgba(10, 18, 28, 0.72));
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.tc-joystick.engaged .tc-joy-ring {
+  border-color: rgba(74, 222, 128, 0.55);
+}
+
+.tc-joy-knob {
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 70%, #14532d);
+  border: 2px solid rgba(187, 247, 208, 0.75);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 14px rgba(34, 197, 94, 0.38);
+  transition: transform 0.04s linear;
+  pointer-events: none;
+}
+
+.tc-swap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.22);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  backdrop-filter: blur(8px);
+  color: #cffafe;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tc-swap-btn:active {
+  transform: scale(0.95);
 }
 
 /* D-Pad */
@@ -940,43 +1039,47 @@ select {
 
 .tc-face-btn {
   position: absolute;
-  width: 35%;
-  height: 35%;
+  width: 36%;
+  height: 36%;
   border-radius: 50%;
-  background: rgba(30, 47, 68, 0.92);
-  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  background: rgba(17, 29, 44, 0.78);
+  border: 1.5px solid rgba(148, 163, 184, 0.34);
+  backdrop-filter: blur(8px);
   color: var(--text-primary);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   transition: transform 0.05s ease, background 0.05s ease;
 }
 
 .tc-face-btn.x {
   top: 2%;
-  left: 32.5%;
-  border-color: rgba(56, 189, 248, 0.45);
+  left: 32%;
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
 .tc-face-btn.a {
-  top: 32.5%;
+  top: 32%;
   right: 2%;
-  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(22, 163, 74, 0.36);
+  border-color: rgba(74, 222, 128, 0.75);
+  color: #dcfce7;
 }
 
 .tc-face-btn.b {
   bottom: 2%;
-  left: 32.5%;
-  border-color: rgba(245, 158, 11, 0.5);
+  left: 32%;
+  border-color: rgba(245, 158, 11, 0.55);
 }
 
 .tc-face-btn.y {
-  top: 32.5%;
+  top: 32%;
   left: 2%;
-  border-color: rgba(167, 139, 250, 0.45);
+  border-color: rgba(167, 139, 250, 0.5);
 }
 
 .tc-face-btn.on {
@@ -1086,7 +1189,12 @@ select {
   color: var(--text-muted);
 }
 
-.sheet-layout-grid,
+.sheet-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+}
+
 .sheet-action-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FastForward, Menu, Zap } from 'lucide-react';
+import { ArrowLeftRight, FastForward, Menu, Zap } from 'lucide-react';
 import {
   EmulatorStage,
   type EmulatorStageHandle,
@@ -59,10 +59,11 @@ import type {
 } from './types';
 
 const LAYOUT_CYCLE: ScreenLayout[] = [
-  'hybrid/top',
   'left/right',
   'top/bottom',
-  'hybrid/bottom',
+  'top only',
+  'bottom only',
+  'hybrid/top',
 ];
 
 export function App() {
@@ -384,10 +385,43 @@ export function App() {
     async (layout: ScreenLayout) => {
       if (layout === settings.layout) return;
       const next = { ...settings, layout };
-      await rebootWithHotSwap(next, true);
+      setSettings(next);
+      await saveSettings(next);
+      if (emulatorReady && stageRef.current) {
+        stageRef.current.setLiveOption('layout', layout);
+        stageRef.current.focusFrame();
+      }
     },
-    [settings, rebootWithHotSwap],
+    [settings, emulatorReady],
   );
+
+  const handleSwapScreen = useCallback(() => {
+    const order: ScreenLayout[] = device.portrait
+      ? ['top/bottom', 'bottom only', 'top only']
+      : ['top only', 'bottom only', 'left/right'];
+    const idx = order.indexOf(settings.layout);
+    const nextLayout = order[(idx + 1) % order.length];
+    handleChangeLayout(nextLayout);
+  }, [device.portrait, settings.layout, handleChangeLayout]);
+
+  const swapNextLabel = useMemo(() => {
+    if (settings.layout === 'top only') return 'Táctil';
+    if (settings.layout === 'bottom only') return device.portrait ? 'Dual' : 'Dual';
+    return 'Solo 3D';
+  }, [settings.layout, device.portrait]);
+
+  // Al girar el móvil entre vertical y horizontal, adapta top/bottom <-> left/right al instante sin reiniciar
+  const prevPortraitRef = useRef(device.portrait);
+  useEffect(() => {
+    if (prevPortraitRef.current === device.portrait) return;
+    prevPortraitRef.current = device.portrait;
+    if (!device.touch || !rom) return;
+    if (device.portrait && settings.layout === 'left/right') {
+      handleChangeLayout('top/bottom');
+    } else if (!device.portrait && settings.layout === 'top/bottom') {
+      handleChangeLayout('left/right');
+    }
+  }, [device.portrait, device.touch, rom, settings.layout, handleChangeLayout]);
 
   const handleUpdateSettings = useCallback(
     async (patch: Partial<UserSettings>, requiresReboot = false) => {
@@ -400,6 +434,9 @@ export function App() {
         await saveSettings(next);
         if (patch.volume !== undefined || patch.muted !== undefined) {
           stageRef.current?.setVolume(next.volume, next.muted);
+        }
+        if (patch.shader !== undefined) {
+          stageRef.current?.setLiveOption('shader', next.shader);
         }
       }
     },
@@ -660,6 +697,7 @@ export function App() {
               compact={device.compact}
               canFullscreen={device.canFullscreen}
               showPhoneButton={!device.touch}
+              onSwapScreen={handleSwapScreen}
               onOpenMenu={() => setMenuOpen(true)}
               onOpenPhone={() => setPhoneOpen(true)}
               onChangeLayout={handleChangeLayout}
@@ -679,53 +717,18 @@ export function App() {
           )}
 
           {/*
-            Estructura estable: [mando izq | escenario | mando der/completo].
-            El escenario SIEMPRE ocupa la misma posición para que al girar el móvil
-            React no desmonte el iframe (no se reinicia el juego).
+            Estructura estable: el EmulatorStage permanece siempre en el mismo árbol
+            para que girar el móvil entre vertical y horizontal nunca reinicie el juego.
           */}
           <div
             className={`play-area ${
-              touchControlsVisible ? (device.portrait ? 'pad-portrait' : 'pad-landscape') : ''
+              touchControlsVisible
+                ? landscapeControls
+                  ? 'pad-floating'
+                  : 'pad-portrait'
+                : ''
             }`}
           >
-            {landscapeControls ? (
-              <TouchControls
-                part="left"
-                scale={settings.controlsScale}
-                opacity={settings.controlsOpacity}
-                haptics={settings.haptics}
-                onInput={handlePadInput}
-                topSlot={
-                  hideTopBar ? (
-                    <>
-                      <button
-                        type="button"
-                        className="btn btn-primary tc-mini-btn"
-                        disabled={!emulatorReady}
-                        onClick={() => handleSaveSlot('quick', 'Guardado rápido')}
-                        aria-label="Guardado rápido"
-                      >
-                        <Zap size={14} />
-                      </button>
-                      <button
-                        type="button"
-                        className={`btn tc-mini-btn ${fastForward ? 'btn-active-pill' : ''}`}
-                        disabled={!emulatorReady}
-                        onClick={() => {
-                          const next = !fastForward;
-                          setFastForward(next);
-                          stageRef.current?.setFastForward(next);
-                        }}
-                        aria-label="Velocidad 2x"
-                      >
-                        <FastForward size={14} />
-                      </button>
-                    </>
-                  ) : undefined
-                }
-              />
-            ) : null}
-
             <EmulatorStage
               ref={stageRef}
               rom={rom}
@@ -741,25 +744,60 @@ export function App() {
               onError={(msg) => pushToast('error', msg)}
             />
 
+            {hideTopBar && (
+              <div className="floating-hud-pill">
+                <button
+                  type="button"
+                  className="floating-hud-btn accent"
+                  disabled={!emulatorReady}
+                  onClick={() => handleSaveSlot('quick', 'Guardado rápido')}
+                  aria-label="Guardado rápido"
+                >
+                  <Zap size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="floating-hud-btn"
+                  onClick={handleSwapScreen}
+                  aria-label="Cambiar pantalla"
+                >
+                  <ArrowLeftRight size={14} />
+                  <span>{swapNextLabel}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`floating-hud-btn ${fastForward ? 'active' : ''}`}
+                  disabled={!emulatorReady}
+                  onClick={() => {
+                    const next = !fastForward;
+                    setFastForward(next);
+                    stageRef.current?.setFastForward(next);
+                  }}
+                  aria-label="Velocidad 2x"
+                >
+                  <FastForward size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="floating-hud-btn menu"
+                  onClick={() => setMenuOpen(true)}
+                  aria-label="Menú"
+                >
+                  <Menu size={15} />
+                </button>
+              </div>
+            )}
+
             {touchControlsVisible ? (
               <TouchControls
-                part={landscapeControls ? 'right' : 'full'}
+                mode={landscapeControls ? 'floating' : 'docked'}
+                padStyle={settings.padStyle}
                 scale={settings.controlsScale}
                 opacity={settings.controlsOpacity}
                 haptics={settings.haptics}
+                swapLabel={swapNextLabel}
+                onSwapScreen={handleSwapScreen}
                 onInput={handlePadInput}
-                topSlot={
-                  hideTopBar ? (
-                    <button
-                      type="button"
-                      className="btn btn-amber tc-mini-btn"
-                      onClick={() => setMenuOpen(true)}
-                      aria-label="Menú"
-                    >
-                      <Menu size={15} />
-                    </button>
-                  ) : undefined
-                }
               />
             ) : null}
           </div>

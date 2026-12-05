@@ -17,31 +17,37 @@ const STORE_SRAM = 'sram';
 const STORE_SLOTS = 'slots';
 const STORE_SETTINGS = 'settings';
 
+export const CURRENT_SETTINGS_VERSION = 2;
+
 export function getDefaultSettings(): UserSettings {
   const hasWindow = typeof window !== 'undefined';
   const coarse =
     hasWindow && typeof window.matchMedia === 'function'
       ? window.matchMedia('(pointer: coarse)').matches
       : false;
+  const portrait = hasWindow ? window.innerHeight >= window.innerWidth : false;
   const wideScreen = hasWindow ? window.innerWidth >= 900 : true;
   const mobile = coarse || !wideScreen;
   return {
+    settingsVersion: CURRENT_SETTINGS_VERSION,
     core: 'desmume',
-    // En móvil, pantallas apiladas (como una DS real) dejan sitio al mando táctil
-    layout: mobile ? 'top/bottom' : 'hybrid/top',
+    // Vertical en móvil: dos pantallas limpias apiladas; horizontal/PC: dos pantallas limpias lado a lado (cero duplicados)
+    layout: mobile && portrait ? 'top/bottom' : 'left/right',
     pointerType: 'touch',
     micMode: 'internal',
-    internalResolution: '256x192',
+    // 2x HD por defecto (512x384) + shader 2xScaleHQ para imagen nítida sin pixelado feo
+    internalResolution: '512x384',
+    shader: '2xScaleHQ.glslp',
     volume: 0.85,
     muted: false,
     autoSaveIntervalSec: 15,
     showHudHints: !mobile,
     touchControls: 'auto',
+    padStyle: 'joystick',
     controlsScale: 'm',
-    controlsOpacity: 0.9,
+    controlsOpacity: 0.82,
     haptics: true,
-    // Saltar 1 fotograma en móvil mejora mucho la fluidez del 3D en WebAssembly
-    frameskip: coarse ? '1' : '0',
+    frameskip: '0',
   };
 }
 
@@ -218,6 +224,22 @@ export async function loadSettings(): Promise<UserSettings> {
       (store) => store.get('prefs'),
     );
     if (!stored) return defaults;
+    // Migrar automáticamente ajustes v1 antiguos (que tenían 256x192 + hybrid/top duplicado + sin shader)
+    if (stored.settingsVersion !== CURRENT_SETTINGS_VERSION) {
+      const migrated: UserSettings = {
+        ...defaults,
+        volume: typeof stored.volume === 'number' ? stored.volume : defaults.volume,
+        muted: typeof stored.muted === 'boolean' ? stored.muted : defaults.muted,
+        autoSaveIntervalSec:
+          typeof stored.autoSaveIntervalSec === 'number'
+            ? stored.autoSaveIntervalSec
+            : defaults.autoSaveIntervalSec,
+        haptics: typeof stored.haptics === 'boolean' ? stored.haptics : defaults.haptics,
+        settingsVersion: CURRENT_SETTINGS_VERSION,
+      };
+      await saveSettings(migrated).catch(() => {});
+      return migrated;
+    }
     return {
       ...defaults,
       ...stored,

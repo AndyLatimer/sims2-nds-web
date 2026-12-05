@@ -27,6 +27,10 @@
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
         overscroll-behavior: none;
+        image-rendering: auto !important;
+      }
+      body.retro-pixel #game canvas {
+        image-rendering: pixelated !important;
       }
       /* Usamos nuestro propio mando táctil fuera del juego: así no tapa la pantalla táctil de la DS */
       .ejs_virtualGamepad_parent,
@@ -178,12 +182,14 @@
 
         function mapMelondsLayout(layout) {
           switch (layout) {
+            case 'top only':
+              return 'Top Only';
+            case 'bottom only':
+              return 'Bottom Only';
             case 'left/right':
               return 'Left/Right';
             case 'top/bottom':
               return 'Top/Bottom';
-            case 'hybrid/bottom':
-              return 'Hybrid Bottom';
             case 'hybrid/top':
             default:
               return 'Hybrid Top';
@@ -372,8 +378,15 @@
           window.EJS_startOnLoaded = true;
           window.EJS_color = '#22c55e';
           window.EJS_threads = false;
+          // Evita que EmulatorJS sobrescriba nuestros ajustes HD / vista limpia con su caché localStorage
+          window.EJS_disableLocalStorage = true;
           if (payload.touchDevice) {
             document.body.classList.add('touch-device');
+          }
+          if (payload.shader === 'disabled') {
+            document.body.classList.add('retro-pixel');
+          } else {
+            document.body.classList.remove('retro-pixel');
           }
 
           if (payload.core === 'melonds' && payload.biosFiles) {
@@ -397,12 +410,15 @@
           }
 
           const saveSec = Math.max(5, Number(payload.autoSaveIntervalSec) || 15);
+          const activeShader = payload.shader || '2xScaleHQ.glslp';
+          const res = payload.internalResolution || '512x384';
           if (window.EJS_core === 'melonds') {
             window.EJS_defaultOptions = {
               melonds_screen_layout: mapMelondsLayout(payload.layout),
               melonds_touch_mode: payload.pointerType === 'mouse' ? 'Mouse' : 'Touch',
               melonds_mic_input: payload.micMode === 'silent' ? 'None' : 'Blow Noise',
               melonds_use_fw_settings: 'enabled',
+              shader: activeShader,
               'save-state-location': 'keep in browser',
               'save-save-interval': String(saveSec),
               'virtual-gamepad': 'disabled',
@@ -410,14 +426,21 @@
           } else {
             window.EJS_defaultOptions = {
               desmume_firmware_language: 'Spanish',
-              desmume_screens_layout: payload.layout || 'hybrid/top',
+              desmume_screens_layout: payload.layout || 'left/right',
               desmume_pointer_type: payload.pointerType || 'touch',
               desmume_mic_mode: payload.micMode === 'silent' ? 'none' : 'internal',
-              desmume_internal_resolution: payload.internalResolution || '256x192',
+              desmume_internal_resolution: res,
+              desmume_gfx_highres_interpolate_color: 'enabled',
+              desmume_gfx_texture_smoothing: 'enabled',
+              desmume_gfx_multisampling: res === '256x192' ? 'disabled' : '2',
+              desmume_gfx_txthack: 'enabled',
+              desmume_gfx_edgemark: 'enabled',
               desmume_hybrid_layout_scale: '3',
-              desmume_hybrid_showboth_screens: 'enabled',
+              // 'disabled' evita duplicar la pantalla principal en el lateral derecho
+              desmume_hybrid_showboth_screens: 'disabled',
               desmume_screens_gap: '0',
               desmume_frameskip: String(payload.frameskip || '0'),
+              shader: activeShader,
               'save-state-location': 'keep in browser',
               'save-save-interval': String(saveSec),
               'virtual-gamepad': 'disabled',
@@ -644,6 +667,38 @@
                   requestId: msg.requestId,
                   ok,
                 });
+                break;
+              }
+              case 'SET_LIVE_OPTION': {
+                const emu = getEmulator();
+                const gm = getGameManager();
+                let key = msg.key;
+                let value = msg.value;
+                if (key === 'layout') {
+                  if (window.EJS_core === 'melonds') {
+                    key = 'melonds_screen_layout';
+                    value = mapMelondsLayout(value);
+                  } else {
+                    key = 'desmume_screens_layout';
+                  }
+                }
+                if (key === 'shader') {
+                  if (value === 'disabled') {
+                    document.body.classList.add('retro-pixel');
+                  } else {
+                    document.body.classList.remove('retro-pixel');
+                  }
+                }
+                if (emu && typeof emu.menuOptionChanged === 'function') {
+                  emu.menuOptionChanged(key, value);
+                  if (typeof emu.handleResize === 'function') {
+                    setTimeout(() => {
+                      try { emu.handleResize(); } catch {}
+                    }, 30);
+                  }
+                } else if (gm && typeof gm.setVariable === 'function') {
+                  gm.setVariable(key, value);
+                }
                 break;
               }
               case 'SET_FAST_FORWARD': {

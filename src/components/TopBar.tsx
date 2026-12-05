@@ -1,4 +1,5 @@
 import {
+  ArrowLeftRight,
   BookOpen,
   Columns2,
   FastForward,
@@ -7,11 +8,12 @@ import {
   Maximize2,
   Menu,
   Minimize2,
-  PanelTop,
+  Monitor,
   Rows2,
   Save,
   Settings,
   Smartphone,
+  Touchpad,
   Upload,
   Zap,
 } from 'lucide-react';
@@ -29,6 +31,7 @@ interface TopBarProps {
   compact: boolean;
   canFullscreen: boolean;
   showPhoneButton: boolean;
+  onSwapScreen: () => void;
   onOpenMenu: () => void;
   onOpenPhone: () => void;
   onChangeLayout: (layout: ScreenLayout) => void;
@@ -49,28 +52,34 @@ const LAYOUT_OPTIONS_INTERNAL: Array<{
   icon: typeof LayoutPanelTop;
 }> = [
   {
-    id: 'hybrid/top',
-    label: 'Híbrido',
-    title: 'Vista recomendada: pantalla principal grande + táctil lateral',
-    icon: LayoutPanelTop,
-  },
-  {
     id: 'left/right',
-    label: 'Lado a lado',
-    title: 'Dos pantallas en paralelo',
+    label: 'Dual',
+    title: 'Dos pantallas limpias lado a lado (sin duplicar)',
     icon: Columns2,
   },
   {
     id: 'top/bottom',
     label: 'Vertical',
-    title: 'Nintendo DS clásica arriba y abajo',
+    title: 'Nintendo DS clásica arriba y abajo (ideal móvil vertical)',
     icon: Rows2,
   },
   {
-    id: 'hybrid/bottom',
-    label: 'Táctil Grande',
-    title: 'Amplía la pantalla táctil para pintar cuadros o limpiar',
-    icon: PanelTop,
+    id: 'top only',
+    label: 'Solo 3D',
+    title: 'Pantalla principal a pantalla completa (estilo juego móvil)',
+    icon: Monitor,
+  },
+  {
+    id: 'bottom only',
+    label: 'Solo Táctil',
+    title: 'Pantalla táctil gigante para pintar, aspirar y menús',
+    icon: Touchpad,
+  },
+  {
+    id: 'hybrid/top',
+    label: 'Grande + Táctil',
+    title: '3D grande a la izquierda y solo la táctil a la derecha',
+    icon: LayoutPanelTop,
   },
 ];
 
@@ -100,6 +109,7 @@ export function TopBar({
   compact,
   canFullscreen,
   showPhoneButton,
+  onSwapScreen,
   onOpenMenu,
   onOpenPhone,
   onChangeLayout,
@@ -136,6 +146,15 @@ export function TopBar({
         <div className="topbar-right">
           <button
             type="button"
+            className="btn btn-touch"
+            onClick={onSwapScreen}
+            aria-label="Cambiar vista de pantalla"
+            title="Alternar pantalla"
+          >
+            <ArrowLeftRight size={16} />
+          </button>
+          <button
+            type="button"
             className="btn btn-primary btn-touch"
             disabled={!emulatorReady}
             onClick={onQuickSave}
@@ -151,15 +170,6 @@ export function TopBar({
             aria-label="Cargar guardado rápido"
           >
             <Upload size={16} />
-          </button>
-          <button
-            type="button"
-            className={`btn btn-touch ${fastForward ? 'btn-active-pill' : ''}`}
-            disabled={!emulatorReady}
-            onClick={onToggleFastForward}
-            aria-label="Acelerar"
-          >
-            <FastForward size={16} />
           </button>
           <button
             type="button"

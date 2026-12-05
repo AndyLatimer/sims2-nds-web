@@ -1,16 +1,30 @@
 export type EmulatorCore = 'desmume' | 'melonds';
 
 export type ScreenLayout =
-  | 'hybrid/top'
-  | 'left/right'
+  | 'top only'
+  | 'bottom only'
   | 'top/bottom'
-  | 'hybrid/bottom';
+  | 'left/right'
+  | 'hybrid/top';
 
 export type PointerType = 'touch' | 'mouse';
 
 export type MicMode = 'internal' | 'silent';
 
-export type InternalResolution = '256x192' | '512x384';
+export type InternalResolution =
+  | '256x192'
+  | '512x384'
+  | '768x576'
+  | '1024x768';
+
+export type VideoShader =
+  | '2xScaleHQ.glslp'
+  | '4xScaleHQ.glslp'
+  | 'sabr'
+  | 'bicubic'
+  | 'disabled';
+
+export type TouchPadStyle = 'joystick' | 'dpad';
 
 export type TouchControlsMode = 'auto' | 'on' | 'off';
 
@@ -81,16 +95,19 @@ export interface SaveSlotRecord extends SaveSlotMeta {
 }
 
 export interface UserSettings {
+  settingsVersion: number;
   core: EmulatorCore;
   layout: ScreenLayout;
   pointerType: PointerType;
   micMode: MicMode;
   internalResolution: InternalResolution;
+  shader: VideoShader;
   volume: number;
   muted: boolean;
   autoSaveIntervalSec: number;
   showHudHints: boolean;
   touchControls: TouchControlsMode;
+  padStyle: TouchPadStyle;
   controlsScale: ControlsScale;
   controlsOpacity: number;
   haptics: boolean;
@@ -132,6 +149,7 @@ export interface BootPayload {
   pointerType: PointerType;
   micMode: MicMode;
   internalResolution: InternalResolution;
+  shader: VideoShader;
   volume: number;
   muted: boolean;
   autoSaveIntervalSec: number;

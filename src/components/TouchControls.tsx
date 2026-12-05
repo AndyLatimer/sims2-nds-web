@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Mic } from 'lucide-react';
-import type { ControlsScale } from '../types';
+import { ArrowLeftRight, Mic } from 'lucide-react';
+import type { ControlsScale, TouchPadStyle } from '../types';
 
 /** Índices RetroPad que usa EmulatorJS / libretro */
 export const PAD = {
@@ -19,19 +19,20 @@ export const PAD = {
   MIC: 14, // L3 = micrófono en el núcleo DeSmuME
 } as const;
 
-type PadPart = 'full' | 'left' | 'right';
+type PadMode = 'docked' | 'floating';
 
 interface TouchControlsProps {
-  part: PadPart;
+  mode: PadMode;
+  padStyle: TouchPadStyle;
   scale: ControlsScale;
   opacity: number;
   haptics: boolean;
+  swapLabel?: string;
+  onSwapScreen?: () => void;
   onInput: (index: number, pressed: boolean) => void;
-  /** Botones extra (menú, guardado rápido) en la parte superior de cada lado en horizontal */
-  topSlot?: React.ReactNode;
 }
 
-const SCALE_PX: Record<ControlsScale, number> = { s: 118, m: 142, l: 166 };
+const SCALE_PX: Record<ControlsScale, number> = { s: 114, m: 136, l: 158 };
 
 interface Direction {
   index: number;
@@ -68,11 +69,21 @@ function vibrate(enabled: boolean) {
   }
 }
 
-/**
- * Hook genérico multitáctil: cada dedo (pointerId) aporta un conjunto de botones;
- * la unión de todos se compara con el estado anterior para emitir press/release.
- * Permite deslizar el dedo entre direcciones o botones sin levantarlo.
- */
+function useReleaseOnHide(releaseAll: () => void) {
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') releaseAll();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('blur', releaseAll);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('blur', releaseAll);
+      releaseAll();
+    };
+  }, [releaseAll]);
+}
+
 function usePadZone(
   resolve: (el: HTMLElement, x: number, y: number) => number[],
   onInput: (index: number, pressed: boolean) => void,
@@ -103,6 +114,7 @@ function usePadZone(
   const handlers = {
     onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
       e.preventDefault();
+      e.stopPropagation();
       e.currentTarget.setPointerCapture?.(e.pointerId);
       pointers.current.set(e.pointerId, resolve(e.currentTarget, e.clientX, e.clientY));
       commit();
@@ -110,6 +122,7 @@ function usePadZone(
     onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
       if (!pointers.current.has(e.pointerId)) return;
       e.preventDefault();
+      e.stopPropagation();
       pointers.current.set(e.pointerId, resolve(e.currentTarget, e.clientX, e.clientY));
       commit();
     },
@@ -146,10 +159,102 @@ function radialResolver(dirs: Direction[], maxAngle: number, deadZone: number) {
   };
 }
 
-// Cruceta: 8 direcciones (diagonales = 45° cada una)
-const resolveDpad = radialResolver(DPAD_DIRS, 67.5, 0.18);
-// Botones: diagonales estrechas para pulsar A+B, etc. solo a propósito
+const resolveDpad = radialResolver(DPAD_DIRS, 67.5, 0.16);
 const resolveFace = radialResolver(FACE_DIRS, 56, 0.12);
+
+/** Joystick virtual estilo juego móvil nativo (8 direcciones suaves + puck visual) */
+function VirtualJoystick(props: {
+  onInput: TouchControlsProps['onInput'];
+  haptics: boolean;
+}) {
+  const activePointer = useRef<number | null>(null);
+  const pressed = useRef(new Set<number>());
+  const [knob, setKnob] = useState({ x: 0, y: 0, engaged: false });
+
+  const applyDirs = useCallback(
+    (dirs: number[]) => {
+      const next = new Set(dirs);
+      let newlyPressed = false;
+      for (const i of next) {
+        if (!pressed.current.has(i)) {
+          props.onInput(i, true);
+          newlyPressed = true;
+        }
+      }
+      for (const i of pressed.current) {
+        if (!next.has(i)) props.onInput(i, false);
+      }
+      if (newlyPressed) vibrate(props.haptics);
+      pressed.current = next;
+    },
+    [props.onInput, props.haptics],
+  );
+
+  const releaseAll = useCallback(() => {
+    activePointer.current = null;
+    applyDirs([]);
+    setKnob({ x: 0, y: 0, engaged: false });
+  }, [applyDirs]);
+
+  useReleaseOnHide(releaseAll);
+
+  const updateFromPointer = (el: HTMLElement, clientX: number, clientY: number) => {
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const maxRadius = rect.width * 0.34;
+    const dist = Math.hypot(dx, dy);
+    const clampedDist = Math.min(dist, maxRadius);
+    const rad = Math.atan2(dy, dx);
+    setKnob({
+      x: dist > 0 ? Math.cos(rad) * clampedDist : 0,
+      y: dist > 0 ? Math.sin(rad) * clampedDist : 0,
+      engaged: true,
+    });
+    if (dist < rect.width * 0.11) {
+      applyDirs([]);
+      return;
+    }
+    const deg = ((rad * 180) / Math.PI + 360) % 360;
+    const dirs = DPAD_DIRS.filter((d) => angularDistance(deg, d.angle) < 67.5).map((d) => d.index);
+    applyDirs(dirs);
+  };
+
+  return (
+    <div
+      className={`tc-joystick ${knob.engaged ? 'engaged' : ''}`}
+      aria-label="Joystick táctil"
+      onPointerDown={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        activePointer.current = e.pointerId;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        updateFromPointer(e.currentTarget, e.clientX, e.clientY);
+      }}
+      onPointerMove={(e) => {
+        if (activePointer.current !== e.pointerId) return;
+        e.preventDefault();
+        e.stopPropagation();
+        updateFromPointer(e.currentTarget, e.clientX, e.clientY);
+      }}
+      onPointerUp={(e) => {
+        if (activePointer.current === e.pointerId) releaseAll();
+      }}
+      onPointerCancel={(e) => {
+        if (activePointer.current === e.pointerId) releaseAll();
+      }}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <div className="tc-joy-ring" />
+      <div
+        className="tc-joy-knob"
+        style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }}
+      />
+    </div>
+  );
+}
 
 function DPad(props: { onInput: TouchControlsProps['onInput']; haptics: boolean }) {
   const { handlers, active, releaseAll } = usePadZone(resolveDpad, props.onInput, props.haptics);
@@ -203,29 +308,15 @@ function HoldButton(props: {
   );
 }
 
-/** Suelta todos los botones si la app pasa a segundo plano (evita teclas “pegadas”). */
-function useReleaseOnHide(releaseAll: () => void) {
-  useEffect(() => {
-    const onHide = () => {
-      if (document.visibilityState === 'hidden') releaseAll();
-    };
-    document.addEventListener('visibilitychange', onHide);
-    window.addEventListener('blur', releaseAll);
-    return () => {
-      document.removeEventListener('visibilitychange', onHide);
-      window.removeEventListener('blur', releaseAll);
-      releaseAll();
-    };
-  }, [releaseAll]);
-}
-
 export function TouchControls({
-  part,
+  mode,
+  padStyle,
   scale,
   opacity,
   haptics,
+  swapLabel,
+  onSwapScreen,
   onInput,
-  topSlot,
 }: TouchControlsProps) {
   const style = {
     '--tc-size': `${SCALE_PX[scale]}px`,
@@ -234,24 +325,18 @@ export function TouchControls({
 
   const shared = { onInput, haptics };
 
-  const leftCluster = (
-    <>
-      <HoldButton index={PAD.L} className="tc-shoulder l" label="L" ariaLabel="Botón L" {...shared} />
-      <DPad {...shared} />
-      <HoldButton
-        index={PAD.SELECT}
-        className="tc-pill"
-        label="SELECT"
-        ariaLabel="Select"
-        {...shared}
-      />
-    </>
+  const leftSide = (
+    <div className="tc-cluster left">
+      <div className="tc-row">
+        <HoldButton index={PAD.L} className="tc-shoulder l" label="L" ariaLabel="Botón L" {...shared} />
+        <HoldButton index={PAD.SELECT} className="tc-pill" label="SEL" ariaLabel="Select" {...shared} />
+      </div>
+      {padStyle === 'joystick' ? <VirtualJoystick {...shared} /> : <DPad {...shared} />}
+    </div>
   );
 
-  const rightCluster = (
-    <>
-      <HoldButton index={PAD.R} className="tc-shoulder r" label="R" ariaLabel="Botón R" {...shared} />
-      <FaceButtons {...shared} />
+  const rightSide = (
+    <div className="tc-cluster right">
       <div className="tc-row">
         <HoldButton
           index={PAD.MIC}
@@ -261,30 +346,40 @@ export function TouchControls({
           {...shared}
         />
         <HoldButton index={PAD.START} className="tc-pill" label="START" ariaLabel="Start" {...shared} />
+        <HoldButton index={PAD.R} className="tc-shoulder r" label="R" ariaLabel="Botón R" {...shared} />
       </div>
-    </>
+      <FaceButtons {...shared} />
+      {onSwapScreen && (
+        <button
+          type="button"
+          className="tc-swap-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            vibrate(haptics);
+            onSwapScreen();
+          }}
+          aria-label="Cambiar pantalla"
+        >
+          <ArrowLeftRight size={13} />
+          <span>{swapLabel || 'Pantalla'}</span>
+        </button>
+      )}
+    </div>
   );
 
-  if (part === 'left') {
+  if (mode === 'floating') {
     return (
-      <div className="tc-side left" style={style}>
-        {topSlot ? <div className="tc-top-slot">{topSlot}</div> : null}
-        {leftCluster}
+      <div className="tc-floating-overlay" style={style}>
+        {leftSide}
+        {rightSide}
       </div>
     );
   }
-  if (part === 'right') {
-    return (
-      <div className="tc-side right" style={style}>
-        {topSlot ? <div className="tc-top-slot">{topSlot}</div> : null}
-        {rightCluster}
-      </div>
-    );
-  }
+
   return (
     <div className="tc-panel" style={style}>
-      <div className="tc-side left">{leftCluster}</div>
-      <div className="tc-side right">{rightCluster}</div>
+      {leftSide}
+      {rightSide}
     </div>
   );
 }
