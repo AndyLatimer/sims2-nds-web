@@ -124,6 +124,7 @@ export interface ToastMessage {
 
 export interface BootPayload {
   romBuffer: ArrayBuffer;
+  fileName: string;
   gameName: string;
   gameId: number;
   core: EmulatorCore;

@@ -71,7 +71,9 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
     const iframeRef = useRef<HTMLIFrameElement | null>(null);
     const pendingRef = useRef<Map<string, PendingRequest>>(new Map());
     const [booting, setBooting] = useState(true);
+    const [bootStatus, setBootStatus] = useState<string | null>(null);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const startedRef = useRef(false);
 
     const latestPropsRef = useRef({
       rom,
@@ -168,9 +170,12 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
     }));
 
     useEffect(() => {
+      startedRef.current = false;
       setBooting(true);
+      setBootStatus(null);
       setErrorMsg(null);
       onReadyChange(false);
+      let bootSent = false;
 
       const handleMessage = (event: MessageEvent) => {
         if (event.origin !== window.location.origin) return;
@@ -191,6 +196,8 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
 
         switch (msg.type) {
           case 'FRAME_READY': {
+            if (bootSent) break;
+            bootSent = true;
             const cur = latestPropsRef.current;
             const romCopy = cur.rom.buffer.slice(0);
             const transferables: Transferable[] = [romCopy];
@@ -223,6 +230,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
 
             const payload: BootPayload = {
               romBuffer: romCopy,
+              fileName: cur.rom.fileName,
               gameName: cur.rom.header.isSims2
                 ? 'Los Sims 2 (NDS)'
                 : cur.rom.header.title,
@@ -250,8 +258,16 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
             );
             break;
           }
+          case 'BOOT_STATUS': {
+            if (typeof msg.text === 'string' && msg.text.trim()) {
+              setBootStatus(msg.text.trim());
+            }
+            break;
+          }
           case 'GAME_STARTED': {
+            startedRef.current = true;
             setBooting(false);
+            setBootStatus(null);
             setErrorMsg(null);
             onReadyChange(true);
             iframeRef.current?.focus();
@@ -297,7 +313,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                 ? msg.message
                 : 'Error en el emulador Nintendo DS';
             resolvePending(msg.requestId, null);
-            if (booting) {
+            if (!startedRef.current) {
               setErrorMsg(text);
               setBooting(false);
             }
@@ -329,6 +345,12 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
             title="Los Sims 2 Nintendo DS"
             className="emulator-iframe"
             allow="autoplay; fullscreen; gamepad"
+            onLoad={() => {
+              iframeRef.current?.contentWindow?.postMessage(
+                { type: 'PING' },
+                window.location.origin,
+              );
+            }}
           />
 
           {booting && !errorMsg && (
@@ -338,8 +360,14 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                 Preparando Las Rarezas en Español...
               </div>
               <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', maxWidth: 420 }}>
-                Cargando núcleo <strong>{settings.core === 'desmume' ? 'DeSmuME' : 'melonDS'}</strong>{' '}
-                y restaurando tu partida persistente.
+                {bootStatus
+                  ? bootStatus
+                  : (
+                    <>
+                      Cargando núcleo <strong>{settings.core === 'desmume' ? 'DeSmuME' : 'melonDS'}</strong>{' '}
+                      y restaurando tu partida persistente.
+                    </>
+                  )}
               </div>
             </div>
           )}
