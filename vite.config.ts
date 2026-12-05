@@ -4,6 +4,9 @@ import { localStorageSyncPlugin } from './vite-plugins/localStorageSync';
 
 export default defineConfig({
   base: './',
+  define: {
+    __APP_BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+  },
   plugins: [react(), localStorageSyncPlugin()],
   server: {
     port: 5173,

@@ -22,6 +22,12 @@
       html,
       body,
       #game,
+      html,
+      body,
+      #game,
+      #game * {
+        cursor: default !important;
+      }
       #game canvas {
         touch-action: none;
         -webkit-touch-callout: none;
@@ -46,7 +52,7 @@
     <div id="game"></div>
     <script>
       (function () {
-        // Evita que EmulatorJS secuestre y oculte el cursor del ratón en PC (Pointer Lock)
+        // 1) Evita que EmulatorJS/Emscripten secuestren u oculten el cursor del ratón en PC (Edge/Chrome/Firefox)
         try {
           const noopLock = function () {
             return Promise.resolve();
@@ -61,6 +67,44 @@
             HTMLCanvasElement.prototype.mozRequestPointerLock = noopLock;
             HTMLCanvasElement.prototype.webkitRequestPointerLock = noopLock;
           }
+          const isHiddenCursor = (val) => {
+            if (typeof val !== 'string') return false;
+            const v = val.trim().toLowerCase();
+            return v === 'none' || v.includes('data:image/gif');
+          };
+          const origSetProperty = CSSStyleDeclaration.prototype.setProperty;
+          CSSStyleDeclaration.prototype.setProperty = function (prop, value, priority) {
+            if (String(prop).toLowerCase() === 'cursor' && isHiddenCursor(value)) {
+              return origSetProperty.call(this, 'cursor', 'pointer', 'important');
+            }
+            return origSetProperty.call(this, prop, value, priority);
+          };
+          const cursorDesc = Object.getOwnPropertyDescriptor(CSSStyleDeclaration.prototype, 'cursor');
+          if (cursorDesc && cursorDesc.set) {
+            Object.defineProperty(CSSStyleDeclaration.prototype, 'cursor', {
+              configurable: true,
+              get: cursorDesc.get,
+              set(val) {
+                return cursorDesc.set.call(this, isHiddenCursor(val) ? 'pointer' : val);
+              },
+            });
+          }
+          // Vigila cambios directos en el atributo style del canvas/body (p.ej. Emscripten SDL_ShowCursor)
+          const fixCursorAttrs = () => {
+            const nodes = document.querySelectorAll('body, #game, #game canvas');
+            for (const el of nodes) {
+              const s = el.getAttribute('style');
+              if (s && (s.includes('cursor: none') || s.includes('cursor:none') || s.includes('data:image/gif'))) {
+                el.style.setProperty('cursor', el.tagName === 'CANVAS' ? 'pointer' : 'default', 'important');
+              }
+            }
+          };
+          new MutationObserver(fixCursorAttrs).observe(document.documentElement, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['style'],
+            childList: true,
+          });
         } catch {}
 
         const CDN_DATA = 'https://cdn.emulatorjs.org/stable/data/';

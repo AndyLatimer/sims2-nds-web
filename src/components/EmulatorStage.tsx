@@ -349,7 +349,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
           <iframe
             key={bootGeneration}
             ref={iframeRef}
-            src={`${import.meta.env.BASE_URL}emulator-frame.html`}
+            src={`${import.meta.env.BASE_URL}emulator-frame.html?v=${typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : 'dev'}`}
             title="Los Sims 2 Nintendo DS"
             className="emulator-iframe"
             allow="autoplay; fullscreen; gamepad"
