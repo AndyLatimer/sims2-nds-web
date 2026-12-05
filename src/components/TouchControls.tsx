@@ -162,7 +162,7 @@ function radialResolver(dirs: Direction[], maxAngle: number, deadZone: number) {
 const resolveDpad = radialResolver(DPAD_DIRS, 67.5, 0.16);
 const resolveFace = radialResolver(FACE_DIRS, 56, 0.12);
 
-/** Joystick virtual estilo juego móvil nativo (8 direcciones suaves + puck visual) */
+/** Joystick virtual estilo juego móvil nativo (8 direcciones suaves + indicadores luminosos) */
 function VirtualJoystick(props: {
   onInput: TouchControlsProps['onInput'];
   haptics: boolean;
@@ -170,6 +170,7 @@ function VirtualJoystick(props: {
   const activePointer = useRef<number | null>(null);
   const pressed = useRef(new Set<number>());
   const [knob, setKnob] = useState({ x: 0, y: 0, engaged: false });
+  const [activeDirs, setActiveDirs] = useState<Set<number>>(new Set());
 
   const applyDirs = useCallback(
     (dirs: number[]) => {
@@ -186,6 +187,7 @@ function VirtualJoystick(props: {
       }
       if (newlyPressed) vibrate(props.haptics);
       pressed.current = next;
+      setActiveDirs(new Set(next));
     },
     [props.onInput, props.haptics],
   );
@@ -247,7 +249,12 @@ function VirtualJoystick(props: {
       }}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <div className="tc-joy-ring" />
+      <div className="tc-joy-ring">
+        <span className={`tc-joy-arrow up ${activeDirs.has(PAD.UP) ? 'on' : ''}`}>▲</span>
+        <span className={`tc-joy-arrow down ${activeDirs.has(PAD.DOWN) ? 'on' : ''}`}>▼</span>
+        <span className={`tc-joy-arrow left ${activeDirs.has(PAD.LEFT) ? 'on' : ''}`}>◀</span>
+        <span className={`tc-joy-arrow right ${activeDirs.has(PAD.RIGHT) ? 'on' : ''}`}>▶</span>
+      </div>
       <div
         className="tc-joy-knob"
         style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }}

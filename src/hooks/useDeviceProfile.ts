@@ -18,8 +18,13 @@ export interface DeviceProfile {
 function readProfile(gamepadConnected: boolean): DeviceProfile {
   const mq = (q: string) =>
     typeof window.matchMedia === 'function' && window.matchMedia(q).matches;
-  const touch = mq('(pointer: coarse)') || navigator.maxTouchPoints > 1;
   const ua = navigator.userAgent;
+  const isMobileUa = /Android|iPhone|iPad|iPod|Mobile|Nubia|RedMagic|NX\d+/i.test(ua);
+  const touch =
+    mq('(pointer: coarse)') ||
+    navigator.maxTouchPoints > 0 ||
+    'ontouchstart' in window ||
+    isMobileUa;
   const isIOS =
     /iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && navigator.maxTouchPoints > 1);
   const standalone =
@@ -27,7 +32,7 @@ function readProfile(gamepadConnected: boolean): DeviceProfile {
     mq('(display-mode: fullscreen)') ||
     Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
   const portrait = window.innerHeight >= window.innerWidth;
-  const compact = touch || window.innerWidth < 900;
+  const compact = isMobileUa || touch || window.innerWidth < 900;
   const canFullscreen =
     typeof document.documentElement.requestFullscreen === 'function' && !standalone;
   return { touch, compact, portrait, isIOS, standalone, canFullscreen, gamepadConnected };

@@ -3,6 +3,7 @@ import {
   BookOpen,
   Columns2,
   FastForward,
+  Gamepad2,
   HardDrive,
   LayoutPanelTop,
   Maximize2,
@@ -31,6 +32,8 @@ interface TopBarProps {
   compact: boolean;
   canFullscreen: boolean;
   showPhoneButton: boolean;
+  touchControlsVisible: boolean;
+  onToggleTouchControls: () => void;
   onSwapScreen: () => void;
   onOpenMenu: () => void;
   onOpenPhone: () => void;
@@ -109,6 +112,8 @@ export function TopBar({
   compact,
   canFullscreen,
   showPhoneButton,
+  touchControlsVisible,
+  onToggleTouchControls,
   onSwapScreen,
   onOpenMenu,
   onOpenPhone,
@@ -301,6 +306,19 @@ export function TopBar({
           title="Ajustes del emulador y ROM"
         >
           <Settings size={15} />
+        </button>
+
+        <button
+          type="button"
+          className={`btn btn-icon ${touchControlsVisible ? 'btn-primary' : ''}`}
+          onClick={onToggleTouchControls}
+          title={
+            touchControlsVisible
+              ? 'Ocultar mando táctil en pantalla'
+              : 'Mostrar mando táctil en pantalla (estilo móvil)'
+          }
+        >
+          <Gamepad2 size={15} />
         </button>
 
         {showPhoneButton && (

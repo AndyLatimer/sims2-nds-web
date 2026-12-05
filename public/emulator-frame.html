@@ -28,17 +28,16 @@
         -webkit-tap-highlight-color: transparent;
         overscroll-behavior: none;
         image-rendering: auto !important;
+        cursor: pointer !important;
       }
       body.retro-pixel #game canvas {
         image-rendering: pixelated !important;
       }
-      /* Usamos nuestro propio mando táctil fuera del juego: así no tapa la pantalla táctil de la DS */
+      /* Usamos nuestro propio mando táctil y HUD: ocultamos controles redundantes de EmulatorJS */
       .ejs_virtualGamepad_parent,
-      [class*='virtualGamepad'] {
-        display: none !important;
-      }
-      /* En móvil, la barra de EmulatorJS se oculta: la app ya ofrece guardar/cargar/volumen */
-      body.touch-device .ejs_menu_bar {
+      [class*='virtualGamepad'],
+      .ejs_menu_bar,
+      .ejs_menu_button {
         display: none !important;
       }
     </style>
@@ -47,6 +46,23 @@
     <div id="game"></div>
     <script>
       (function () {
+        // Evita que EmulatorJS secuestre y oculte el cursor del ratón en PC (Pointer Lock)
+        try {
+          const noopLock = function () {
+            return Promise.resolve();
+          };
+          if (typeof Element !== 'undefined') {
+            Element.prototype.requestPointerLock = noopLock;
+            Element.prototype.mozRequestPointerLock = noopLock;
+            Element.prototype.webkitRequestPointerLock = noopLock;
+          }
+          if (typeof HTMLCanvasElement !== 'undefined') {
+            HTMLCanvasElement.prototype.requestPointerLock = noopLock;
+            HTMLCanvasElement.prototype.mozRequestPointerLock = noopLock;
+            HTMLCanvasElement.prototype.webkitRequestPointerLock = noopLock;
+          }
+        } catch {}
+
         const CDN_DATA = 'https://cdn.emulatorjs.org/stable/data/';
         let booted = false;
         let started = false;
@@ -419,6 +435,7 @@
               melonds_mic_input: payload.micMode === 'silent' ? 'None' : 'Blow Noise',
               melonds_use_fw_settings: 'enabled',
               shader: activeShader,
+              lockMouse: 'disabled',
               'save-state-location': 'keep in browser',
               'save-save-interval': String(saveSec),
               'virtual-gamepad': 'disabled',
@@ -441,6 +458,7 @@
               desmume_screens_gap: '0',
               desmume_frameskip: String(payload.frameskip || '0'),
               shader: activeShader,
+              lockMouse: 'disabled',
               'save-state-location': 'keep in browser',
               'save-save-interval': String(saveSec),
               'virtual-gamepad': 'disabled',
@@ -505,6 +523,17 @@
             if (statusPollTimer) {
               clearInterval(statusPollTimer);
               statusPollTimer = null;
+            }
+
+            const emu = getEmulator();
+            if (emu) {
+              emu.enableMouseLock = false;
+              if (typeof emu.menuOptionChanged === 'function') {
+                try { emu.menuOptionChanged('lockMouse', 'disabled'); } catch {}
+              }
+            }
+            if (document.pointerLockElement && document.exitPointerLock) {
+              try { document.exitPointerLock(); } catch {}
             }
 
             applyAudioSettings(

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeftRight, FastForward, Menu, Zap } from 'lucide-react';
+import { ArrowLeftRight, FastForward, Menu, RotateCcw, Zap } from 'lucide-react';
 import {
   EmulatorStage,
   type EmulatorStageHandle,
@@ -402,7 +402,15 @@ export function App() {
     const idx = order.indexOf(settings.layout);
     const nextLayout = order[(idx + 1) % order.length];
     handleChangeLayout(nextLayout);
-  }, [device.portrait, settings.layout, handleChangeLayout]);
+    const names: Record<ScreenLayout, string> = {
+      'top only': 'Solo 3D (Pantalla completa)',
+      'bottom only': 'Solo Táctil (Lápiz gigante)',
+      'left/right': 'Dual horizontal',
+      'top/bottom': 'Vertical DS',
+      'hybrid/top': 'Grande + Táctil',
+    };
+    pushToast('info', `Vista: ${names[nextLayout]}`);
+  }, [device.portrait, settings.layout, handleChangeLayout, pushToast]);
 
   const swapNextLabel = useMemo(() => {
     if (settings.layout === 'top only') return 'Táctil';
@@ -697,6 +705,8 @@ export function App() {
               compact={device.compact}
               canFullscreen={device.canFullscreen}
               showPhoneButton={!device.touch}
+              touchControlsVisible={touchControlsVisible}
+              onToggleTouchControls={toggleTouchControls}
               onSwapScreen={handleSwapScreen}
               onOpenMenu={() => setMenuOpen(true)}
               onOpenPhone={() => setPhoneOpen(true)}
@@ -758,6 +768,15 @@ export function App() {
                 <button
                   type="button"
                   className="floating-hud-btn"
+                  disabled={!emulatorReady || !hasQuickSlot}
+                  onClick={() => handleLoadSlot('quick')}
+                  aria-label="Cargar guardado rápido"
+                >
+                  <RotateCcw size={13} />
+                </button>
+                <button
+                  type="button"
+                  className="floating-hud-btn"
                   onClick={handleSwapScreen}
                   aria-label="Cambiar pantalla"
                 >
@@ -805,6 +824,9 @@ export function App() {
           <MobileMenuSheet
             open={menuOpen}
             layout={settings.layout}
+            internalResolution={settings.internalResolution}
+            shader={settings.shader}
+            padStyle={settings.padStyle}
             emulatorReady={emulatorReady}
             touchControlsVisible={touchControlsVisible}
             canFullscreen={device.canFullscreen}
@@ -813,6 +835,15 @@ export function App() {
             standalone={device.standalone}
             onClose={() => setMenuOpen(false)}
             onChangeLayout={handleChangeLayout}
+            onApplyGraphicsPreset={(res, shader) =>
+              handleUpdateSettings({ internalResolution: res, shader, frameskip: '0' }, true)
+            }
+            onTogglePadStyle={() =>
+              handleUpdateSettings(
+                { padStyle: settings.padStyle === 'joystick' ? 'dpad' : 'joystick' },
+                false,
+              )
+            }
             onFlushSram={handleFlushSram}
             onOpenSaves={() => setActiveDrawer('saves')}
             onOpenGuide={() => setActiveDrawer('guide')}
