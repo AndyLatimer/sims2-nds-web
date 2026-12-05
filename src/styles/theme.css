@@ -279,6 +279,40 @@ select {
   display: block;
 }
 
+/* Lápiz táctil DS virtual controlado con el stick derecho del mando */
+.virtual-stylus-cursor {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 2.5px solid #4ade80;
+  background: rgba(34, 197, 94, 0.22);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.75);
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.2s ease, transform 0.08s ease;
+}
+
+.virtual-stylus-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #dcfce7;
+}
+
+.virtual-stylus-cursor.pressed {
+  transform: scale(0.76);
+  background: rgba(74, 222, 128, 0.58);
+  border-color: #ffffff;
+}
+
 .stage-overlay {
   position: absolute;
   inset: 0;

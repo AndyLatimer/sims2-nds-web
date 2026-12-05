@@ -588,6 +588,11 @@
             const emu = getEmulator();
             if (emu) {
               emu.enableMouseLock = false;
+              // Desactiva el polling interno de mando de EmulatorJS para evitar doble pulsación:
+              // nuestro hook useGamepad gestiona D-Pad + stick analógico + lápiz táctil + atajos
+              if (emu.gamepad && typeof emu.gamepad.terminate === 'function') {
+                try { emu.gamepad.terminate(); } catch {}
+              }
               if (typeof emu.menuOptionChanged === 'function') {
                 try { emu.menuOptionChanged('lockMouse', 'disabled'); } catch {}
                 try { emu.menuOptionChanged('vsync', vsyncVal); } catch {}
@@ -682,6 +687,43 @@
               }
               case 'BOOT': {
                 bootEmulator(msg.payload);
+                break;
+              }
+              case 'SIMULATE_STYLUS': {
+                const canvas = document.querySelector('#game canvas');
+                if (!canvas) break;
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) break;
+                const clientX = rect.left + Math.max(0, Math.min(1, Number(msg.nx))) * rect.width;
+                const clientY = rect.top + Math.max(0, Math.min(1, Number(msg.ny))) * rect.height;
+                const phase = msg.phase; // 'down' | 'move' | 'up'
+                const buttons = phase === 'up' ? 0 : (msg.pressed ? 1 : 0);
+                const mouseType =
+                  phase === 'down' ? 'mousedown' : phase === 'up' ? 'mouseup' : 'mousemove';
+                const ptrType =
+                  phase === 'down' ? 'pointerdown' : phase === 'up' ? 'pointerup' : 'pointermove';
+
+                const common = {
+                  bubbles: true,
+                  cancelable: true,
+                  clientX,
+                  clientY,
+                  button: 0,
+                  buttons,
+                };
+                try {
+                  canvas.dispatchEvent(
+                    new PointerEvent(ptrType, {
+                      ...common,
+                      pointerId: 99,
+                      pointerType: 'mouse',
+                      isPrimary: true,
+                    }),
+                  );
+                } catch {}
+                try {
+                  canvas.dispatchEvent(new MouseEvent(mouseType, common));
+                } catch {}
                 break;
               }
               case 'SIMULATE_INPUT': {

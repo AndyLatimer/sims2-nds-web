@@ -33,6 +33,7 @@ interface TopBarProps {
   canFullscreen: boolean;
   showPhoneButton: boolean;
   touchControlsVisible: boolean;
+  gamepadName: string | null;
   onToggleTouchControls: () => void;
   onSwapScreen: () => void;
   onOpenMenu: () => void;
@@ -113,6 +114,7 @@ export function TopBar({
   canFullscreen,
   showPhoneButton,
   touchControlsVisible,
+  gamepadName,
   onToggleTouchControls,
   onSwapScreen,
   onOpenMenu,
@@ -139,6 +141,11 @@ export function TopBar({
                 <span className="badge badge-es">ES</span>
               ) : (
                 <span className="badge badge-warn">Sin ES</span>
+              )}
+              {gamepadName && (
+                <span className="badge badge-sync" title={gamepadName}>
+                  <Gamepad2 size={10} /> Mando
+                </span>
               )}
             </div>
             <div className="brand-sub">
@@ -218,6 +225,11 @@ export function TopBar({
             {storageStatus.localDiskAvailable && (
               <span className="badge badge-sync" title="Guardado espejo en carpeta local saves/">
                 <HardDrive size={10} /> Disco + Navegador
+              </span>
+            )}
+            {gamepadName && (
+              <span className="badge badge-es" title={`Mando conectado: ${gamepadName}`}>
+                <Gamepad2 size={11} /> {gamepadName}
               </span>
             )}
           </div>

@@ -7,6 +7,7 @@ import type {
   ControlsScale,
   EmulatorCore,
   Frameskip,
+  GamepadButtonLayout,
   InternalResolution,
   MicMode,
   PointerType,
@@ -21,6 +22,7 @@ interface SettingsDrawerProps {
   rom: ActiveRomRecord;
   settings: UserSettings;
   biosFiles: Partial<Record<BiosKind, BiosFileRecord>>;
+  gamepadName: string | null;
   onClose: () => void;
   onUpdateSettings: (patch: Partial<UserSettings>, requiresReboot?: boolean) => void;
   onUploadBios: (kind: BiosKind, file: File) => void;
@@ -33,6 +35,7 @@ export function SettingsDrawer({
   rom,
   settings,
   biosFiles,
+  gamepadName,
   onClose,
   onUpdateSettings,
   onUploadBios,
@@ -355,6 +358,70 @@ export function SettingsDrawer({
               />
               Mostrar barra inferior de atajos rápidos
             </label>
+          </section>
+
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <Gamepad2 size={15} color="#4ade80" /> Mando físico (PC / Bluetooth / USB‑C)
+              </span>
+              {gamepadName ? (
+                <span className="badge badge-es">Conectado</span>
+              ) : (
+                <span className="badge badge-sync">En espera</span>
+              )}
+            </h3>
+
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              {gamepadName ? (
+                <>
+                  Detectado: <strong>{gamepadName}</strong>. Compatible con Xbox, PlayStation,
+                  Switch, 8BitDo y mandos móviles (GameSir, Backbone, etc.).
+                </>
+              ) : (
+                <>
+                  Conecta cualquier mando por USB o Bluetooth y pulsa cualquier botón para
+                  activarlo automáticamente. En móvil ocultará el mando en pantalla.
+                </>
+              )}
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="gp-layout">Distribución de botones A / B / X / Y</label>
+              <select
+                id="gp-layout"
+                className="select-input"
+                value={settings.gamepadLayout ?? 'xbox'}
+                onChange={(e) =>
+                  onUpdateSettings(
+                    { gamepadLayout: e.target.value as GamepadButtonLayout },
+                    false,
+                  )
+                }
+              >
+                <option value="xbox">
+                  Estilo Xbox / PlayStation (Confirmar con A / ✕ abajo)
+                </option>
+                <option value="nintendo">
+                  Estilo Nintendo DS (Confirmar con botón derecho)
+                </option>
+              </select>
+            </div>
+
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={settings.gamepadStylus !== false}
+                onChange={(e) => onUpdateSettings({ gamepadStylus: e.target.checked }, false)}
+              />
+              Usar stick derecho + R3 como lápiz táctil DS
+            </label>
+
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              Atajos del mando: <strong>L2</strong> cambiar pantalla · <strong>R2</strong> mantener
+              velocidad 2× · <strong>L3</strong> soplar micrófono · <strong>Select + R1/L1</strong>{' '}
+              guardar/cargar rápido.
+            </div>
           </section>
 
           <section className="section-card">

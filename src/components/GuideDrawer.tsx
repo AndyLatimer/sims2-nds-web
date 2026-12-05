@@ -60,6 +60,34 @@ export function GuideDrawer({ open, onClose }: GuideDrawerProps) {
           <section className="section-card">
             <h3 className="section-title">
               <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <Gamepad2 size={16} color="#4ade80" /> Mando físico (Xbox / PS / Switch / Móvil)
+              </span>
+            </h3>
+            <div className="control-table">
+              <span>Mover al Sim (8 direcciones)</span>
+              <kbd>Stick Izq / Cruceta</kbd>
+              <span>Aceptar / Cancelar (ajustable en Ajustes)</span>
+              <kbd>A / B (✕ / ○)</kbd>
+              <span>Inventario / Herramienta</span>
+              <kbd>Y / X (△ / □)</kbd>
+              <span>L / R · Pausa / Mapa</span>
+              <kbd>L1 / R1 · Start / Select</kbd>
+              <span>Mover lápiz táctil DS y tocar</span>
+              <kbd>Stick Der + R3</kbd>
+              <span>Cambiar vista de pantalla (0 ms)</span>
+              <kbd>L2 / LT</kbd>
+              <span>Acelerar 2× (mantener)</span>
+              <kbd>R2 / RT</kbd>
+              <span>Soplar al micrófono</span>
+              <kbd>L3</kbd>
+              <span>Guardado / Carga rápida</span>
+              <kbd>Select + R1 / L1</kbd>
+            </div>
+          </section>
+
+          <section className="section-card">
+            <h3 className="section-title">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                 <Gamepad2 size={16} color="#4ade80" /> Controles en PC y Táctil
               </span>
             </h3>

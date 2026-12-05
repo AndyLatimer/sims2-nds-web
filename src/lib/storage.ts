@@ -55,6 +55,8 @@ export function getDefaultSettings(): UserSettings {
     showFps: false,
     // En WASM sin JIT, 1 hilo suele evitar overhead de Atomics/workers; activable en Ajustes para probar
     useThreads: false,
+    gamepadLayout: 'xbox',
+    gamepadStylus: true,
   };
 }
 

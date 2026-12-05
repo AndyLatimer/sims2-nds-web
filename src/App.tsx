@@ -13,6 +13,7 @@ import { SettingsDrawer } from './components/SettingsDrawer';
 import { TopBar } from './components/TopBar';
 import { TouchControls } from './components/TouchControls';
 import { useDeviceProfile } from './hooks/useDeviceProfile';
+import { useGamepad } from './hooks/useGamepad';
 import {
   exportFullBackup,
   exportSramFile,
@@ -656,16 +657,46 @@ export function App() {
 
   const hasQuickSlot = slots.some((s) => s.slotId === 'quick');
 
-  const touchControlsVisible =
-    settings.touchControls === 'on' ||
-    (settings.touchControls === 'auto' && device.touch && !device.gamepadConnected);
-  const landscapeControls = touchControlsVisible && !device.portrait;
-  // En móvil en horizontal, ocultamos la barra superior y ponemos accesos en los laterales para aprovechar el 100% de alto
-  const hideTopBar = landscapeControls && device.compact;
-
   const handlePadInput = useCallback((index: number, pressed: boolean) => {
     stageRef.current?.pressButton(index, pressed);
   }, []);
+
+  const gamepad = useGamepad({
+    enabled: Boolean(rom && emulatorReady && !activeDrawer && !menuOpen && !phoneOpen),
+    layout: settings.gamepadLayout ?? 'xbox',
+    stylusEnabled: settings.gamepadStylus !== false,
+    onButtonInput: handlePadInput,
+    onStylusMove: (pos) => {
+      stageRef.current?.updateVirtualCursor(pos.visible, pos.nx, pos.ny, pos.pressed);
+    },
+    onStylusEvent: (nx, ny, phase, pressed) => {
+      stageRef.current?.simulateStylus(nx, ny, phase, pressed);
+    },
+    onSwapScreen: handleSwapScreen,
+    onFastForwardHold: (active) => {
+      setFastForward(active);
+      stageRef.current?.setFastForward(active);
+    },
+    onQuickSave: () => handleSaveSlot('quick', 'Guardado rápido'),
+    onQuickLoad: () => handleLoadSlot('quick'),
+    onConnectChange: (connected, name) => {
+      if (connected) {
+        pushToast('success', `Mando conectado: ${name ?? 'Gamepad'}`);
+      } else {
+        pushToast('info', 'Mando desconectado');
+      }
+    },
+  });
+
+  const touchControlsVisible =
+    settings.touchControls === 'on' ||
+    (settings.touchControls === 'auto' &&
+      device.touch &&
+      !device.gamepadConnected &&
+      !gamepad.connected);
+  const landscapeControls = touchControlsVisible && !device.portrait;
+  // En móvil en horizontal, ocultamos la barra superior y ponemos accesos en los laterales para aprovechar el 100% de alto
+  const hideTopBar = landscapeControls && device.compact;
 
   const toggleTouchControls = useCallback(() => {
     handleUpdateSettings({ touchControls: touchControlsVisible ? 'off' : 'on' }, false);
@@ -715,6 +746,7 @@ export function App() {
               canFullscreen={device.canFullscreen}
               showPhoneButton={!device.touch}
               touchControlsVisible={touchControlsVisible}
+              gamepadName={gamepad.connected ? gamepad.name : null}
               onToggleTouchControls={toggleTouchControls}
               onSwapScreen={handleSwapScreen}
               onOpenMenu={() => setMenuOpen(true)}
@@ -933,6 +965,7 @@ export function App() {
             rom={rom}
             settings={settings}
             biosFiles={biosRecords}
+            gamepadName={gamepad.connected ? gamepad.name : null}
             onClose={() => setActiveDrawer(null)}
             onUpdateSettings={handleUpdateSettings}
             onUploadBios={async (kind, file) => {

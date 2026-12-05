@@ -27,6 +27,13 @@ export interface EmulatorStageHandle {
   setFastForward: (enabled: boolean) => void;
   setLiveOption: (key: string, value: string) => void;
   pressButton: (index: number, pressed: boolean) => void;
+  simulateStylus: (
+    nx: number,
+    ny: number,
+    phase: 'down' | 'move' | 'up',
+    pressed: boolean,
+  ) => void;
+  updateVirtualCursor: (visible: boolean, nx: number, ny: number, pressed: boolean) => void;
   setVolume: (volume: number, muted: boolean) => void;
   togglePause: () => void;
   restart: () => void;
@@ -70,6 +77,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
     ref,
   ) {
     const iframeRef = useRef<HTMLIFrameElement | null>(null);
+    const cursorRef = useRef<HTMLDivElement | null>(null);
     const pendingRef = useRef<Map<string, PendingRequest>>(new Map());
     const [booting, setBooting] = useState(true);
     const [bootStatus, setBootStatus] = useState<string | null>(null);
@@ -152,6 +160,29 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
           { type: 'SIMULATE_INPUT', index, pressed },
           window.location.origin,
         );
+      },
+      simulateStylus: (
+        nx: number,
+        ny: number,
+        phase: 'down' | 'move' | 'up',
+        pressed: boolean,
+      ) => {
+        iframeRef.current?.contentWindow?.postMessage(
+          { type: 'SIMULATE_STYLUS', nx, ny, phase, pressed },
+          window.location.origin,
+        );
+      },
+      updateVirtualCursor: (visible: boolean, nx: number, ny: number, pressed: boolean) => {
+        const el = cursorRef.current;
+        if (!el) return;
+        if (!visible) {
+          el.style.opacity = '0';
+          return;
+        }
+        el.style.opacity = '1';
+        el.style.left = `${(nx * 100).toFixed(2)}%`;
+        el.style.top = `${(ny * 100).toFixed(2)}%`;
+        el.classList.toggle('pressed', pressed);
       },
       setVolume: (volume: number, muted: boolean) => {
         iframeRef.current?.contentWindow?.postMessage(
@@ -362,6 +393,13 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                 window.location.origin,
               );
             }}
+          />
+
+          <div
+            ref={cursorRef}
+            className="virtual-stylus-cursor"
+            style={{ opacity: 0 }}
+            aria-hidden="true"
           />
 
           {booting && !errorMsg && (
