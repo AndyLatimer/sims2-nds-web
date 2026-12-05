@@ -10,6 +10,7 @@ import type {
   ActiveRomRecord,
   BiosKind,
   BootPayload,
+  GamepadFamily,
   SlotId,
   UserSettings,
 } from '../types';
@@ -49,6 +50,7 @@ interface EmulatorStageProps {
   hotSwapStateRef: React.MutableRefObject<Uint8Array | null>;
   touchDevice: boolean;
   compact: boolean;
+  gamepadFamily: GamepadFamily | null;
   onReadyChange: (ready: boolean) => void;
   onSramUpdate: (bytes: Uint8Array) => void;
   onError: (message: string) => void;
@@ -70,6 +72,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
       hotSwapStateRef,
       touchDevice,
       compact,
+      gamepadFamily,
       onReadyChange,
       onSramUpdate,
       onError,
@@ -449,24 +452,76 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
 
           {!booting && !errorMsg && settings.showHudHints && !compact && (
             <div className="hud-hints-bar">
-              <span>
-                <kbd>Flechas</kbd> Mover
-              </span>
-              <span>
-                <kbd>X</kbd> Aceptar
-              </span>
-              <span>
-                <kbd>Z</kbd> Cancelar
-              </span>
-              <span>
-                <kbd>M</kbd> Soplar mic
-              </span>
-              <span>
-                <kbd>F5</kbd> / <kbd>F8</kbd> Rápido
-              </span>
-              <span>
-                <kbd>F9</kbd> Cambiar vista
-              </span>
+              {gamepadFamily === 'playstation' ? (
+                <>
+                  <span>
+                    <kbd>Stick Izq</kbd> Mover
+                  </span>
+                  <span>
+                    <kbd>✕</kbd> Aceptar
+                  </span>
+                  <span>
+                    <kbd>○</kbd> Correr/Atrás
+                  </span>
+                  <span>
+                    <kbd>Stick Der + R2</kbd> Táctil
+                  </span>
+                  <span>
+                    <kbd>Touchpad</kbd> Vista
+                  </span>
+                  <span>
+                    <kbd>L2</kbd> 2×
+                  </span>
+                  <span>
+                    <kbd>Create+R1</kbd> Guardar
+                  </span>
+                </>
+              ) : gamepadFamily ? (
+                <>
+                  <span>
+                    <kbd>Stick Izq</kbd> Mover
+                  </span>
+                  <span>
+                    <kbd>A</kbd> Aceptar
+                  </span>
+                  <span>
+                    <kbd>B</kbd> Correr/Atrás
+                  </span>
+                  <span>
+                    <kbd>Stick Der + RT</kbd> Táctil
+                  </span>
+                  <span>
+                    <kbd>LT</kbd> Vista / 2×
+                  </span>
+                  <span>
+                    <kbd>L3</kbd> Mic
+                  </span>
+                  <span>
+                    <kbd>View+RB</kbd> Guardar
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span>
+                    <kbd>Flechas</kbd> Mover
+                  </span>
+                  <span>
+                    <kbd>X</kbd> Aceptar
+                  </span>
+                  <span>
+                    <kbd>Z</kbd> Cancelar
+                  </span>
+                  <span>
+                    <kbd>M</kbd> Soplar mic
+                  </span>
+                  <span>
+                    <kbd>F5</kbd> / <kbd>F8</kbd> Rápido
+                  </span>
+                  <span>
+                    <kbd>F9</kbd> Cambiar vista
+                  </span>
+                </>
+              )}
             </div>
           )}
         </div>

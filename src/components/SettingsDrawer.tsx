@@ -387,11 +387,11 @@ export function SettingsDrawer({
             </div>
 
             <div className="field-group">
-              <label htmlFor="gp-layout">Distribución de botones A / B / X / Y</label>
+              <label htmlFor="gp-layout">Perfil de controles del mando</label>
               <select
                 id="gp-layout"
                 className="select-input"
-                value={settings.gamepadLayout ?? 'xbox'}
+                value={settings.gamepadLayout ?? 'modern'}
                 onChange={(e) =>
                   onUpdateSettings(
                     { gamepadLayout: e.target.value as GamepadButtonLayout },
@@ -399,11 +399,14 @@ export function SettingsDrawer({
                   )
                 }
               >
+                <option value="modern">
+                  DualSense / PS5 Moderno (Recomendado · R2 táctil + Touchpad vista + L2 2×)
+                </option>
                 <option value="xbox">
-                  Estilo Xbox / PlayStation (Confirmar con A / ✕ abajo)
+                  Xbox Clásico (A/B modernos + R3 táctil + R2 2×)
                 </option>
                 <option value="nintendo">
-                  Estilo Nintendo DS (Confirmar con botón derecho)
+                  Nintendo DS Clásico (Posición física DS original)
                 </option>
               </select>
             </div>
@@ -414,13 +417,24 @@ export function SettingsDrawer({
                 checked={settings.gamepadStylus !== false}
                 onChange={(e) => onUpdateSettings({ gamepadStylus: e.target.checked }, false)}
               />
-              Usar stick derecho + R3 como lápiz táctil DS
+              Stick derecho como lápiz táctil DS (con R2 / R3 para tocar)
+            </label>
+
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={settings.gamepadRumble !== false}
+                onChange={(e) => onUpdateSettings({ gamepadRumble: e.target.checked }, false)}
+              />
+              Vibración háptica DualSense / mando al tocar, cambiar vista o guardar
             </label>
 
             <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              Atajos del mando: <strong>L2</strong> cambiar pantalla · <strong>R2</strong> mantener
-              velocidad 2× · <strong>L3</strong> soplar micrófono · <strong>Select + R1/L1</strong>{' '}
-              guardar/cargar rápido.
+              <strong>DualSense Moderno:</strong> <strong>✕</strong> aceptar · <strong>○</strong>{' '}
+              correr/atrás · <strong>□</strong> acción · <strong>△</strong> inventario ·{' '}
+              <strong>Stick Der + R2</strong> lápiz táctil · <strong>Touchpad</strong> (o toque{' '}
+              <strong>L2</strong>) cambiar pantalla · mantener <strong>L2</strong> velocidad 2× ·{' '}
+              <strong>L3</strong> soplar mic · <strong>Create + R1/L1</strong> guardar/cargar.
             </div>
           </section>
 

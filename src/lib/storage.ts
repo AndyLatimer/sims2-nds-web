@@ -17,7 +17,7 @@ const STORE_SRAM = 'sram';
 const STORE_SLOTS = 'slots';
 const STORE_SETTINGS = 'settings';
 
-export const CURRENT_SETTINGS_VERSION = 4;
+export const CURRENT_SETTINGS_VERSION = 5;
 
 export function getDefaultSettings(): UserSettings {
   const hasWindow = typeof window !== 'undefined';
@@ -55,8 +55,9 @@ export function getDefaultSettings(): UserSettings {
     showFps: false,
     // En WASM sin JIT, 1 hilo suele evitar overhead de Atomics/workers; activable en Ajustes para probar
     useThreads: false,
-    gamepadLayout: 'xbox',
+    gamepadLayout: 'modern',
     gamepadStylus: true,
+    gamepadRumble: true,
   };
 }
 
@@ -235,17 +236,26 @@ export async function loadSettings(): Promise<UserSettings> {
     if (!stored) return defaults;
     // Migrar automáticamente ajustes v1 antiguos (que tenían 256x192 + hybrid/top duplicado + sin shader)
     if (stored.settingsVersion !== CURRENT_SETTINGS_VERSION) {
-      const migrated: UserSettings = {
-        ...defaults,
-        volume: typeof stored.volume === 'number' ? stored.volume : defaults.volume,
-        muted: typeof stored.muted === 'boolean' ? stored.muted : defaults.muted,
-        autoSaveIntervalSec:
-          typeof stored.autoSaveIntervalSec === 'number'
-            ? stored.autoSaveIntervalSec
-            : defaults.autoSaveIntervalSec,
-        haptics: typeof stored.haptics === 'boolean' ? stored.haptics : defaults.haptics,
-        settingsVersion: CURRENT_SETTINGS_VERSION,
-      };
+      const migrated: UserSettings =
+        stored.settingsVersion === 4
+          ? {
+              ...defaults,
+              ...stored,
+              gamepadLayout: 'modern',
+              gamepadRumble: true,
+              settingsVersion: CURRENT_SETTINGS_VERSION,
+            }
+          : {
+              ...defaults,
+              volume: typeof stored.volume === 'number' ? stored.volume : defaults.volume,
+              muted: typeof stored.muted === 'boolean' ? stored.muted : defaults.muted,
+              autoSaveIntervalSec:
+                typeof stored.autoSaveIntervalSec === 'number'
+                  ? stored.autoSaveIntervalSec
+                  : defaults.autoSaveIntervalSec,
+              haptics: typeof stored.haptics === 'boolean' ? stored.haptics : defaults.haptics,
+              settingsVersion: CURRENT_SETTINGS_VERSION,
+            };
       await saveSettings(migrated).catch(() => {});
       return migrated;
     }

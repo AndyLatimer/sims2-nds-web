@@ -26,7 +26,9 @@ export type VideoShader =
 
 export type TouchPadStyle = 'joystick' | 'dpad';
 
-export type GamepadButtonLayout = 'xbox' | 'nintendo';
+export type GamepadButtonLayout = 'modern' | 'xbox' | 'nintendo';
+
+export type GamepadFamily = 'playstation' | 'xbox' | 'nintendo' | 'generic';
 
 export type TouchControlsMode = 'auto' | 'on' | 'off';
 
@@ -119,6 +121,7 @@ export interface UserSettings {
   useThreads: boolean;
   gamepadLayout: GamepadButtonLayout;
   gamepadStylus: boolean;
+  gamepadRumble: boolean;
 }
 
 export interface LocalRomSummary {

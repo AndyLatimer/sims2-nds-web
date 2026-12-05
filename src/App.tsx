@@ -663,8 +663,10 @@ export function App() {
 
   const gamepad = useGamepad({
     enabled: Boolean(rom && emulatorReady && !activeDrawer && !menuOpen && !phoneOpen),
-    layout: settings.gamepadLayout ?? 'xbox',
+    layout: settings.gamepadLayout ?? 'modern',
+    screenLayout: settings.layout,
     stylusEnabled: settings.gamepadStylus !== false,
+    rumbleEnabled: settings.gamepadRumble !== false,
     onButtonInput: handlePadInput,
     onStylusMove: (pos) => {
       stageRef.current?.updateVirtualCursor(pos.visible, pos.nx, pos.ny, pos.pressed);
@@ -679,9 +681,14 @@ export function App() {
     },
     onQuickSave: () => handleSaveSlot('quick', 'Guardado rápido'),
     onQuickLoad: () => handleLoadSlot('quick'),
-    onConnectChange: (connected, name) => {
+    onToggleMenu: () => setMenuOpen((prev) => !prev),
+    onConnectChange: (connected, name, family) => {
       if (connected) {
-        pushToast('success', `Mando conectado: ${name ?? 'Gamepad'}`);
+        if (family === 'playstation') {
+          pushToast('success', `${name ?? 'DualSense'} conectado · Perfil PS5 Moderno + háptica`);
+        } else {
+          pushToast('success', `Mando conectado: ${name ?? 'Gamepad'}`);
+        }
       } else {
         pushToast('info', 'Mando desconectado');
       }
@@ -790,6 +797,7 @@ export function App() {
               hotSwapStateRef={hotSwapStateRef}
               touchDevice={device.touch}
               compact={device.compact}
+              gamepadFamily={gamepad.connected ? gamepad.family : null}
               onReadyChange={setEmulatorReady}
               onSramUpdate={handleSramUpdate}
               onError={(msg) => pushToast('error', msg)}

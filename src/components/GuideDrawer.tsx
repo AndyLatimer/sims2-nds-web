@@ -60,28 +60,32 @@ export function GuideDrawer({ open, onClose }: GuideDrawerProps) {
           <section className="section-card">
             <h3 className="section-title">
               <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <Gamepad2 size={16} color="#4ade80" /> Mando físico (Xbox / PS / Switch / Móvil)
+                <Gamepad2 size={16} color="#4ade80" /> DualSense (PS5) / Mando Moderno
               </span>
             </h3>
             <div className="control-table">
-              <span>Mover al Sim (8 direcciones)</span>
+              <span>Mover al Sim (8 direcciones suaves)</span>
               <kbd>Stick Izq / Cruceta</kbd>
-              <span>Aceptar / Cancelar (ajustable en Ajustes)</span>
-              <kbd>A / B (✕ / ○)</kbd>
-              <span>Inventario / Herramienta</span>
-              <kbd>Y / X (△ / □)</kbd>
-              <span>L / R · Pausa / Mapa</span>
-              <kbd>L1 / R1 · Start / Select</kbd>
-              <span>Mover lápiz táctil DS y tocar</span>
-              <kbd>Stick Der + R3</kbd>
-              <span>Cambiar vista de pantalla (0 ms)</span>
-              <kbd>L2 / LT</kbd>
-              <span>Acelerar 2× (mantener)</span>
-              <kbd>R2 / RT</kbd>
-              <span>Soplar al micrófono</span>
+              <span>Aceptar / Interactuar</span>
+              <kbd>✕ (A)</kbd>
+              <span>Cancelar / Correr</span>
+              <kbd>○ (B)</kbd>
+              <span>Acción / Herramienta equipada</span>
+              <kbd>□ (X)</kbd>
+              <span>Inventario / Menú Sim</span>
+              <kbd>△ (Y)</kbd>
+              <span>Girar / Pestañas · Pausa / Mapa</span>
+              <kbd>L1 / R1 · Options / Create</kbd>
+              <span>Lápiz táctil DS de precisión (tocar y arrastrar)</span>
+              <kbd>Stick Der + R2 (o R3)</kbd>
+              <span>Cambiar vista de pantalla al instante (0 ms)</span>
+              <kbd>Touchpad (o toque L2)</kbd>
+              <span>Acelerar 2× (mantener pulsado)</span>
+              <kbd>Mantener L2</kbd>
+              <span>Soplar al micrófono (con háptica)</span>
               <kbd>L3</kbd>
-              <span>Guardado / Carga rápida</span>
-              <kbd>Select + R1 / L1</kbd>
+              <span>Guardado / Carga rápida (pulso háptico)</span>
+              <kbd>Create + R1 / L1</kbd>
             </div>
           </section>
 
