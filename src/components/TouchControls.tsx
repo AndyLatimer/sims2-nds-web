@@ -383,10 +383,42 @@ export function TouchControls({
     );
   }
 
+  // En vertical (docked): barra superior compacta con L / SEL / ⇄ / Mic / START / R
+  // y abajo solo Joystick + ABXY para regalar +60px de altura extra a las pantallas DS
   return (
-    <div className="tc-panel" style={style}>
-      {leftSide}
-      {rightSide}
+    <div className="tc-panel docked-compact" style={style}>
+      <div className="tc-top-strip">
+        <HoldButton index={PAD.L} className="tc-shoulder l" label="L" ariaLabel="Botón L" {...shared} />
+        <HoldButton index={PAD.SELECT} className="tc-pill" label="SEL" ariaLabel="Select" {...shared} />
+        {onSwapScreen && (
+          <button
+            type="button"
+            className="tc-swap-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              vibrate(haptics);
+              onSwapScreen();
+            }}
+            aria-label="Cambiar pantalla"
+          >
+            <ArrowLeftRight size={12} />
+            <span>{swapLabel || 'Vista'}</span>
+          </button>
+        )}
+        <HoldButton
+          index={PAD.MIC}
+          className="tc-pill mic"
+          label={<Mic size={13} />}
+          ariaLabel="Soplar al micrófono"
+          {...shared}
+        />
+        <HoldButton index={PAD.START} className="tc-pill" label="START" ariaLabel="Start" {...shared} />
+        <HoldButton index={PAD.R} className="tc-shoulder r" label="R" ariaLabel="Botón R" {...shared} />
+      </div>
+      <div className="tc-main-row">
+        {padStyle === 'joystick' ? <VirtualJoystick {...shared} /> : <DPad {...shared} />}
+        <FaceButtons {...shared} />
+      </div>
     </div>
   );
 }

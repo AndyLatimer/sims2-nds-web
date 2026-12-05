@@ -36,9 +36,9 @@ export function getDefaultSettings(): UserSettings {
     layout: mobile && portrait ? 'top/bottom' : 'left/right',
     pointerType: 'touch',
     micMode: 'internal',
-    // 1x CPU + filtro bicúbico ligero + frameskip 1 + VSync off = velocidad real 100% y música fluida
+    // 1x CPU + filtro ligero: en móvil sin shader GPU extra + frameskip 2 para 100% velocidad real
     internalResolution: '256x192',
-    shader: 'bicubic',
+    shader: mobile ? 'disabled' : 'bicubic',
     volume: 0.85,
     muted: false,
     autoSaveIntervalSec: 30,
@@ -46,10 +46,10 @@ export function getDefaultSettings(): UserSettings {
     touchControls: 'auto',
     padStyle: 'joystick',
     controlsScale: 'm',
-    controlsOpacity: 0.82,
+    controlsOpacity: 0.78,
     haptics: true,
-    // Frameskip 1 recorta a la mitad el coste 3D por software y mantiene el audio al 100% de velocidad
-    frameskip: '1',
+    // En móvil ARM WASM frameskip 2 asegura música al 100%; en PC frameskip 1 sobra
+    frameskip: mobile ? '2' : '1',
     // VSync desactivado evita caídas a 30 FPS / audio lento en pantallas de 120Hz/144Hz (Nubia y PC)
     vsync: false,
     showFps: false,

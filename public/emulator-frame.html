@@ -564,6 +564,32 @@
             3: {},
           };
 
+          // Desbloquea Web Audio en móviles (Android Chrome / iOS Safari) al primer toque
+          const unlockAudio = () => {
+            try {
+              const emu = getEmulator();
+              const al = emu && emu.Module && emu.Module.AL;
+              if (al && al.contexts) {
+                for (const ctx of Object.values(al.contexts)) {
+                  if (ctx && ctx.audioCtx && ctx.audioCtx.state === 'suspended') {
+                    ctx.audioCtx.resume().catch(() => {});
+                  }
+                }
+              }
+              if (
+                al &&
+                al.currentCtx &&
+                al.currentCtx.audioCtx &&
+                al.currentCtx.audioCtx.state === 'suspended'
+              ) {
+                al.currentCtx.audioCtx.resume().catch(() => {});
+              }
+            } catch {}
+          };
+          window.addEventListener('pointerdown', unlockAudio, { passive: true });
+          window.addEventListener('touchstart', unlockAudio, { passive: true });
+          window.__simsUnlockAudio = unlockAudio;
+
           let sramInjectedBeforeStart = false;
           window.EJS_ready = function () {
             const emu = getEmulator();
@@ -726,7 +752,16 @@
                 } catch {}
                 break;
               }
+              case 'UNLOCK_AUDIO': {
+                if (typeof window.__simsUnlockAudio === 'function') {
+                  window.__simsUnlockAudio();
+                }
+                break;
+              }
               case 'SIMULATE_INPUT': {
+                if (typeof window.__simsUnlockAudio === 'function') {
+                  window.__simsUnlockAudio();
+                }
                 const gm = getGameManager();
                 if (!gm) break;
                 const index = Number(msg.index);

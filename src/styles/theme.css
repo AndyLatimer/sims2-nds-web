@@ -761,11 +761,18 @@ select {
    Mobile / Touch Adaptations
    ============================== */
 
+.app-shell.is-touch {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  touch-action: manipulation;
+}
+
 .topbar.compact {
-  min-height: 48px;
-  padding: calc(6px + env(safe-area-inset-top, 0px))
+  min-height: 44px;
+  padding: calc(4px + env(safe-area-inset-top, 0px))
     calc(10px + env(safe-area-inset-right, 0px))
-    6px
+    4px
     calc(10px + env(safe-area-inset-left, 0px));
   flex-wrap: nowrap;
 }
@@ -886,22 +893,50 @@ select {
   opacity: var(--tc-opacity, 0.82);
 }
 
-/* Docked Portrait Touch Deck (never overlaps bottom DS touch screen) */
+/* Docked Portrait Touch Deck (ultra-compact so DS screens stay huge!) */
 .tc-panel {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px calc(14px + env(safe-area-inset-right, 0px))
-    calc(10px + env(safe-area-inset-bottom, 0px))
-    calc(14px + env(safe-area-inset-left, 0px));
-  background: linear-gradient(180deg, rgba(10, 18, 28, 0.96), rgba(5, 10, 16, 0.99));
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px calc(12px + env(safe-area-inset-right, 0px))
+    calc(8px + env(safe-area-inset-bottom, 0px))
+    calc(12px + env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgba(10, 18, 28, 0.98), rgba(5, 10, 16, 1));
   border-top: 1px solid var(--border-subtle);
   flex-shrink: 0;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  opacity: var(--tc-opacity, 0.9);
+  opacity: var(--tc-opacity, 0.94);
+}
+
+.tc-top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+}
+
+.tc-top-strip .tc-shoulder {
+  min-width: 40px;
+  height: 26px;
+  padding: 0 9px;
+}
+
+.tc-top-strip .tc-pill {
+  min-width: 42px;
+  height: 26px;
+  padding: 0 7px;
+  font-size: 0.64rem;
+}
+
+.tc-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 0;
+  touch-action: none;
 }
 
 .tc-cluster {
