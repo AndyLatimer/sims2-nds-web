@@ -1,0 +1,197 @@
+; ATERRIZAJE LUNAR (Prop 174 - Restored Cut Cabinet for Sims 2 DS: Expanded Edition)
+; Controles: ARRIBA o B = propulsor, IZQ/DER = girar/mover. (A sale de la maquina en el juego)
+palette #080818, #F0F8FF, #FF7020, #40E0FF
+
+sprite lander
+......3333......
+.....311113.....
+....31333313....
+....33333333....
+.....311113.....
+....3..33..3....
+...3..3..3..3...
+..33........33..
+end
+
+sprite flame
+.....2.22.2.....
+......2222......
+.......22.......
+.......2........
+................
+................
+................
+................
+end
+
+sprite boom
+..2....2....2...
+....2.111.2.....
+..1.2111112.1...
+...211111112....
+..2.1122211.2...
+....2.2.2.2.....
+..2..2...2..2...
+................
+end
+
+const GRAV = 1
+const THRUST = 3
+const GROUND = 114
+
+var x, y, vx, vy, fuel, padx, padw, score, level, state, h1, h2, h3
+keep best
+
+func setup_level
+  x = (14 + rnd(20)) * 16
+  y = 14 * 16
+  vx = 6 + min(level * 2, 10)
+  vy = 0
+  fuel = max(180, 340 - level * 20)
+  padw = max(16, 26 - level * 2)
+  padx = 24 + rnd(76 - padw)
+  h1 = 96 + rnd(14)
+  h2 = 94 + rnd(16)
+  h3 = 96 + rnd(14)
+  state = 0
+end
+
+func init
+  score = 0
+  level = 1
+  setup_level
+end
+
+func frame
+  cls 0
+  draw_stars
+  if attract
+    draw_title
+    return
+  end
+  if state == 0
+    step_fly
+  elif pressed(B)
+    if state == 1
+      level += 1
+      setup_level
+    else
+      score = 0
+      level = 1
+      setup_level
+    end
+  end
+  draw_world
+end
+
+func draw_stars
+  pix 12, 18, 1
+  pix 34, 28, 3
+  pix 58, 14, 1
+  pix 86, 22, 1
+  pix 108, 16, 3
+  pix 24, 46, 1
+  pix 74, 38, 1
+  pix 118, 42, 1
+  pix 44, 62, 3
+  pix 96, 54, 1
+end
+
+func draw_title
+  text "LUNAR", 28, 22, 3, 3
+  text "LANDER", 22, 42, 2, 3
+  spr lander, 56, 70
+  if (tick / 8) & 1
+    spr flame, 56, 78
+  end
+  rect 0, GROUND, 128, 14, 1
+  rect 48, GROUND, 32, 2, 3
+  text "PULSA B: PROPULSOR", 26, 96, 1
+  text "INSERTA MONEDA", 36, 104, 2
+end
+
+func step_fly
+  vy += GRAV
+  if held(UP | B) and fuel > 0
+    vy -= THRUST
+    fuel -= 1
+    if (tick & 7) == 0
+      sfx SFX_COPTER
+    end
+  end
+  if held(LEFT)
+    vx -= 1
+  end
+  if held(RIGHT)
+    vx += 1
+  end
+  x += vx
+  y += vy
+  if x < 0
+    x = 0
+    vx = 0
+  end
+  if x > 112 * 16
+    x = 112 * 16
+    vx = 0
+  end
+  if y < 12 * 16
+    y = 12 * 16
+    vy = 0
+  end
+  if y / 16 + 8 >= GROUND
+    y = (GROUND - 8) * 16
+    if x / 16 >= padx - 2 and x / 16 + 16 <= padx + padw + 2 and vy < 26 and abs(vx) < 10
+      state = 1
+      score += fuel + level * 100
+      best = max(best, score)
+      sfx SFX_CATCH
+    else
+      state = 2
+      sfx SFX_EXPLODE
+    end
+  end
+end
+
+func draw_world
+  rect 0, GROUND, 128, 14, 1
+  if padx > 20
+    rect 0, h1, padx - 8, GROUND - h1, 1
+  end
+  if padx + padw + 8 < 128
+    rect padx + padw + 8, h3, 128 - (padx + padw + 8), GROUND - h3, 1
+  end
+  rect padx, GROUND, padw, 3, 3
+  rect padx, GROUND - 2, 2, 2, 2
+  rect padx + padw - 2, GROUND - 2, 2, 2, 2
+
+  text "F:", 2, 2, 1
+  num fuel, 10, 2, 3
+  text "V:", 36, 2, 1
+  if vy >= 26
+    num vy, 44, 2, 2
+  else
+    num vy, 44, 2, 3
+  end
+  text "PTS:", 74, 2, 1
+  num score, 92, 2, 3
+
+  if state == 2
+    spr boom, x / 16, y / 16
+    text "ESTRELLADO!", 40, 44, 2
+    text "MAX:", 44, 56, 1
+    num best, 64, 56, 3
+    text "B: REINTENTAR", 36, 68, 1
+    return
+  end
+  spr lander, x / 16, y / 16
+  if state == 0 and held(UP | B) and fuel > 0
+    spr flame, x / 16, y / 16 + 8
+  end
+  if state == 1
+    text "ATERRIZAJE OK!", 34, 42, 3
+    text "NIVEL", 44, 54, 1
+    num level, 68, 54, 2
+    text "B: SIGUIENTE", 38, 66, 1
+  end
+end

@@ -1,6 +1,7 @@
 import {
   ArrowLeftRight,
   BookOpen,
+  Camera,
   Columns2,
   FastForward,
   Gamepad2,
@@ -14,8 +15,10 @@ import {
   Save,
   Settings,
   Smartphone,
+  Sparkles,
   Touchpad,
   Upload,
+  Wrench,
   Zap,
 } from 'lucide-react';
 import type { NdsHeaderInfo, ScreenLayout, StorageStatus } from '../types';
@@ -34,6 +37,8 @@ interface TopBarProps {
   showPhoneButton: boolean;
   touchControlsVisible: boolean;
   gamepadName: string | null;
+  expandedActive: boolean;
+  devMode: boolean;
   onToggleTouchControls: () => void;
   onSwapScreen: () => void;
   onOpenMenu: () => void;
@@ -42,7 +47,10 @@ interface TopBarProps {
   onQuickSave: () => void;
   onQuickLoad: () => void;
   onFlushSram: () => void;
+  onCaptureScreenshot: () => void;
   onToggleFastForward: () => void;
+  onOpenExpansion: () => void;
+  onOpenDevToolkit: () => void;
   onOpenSaves: () => void;
   onOpenGuide: () => void;
   onOpenSettings: () => void;
@@ -115,6 +123,8 @@ export function TopBar({
   showPhoneButton,
   touchControlsVisible,
   gamepadName,
+  expandedActive,
+  devMode,
   onToggleTouchControls,
   onSwapScreen,
   onOpenMenu,
@@ -123,7 +133,10 @@ export function TopBar({
   onQuickSave,
   onQuickLoad,
   onFlushSram,
+  onCaptureScreenshot,
   onToggleFastForward,
+  onOpenExpansion,
+  onOpenDevToolkit,
   onOpenSaves,
   onOpenGuide,
   onOpenSettings,
@@ -136,7 +149,7 @@ export function TopBar({
           <PlumbobLogo size={18} />
           <div className="brand-title">
             <div className="brand-name">
-              <span>Los Sims 2</span>
+              <span>{expandedActive ? 'Los Sims 2 Expanded' : 'Los Sims 2'}</span>
               {header.supportsSpanish ? (
                 <span className="badge badge-es">ES</span>
               ) : (
@@ -202,7 +215,18 @@ export function TopBar({
         <PlumbobLogo size={22} />
         <div className="brand-title">
           <div className="brand-name">
-            <span>{header.isSims2 ? 'Los Sims 2 · NDS' : header.title}</span>
+            <span>
+              {header.isSims2
+                ? expandedActive
+                  ? 'Los Sims 2 · Expanded Edition'
+                  : 'Los Sims 2 · NDS'
+                : header.title}
+            </span>
+            {expandedActive && (
+              <span className="badge badge-es" title="Parche Expanded Edition activo (+22 zonas 3D, 3 recreativas, vivienda propia)">
+                <Sparkles size={10} /> EXPANDED
+              </span>
+            )}
             {header.supportsSpanish ? (
               <span className="badge badge-es" title={header.regionLabel}>
                 ES · {header.gameCode}
@@ -296,6 +320,38 @@ export function TopBar({
         >
           <FastForward size={15} />
         </button>
+
+        <button
+          type="button"
+          className="btn btn-icon"
+          disabled={!emulatorReady}
+          onClick={onCaptureScreenshot}
+          title="Capturar pantalla PNG"
+        >
+          <Camera size={15} />
+        </button>
+
+        <button
+          type="button"
+          className={`btn ${expandedActive ? 'btn-primary' : ''}`}
+          onClick={onOpenExpansion}
+          title="Panel de Expanded Edition, Atlas y Recreativas"
+        >
+          <Sparkles size={14} />
+          <span>Expansión</span>
+        </button>
+
+        {devMode && (
+          <button
+            type="button"
+            className="btn btn-amber"
+            onClick={onOpenDevToolkit}
+            title="Sims DS Expansion Toolkit (Modo Desarrollador)"
+          >
+            <Wrench size={14} />
+            <span>Dev</span>
+          </button>
+        )}
 
         <button type="button" className="btn btn-amber" onClick={onOpenSaves}>
           <Save size={14} />

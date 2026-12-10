@@ -1,0 +1,183 @@
+; SALTO DE TRONCO (Prop 176 - Restored Cut Cabinet for Sims 2 DS: Expanded Edition)
+; Controles: D-PAD = saltar entre troncos hasta la orilla del oasis! B = reiniciar.
+palette #103888, #F4E090, #C06828, #40E058
+
+sprite simfrog
+.....333333.....
+....33133133....
+...3333333333...
+..3..333333..3..
+..33.333333.33..
+....33.33.33....
+...33......33...
+..3..........3..
+end
+
+sprite logseg
+.22222222222222.
+2221222222212222
+2222222222222222
+2212222212222212
+2222222222222222
+2222212222221222
+.22222222222222.
+................
+end
+
+var px, py, lives, score, level, over, on_log
+var lx[4], lw[4], lv[4]
+var i, ly, spd
+keep best
+
+func reset_pos
+  px = 56
+  py = 112
+end
+
+func setup_river
+  spd = 1 + min(level / 2, 3)
+  lx[0] = 10
+  lw[0] = 36
+  lv[0] = spd
+  lx[1] = 68
+  lw[1] = 32
+  lv[1] = -spd
+  lx[2] = 24
+  lw[2] = 32
+  lv[2] = spd + 1
+  lx[3] = 80
+  lw[3] = 28
+  lv[3] = -(spd + 1)
+  reset_pos
+end
+
+func init
+  lives = 3
+  score = 0
+  level = 1
+  over = 0
+  setup_river
+end
+
+func frame
+  cls 0
+  if attract
+    draw_title
+    return
+  end
+  if over
+    draw_river
+    text "AL AGUA!", 44, 44, 1
+    text "PTS:", 40, 58, 1
+    num score, 60, 58, 3
+    text "MAX:", 40, 68, 1
+    num best, 60, 68, 3
+    text "B: REINTENTAR", 36, 84, 1
+    if pressed(B)
+      init
+    end
+    return
+  end
+  step_game
+  draw_river
+  spr simfrog, px, py
+  draw_hud
+end
+
+func draw_title
+  rect 0, 12, 128, 16, 1
+  rect 0, 108, 128, 20, 1
+  text "LOG", 40, 32, 2, 3
+  text "JUMP", 34, 52, 3, 3
+  spr logseg, 32, 82
+  spr logseg, 48, 82
+  spr simfrog, 48, 80
+  text "CRUZA EL OASIS!", 32, 98, 1
+  text "INSERTA MONEDA", 36, 114, 2
+end
+
+func step_game
+  if pressed(UP)
+    py -= 16
+    sfx SFX_BOUNCE
+  elif pressed(DOWN)
+    py = min(112, py + 16)
+    sfx SFX_BOUNCE
+  elif pressed(LEFT)
+    px = max(2, px - 12)
+    sfx SFX_BOUNCE
+  elif pressed(RIGHT)
+    px = min(110, px + 12)
+    sfx SFX_BOUNCE
+  end
+
+  for i = 0 to 3
+    lx[i] += lv[i]
+    if lx[i] > 128
+      lx[i] = -lw[i]
+    elif lx[i] + lw[i] < 0
+      lx[i] = 128
+    end
+  end
+
+  if py <= 16
+    score += 100 + level * 25
+    best = max(best, score)
+    level += 1
+    sfx SFX_CATCH
+    setup_river
+    return
+  end
+
+  if py < 104 and py >= 32
+    on_log = 0
+    for i = 0 to 3
+      ly = 96 - i * 16
+      if py == ly
+        if px + 12 >= lx[i] and px + 4 <= lx[i] + lw[i]
+          on_log = 1
+          px += lv[i]
+        end
+        if px + 12 >= lx[i] + 64 and px + 4 <= lx[i] + 64 + lw[i]
+          on_log = 1
+          px += lv[i]
+        end
+        if px + 12 >= lx[i] - 64 and px + 4 <= lx[i] - 64 + lw[i]
+          on_log = 1
+          px += lv[i]
+        end
+      end
+    end
+    if not on_log or px < 0 or px > 116
+      lives -= 1
+      sfx SFX_LOST
+      if lives <= 0
+        over = 1
+      else
+        reset_pos
+      end
+    end
+  end
+end
+
+func draw_river
+  rect 0, 12, 128, 18, 1
+  rect 0, 108, 128, 20, 1
+  rect 0, 12, 128, 4, 3
+  for i = 0 to 3
+    ly = 96 - i * 16
+    rect lx[i], ly + 1, lw[i], 10, 2
+    rect lx[i] + 64, ly + 1, lw[i], 10, 2
+    rect lx[i] - 64, ly + 1, lw[i], 10, 2
+  end
+end
+
+func draw_hud
+  rect 0, 0, 128, 12, 0
+  text "PTS:", 2, 3, 1
+  num score, 20, 3, 3
+  text "NV:", 62, 3, 1
+  num level, 76, 3, 1
+  text "V:", 100, 3, 1
+  num lives, 110, 3, 3
+end

@@ -928,6 +928,182 @@
                 }
                 break;
               }
+              case 'CAPTURE_SCREENSHOT': {
+                const dataUrl = await captureScreenshotDataUrl();
+                postToParent({
+                  type: 'SCREENSHOT_CAPTURED',
+                  requestId: msg.requestId,
+                  dataUrl: dataUrl || null,
+                });
+                break;
+              }
+              case 'DEV_READ_STATE':
+              case 'DEV_WARP':
+              case 'DEV_SET_MONEY':
+              case 'DEV_SET_FLAG':
+              case 'DEV_SET_APPEARANCE': {
+                const emu = getEmulator();
+                const heap =
+                  (emu && emu.Module && emu.Module.HEAPU8) ||
+                  (emu && emu.gameManager && emu.gameManager.Module && emu.gameManager.Module.HEAPU8) ||
+                  null;
+                const findNdsRamBase = () => {
+                  if (!heap || heap.length < 0x400000) return -1;
+                  if (
+                    typeof window.__s2xRamBase === 'number' &&
+                    window.__s2xRamBase >= 0 &&
+                    window.__s2xRamBase + 0x400000 <= heap.length
+                  ) {
+                    const p = window.__s2xRamBase + 0xae0;
+                    if (
+                      heap[p] === 0x21 && heap[p + 1] === 0x06 && heap[p + 2] === 0xc0 && heap[p + 3] === 0xde &&
+                      heap[p + 4] === 0xde && heap[p + 5] === 0xc0 && heap[p + 6] === 0x06 && heap[p + 7] === 0x21
+                    ) {
+                      return window.__s2xRamBase;
+                    }
+                  }
+                  const limit = heap.length - 0x400000;
+                  for (let i = 0xae0; i < limit; i += 4) {
+                    if (
+                      heap[i] === 0x21 && heap[i + 1] === 0x06 && heap[i + 2] === 0xc0 && heap[i + 3] === 0xde &&
+                      heap[i + 4] === 0xde && heap[i + 5] === 0xc0 && heap[i + 6] === 0x06 && heap[i + 7] === 0x21
+                    ) {
+                      const cand = i - 0xae0;
+                      const wOff = cand + 0x13e580;
+                      const wPtr = (heap[wOff] | (heap[wOff + 1] << 8) | (heap[wOff + 2] << 16) | (heap[wOff + 3] << 24)) >>> 0;
+                      if (wPtr === 0 || (wPtr >= 0x02000000 && wPtr < 0x02400000)) {
+                        window.__s2xRamBase = cand;
+                        return cand;
+                      }
+                    }
+                  }
+                  return -1;
+                };
+                const base = findNdsRamBase();
+                const readU32 = (addr) => {
+                  const o = base + (addr - 0x02000000);
+                  if (o < base || o + 4 > base + 0x400000) return 0;
+                  return (heap[o] | (heap[o + 1] << 8) | (heap[o + 2] << 16) | (heap[o + 3] << 24)) >>> 0;
+                };
+                const writeU32 = (addr, val) => {
+                  const o = base + (addr - 0x02000000);
+                  if (o < base || o + 4 > base + 0x400000) return;
+                  heap[o] = val & 0xff;
+                  heap[o + 1] = (val >>> 8) & 0xff;
+                  heap[o + 2] = (val >>> 16) & 0xff;
+                  heap[o + 3] = (val >>> 24) & 0xff;
+                };
+                const readU16 = (addr) => {
+                  const o = base + (addr - 0x02000000);
+                  if (o < base || o + 2 > base + 0x400000) return 0;
+                  return heap[o] | (heap[o + 1] << 8);
+                };
+                const writeU16 = (addr, val) => {
+                  const o = base + (addr - 0x02000000);
+                  if (o < base || o + 2 > base + 0x400000) return;
+                  heap[o] = val & 0xff;
+                  heap[o + 1] = (val >>> 8) & 0xff;
+                };
+                const readU8 = (addr) => {
+                  const o = base + (addr - 0x02000000);
+                  if (o < base || o + 1 > base + 0x400000) return 0;
+                  return heap[o];
+                };
+                const writeU8 = (addr, val) => {
+                  const o = base + (addr - 0x02000000);
+                  if (o < base || o + 1 > base + 0x400000) return;
+                  heap[o] = val & 0xff;
+                };
+
+                if (base < 0) {
+                  postToParent({
+                    type: 'DEV_RESPONSE',
+                    requestId: msg.requestId,
+                    payload: { found: false, reason: 'Esperando a que la partida cargue la RAM ARM9...' },
+                  });
+                  break;
+                }
+
+                const worldPtr = readU32(0x0213e580);
+                const statePtr = readU32(0x0213e434);
+                const gamePtr = readU32(0x02139fa4);
+
+                if (msg.type === 'DEV_WARP' && gamePtr >= 0x02000000 && gamePtr < 0x023f0000) {
+                  const locId = Math.max(0, Math.min(63, Number(msg.locationId) || 5));
+                  const entryId = Math.max(0, Math.min(15, Number(msg.entryId) || 0));
+                  const mode = Number(msg.mode) || 5;
+                  writeU32(gamePtr + 0xdf4, mode);
+                  writeU32(gamePtr + 0xdf8, locId);
+                  writeU32(gamePtr + 0xdfc, entryId);
+                  writeU32(gamePtr + 0xdf0, 2);
+                } else if (msg.type === 'DEV_SET_MONEY' && statePtr >= 0x02000000 && statePtr < 0x023f0000) {
+                  const amt = Math.max(0, Math.min(999999, Math.round(Number(msg.amount) || 0)));
+                  writeU32(statePtr + 0x2f60, amt);
+                } else if (msg.type === 'DEV_SET_FLAG' && statePtr >= 0x02000000 && statePtr < 0x023f0000) {
+                  const f = Math.max(0, Math.min(95, Number(msg.flag) || 0));
+                  const wAddr = statePtr + 0x4814 + (f >> 5) * 4;
+                  let word = readU32(wAddr);
+                  const mask = (1 << (f & 31)) >>> 0;
+                  word = msg.value ? (word | mask) >>> 0 : (word & ~mask) >>> 0;
+                  writeU32(wAddr, word);
+                } else if (msg.type === 'DEV_SET_APPEARANCE' && statePtr >= 0x02000000 && statePtr < 0x023f0000) {
+                  const rec = statePtr + 0x47ac;
+                  if (typeof msg.hairNode === 'number') writeU8(rec + 0x1c, Math.max(1, Math.min(8, msg.hairNode)));
+                  if (typeof msg.hairColor === 'number') writeU16(rec + 0x16, Math.max(0, Math.min(7, msg.hairColor)));
+                  if (typeof msg.skinTone === 'number') {
+                    writeU16(rec + 0x12, Math.max(0, Math.min(3, msg.skinTone)));
+                    writeU16(rec + 0x14, Math.max(0, Math.min(11, msg.skinTone)));
+                  }
+                  if (typeof msg.topColor === 'number') writeU16(rec + 0x06, Math.max(0, Math.min(19, msg.topColor)));
+                  if (typeof msg.bottomColor === 'number') writeU16(rec + 0x08, Math.max(0, Math.min(19, msg.bottomColor)));
+                  // Ensure custom appearance bit is set and reload current room to apply visually
+                  writeU8(statePtr, readU8(statePtr) | 1);
+                  if (msg.reloadRoom && worldPtr >= 0x02000000 && gamePtr >= 0x02000000) {
+                    const curLoc = readU32(worldPtr + 0xf4);
+                    if (curLoc < 64 && curLoc !== 33) {
+                      writeU32(gamePtr + 0xdf4, 6);
+                      writeU32(gamePtr + 0xdf8, curLoc);
+                      writeU32(gamePtr + 0xdfc, 0);
+                      writeU32(gamePtr + 0xdf0, 2);
+                    }
+                  }
+                }
+
+                const locId = worldPtr >= 0x02000000 && worldPtr < 0x023f0000 ? readU32(worldPtr + 0xf4) : 33;
+                const money = statePtr >= 0x02000000 && statePtr < 0x023f0000 ? readU32(statePtr + 0x2f60) : 0;
+                const simModel = statePtr >= 0x02000000 && statePtr < 0x023f0000 ? readU32(statePtr + 0x47d0) : 57;
+                const rec = statePtr >= 0x02000000 && statePtr < 0x023f0000 ? statePtr + 0x47ac : 0;
+                const f0 = statePtr >= 0x02000000 ? readU32(statePtr + 0x4814) : 0;
+                const f1 = statePtr >= 0x02000000 ? readU32(statePtr + 0x4818) : 0;
+                const f2 = statePtr >= 0x02000000 ? readU32(statePtr + 0x481c) : 0;
+                const flagsSet = [];
+                for (let b = 0; b < 96; b++) {
+                  const w = b < 32 ? f0 : b < 64 ? f1 : f2;
+                  if (((w >>> (b & 31)) & 1) !== 0) flagsSet.push(b);
+                }
+                postToParent({
+                  type: 'DEV_RESPONSE',
+                  requestId: msg.requestId,
+                  payload: {
+                    found: true,
+                    locationId: locId,
+                    money,
+                    simModel,
+                    hairNode: rec ? readU8(rec + 0x1c) : 1,
+                    hairColor: rec ? readU16(rec + 0x16) : 0,
+                    skinTone: rec ? readU16(rec + 0x12) : 0,
+                    topColor: rec ? readU16(rec + 0x06) : 0,
+                    bottomColor: rec ? readU16(rec + 0x08) : 0,
+                    flagsHex: [
+                      f0.toString(16).padStart(8, '0'),
+                      f1.toString(16).padStart(8, '0'),
+                      f2.toString(16).padStart(8, '0'),
+                    ],
+                    flagsSet,
+                  },
+                });
+                break;
+              }
               default:
                 break;
             }

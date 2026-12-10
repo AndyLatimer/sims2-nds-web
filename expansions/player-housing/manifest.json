@@ -1,0 +1,1393 @@
+{
+  "id": "player-housing",
+  "name": "Player Housing & Real Estate",
+  "name_es": "Vivienda Propia e Inmobiliaria",
+  "version": "1.0.0",
+  "category": "housing",
+  "enabled_by_default": true,
+  "dependencies": [
+    "strangetown-districts"
+  ],
+  "description_es": "Permite adquirir tres viviendas independientes más allá del hotel (Villa Oasis, Apartamento Mirador y Búnker 42) a través de la Inmobiliaria de Lútor Millonetis en el Barrio Residencial, mejorar su mobiliario funcional de forma persistente y recibir visitas.",
+  "highlights_es": [
+    "Barrio Residencial con Agencia Inmobiliaria de Lútor Millonetis",
+    "3 viviendas propias adquiribles: Villa Oasis (600 $), Apartamento Mirador (950 $) y Búnker 42 (1200 $)",
+    "Mobiliario completamente funcional: camas, duchas, retretes, neveras, televisores, ordenadores y estéreos",
+    "Mejora permanente de decoración de lujo en la Boutique Estilo Rareza (400 $)"
+  ],
+  "flags": [
+    "house_oasis_owned",
+    "house_oasis_luxury",
+    "house_apt_owned",
+    "house_apt_luxury",
+    "house_bunker_owned",
+    "housing_welcome",
+    "oasis_visitor_invited"
+  ],
+  "collect_bits": [
+    "orb_residencial"
+  ],
+  "messages": {
+    "villa_locked": {
+      "t1": {
+        "es": "Villa Oasis está en venta por 600 $. Habla con Lútor Millonetis en el Barrio Residencial (Avenida de las Rarezas) para comprar las escrituras.",
+        "en": "Villa Oasis is for sale for $600. Talk to Luthor Bigbucks in the Residential District to buy the deed."
+      }
+    },
+    "apt_locked": {
+      "t1": {
+        "es": "Apartamento Mirador disponible por 950 $. Habla con Quelin o Lútor en la Inmobiliaria del Barrio Residencial para adquirirlo.",
+        "en": "Mirador Apartment available for $950 at the Real Estate kiosk."
+      }
+    },
+    "bunker_locked": {
+      "t1": {
+        "es": "Escotilla blindada del Búnker 42 (1.200 $). Consigue el código de propiedad en la Inmobiliaria del Barrio Residencial.",
+        "en": "Bunker 42 blast hatch ($1,200). Buy the property code at the Residential Real Estate agency."
+      }
+    },
+    "house_bought_oasis": {
+      "t1": {
+        "es": "¡Escrituras firmadas! Villa Oasis ya es tu vivienda propia. Entra desde el Oasis de las Palmeras y descansa, cocina o mejórala en la Boutique.",
+        "en": "Deed signed! Villa Oasis is now your own home!"
+      }
+    },
+    "house_bought_apt": {
+      "t1": {
+        "es": "¡Llaves entregadas! El Apartamento Mirador ya es tuyo y su puerta del Barrio Residencial permanece abierta para siempre.",
+        "en": "Keys handed over! Mirador Apartment is now yours permanently!"
+      }
+    },
+    "house_bought_bunker": {
+      "t1": {
+        "es": "¡Código del Búnker 42 desbloqueado! Ya puedes acceder a tu refugio subterráneo secreto desde la Mina Abandonada.",
+        "en": "Bunker 42 access unlocked from the Abandoned Mine!"
+      }
+    },
+    "decor_pack_bought": {
+      "t1": {
+        "es": "¡Pack de Decoración de Lujo instalado! Tus viviendas propias ahora incluyen TV de Plasma, Ordenador, Estéreo XAM, Cama Acorazonada y Estanque Koi.",
+        "en": "Luxury Decor Pack installed in your owned homes!"
+      }
+    }
+  },
+  "conversations": {
+    "luthor_agency": [
+      {
+        "speaker": 10,
+        "text": {
+          "es": "¡Ajá! ¿Cansado de dormir siempre en la suite del gerente? Soy Lútor Millonetis, dueño de Inmobiliaria Rarezas S.A.",
+          "en": "Aha! Tired of sleeping in the manager suite? Luthor L. Bigbucks, Real Estate mogul!"
+        }
+      },
+      {
+        "speaker": 10,
+        "text": {
+          "es": "Tengo tres propiedades exclusivas: Villa Oasis (600 $), Apartamento Mirador (950 $) y el secreto Búnker 42 bajo la mina (1.200 $).",
+          "en": "I have three properties: Villa Oasis ($600), Mirador Apartment ($950), and secret Bunker 42 ($1,200)."
+        }
+      },
+      {
+        "speaker": 10,
+        "text": {
+          "es": "Habla conmigo para comprar Villa Oasis, con Manu para el Apartamento Mirador, o con Bob para las llaves del Búnker 42.",
+          "en": "Pay me for Villa Oasis, Honest Jackson for the Apartment, or Crime Spree Bob for Bunker 42!"
+        }
+      }
+    ],
+    "luthor_sold": [
+      {
+        "speaker": 10,
+        "text": {
+          "es": "¡Trato hecho! Villa Oasis ya está a tu nombre. Recuerda visitar la Boutique Estilo Rareza en la Avenida si quieres equiparla con muebles de lujo.",
+          "en": "Deal closed! Villa Oasis is yours. Visit the Boutique to upgrade its furniture!"
+        }
+      }
+    ],
+    "manu_apt": [
+      {
+        "speaker": 21,
+        "text": {
+          "es": "¡Qué alegría verte en el Barrio Residencial! Por 950 $ te traspaso hoy mismo el Apartamento Mirador aquí al lado.",
+          "en": "Great to see you! For $950 I'll hand over the deed to Mirador Apartment right here."
+        }
+      }
+    ],
+    "bob_bunker": [
+      {
+        "speaker": 28,
+        "text": {
+          "es": "Psst... Soy Bob el Crímenes. Me encontré las llaves del Búnker Subterráneo 42 de Ratman en la Mina Abandonada.",
+          "en": "Psst... Crime Spree Bob here. I found the keys to Ratman's Bunker 42."
+        }
+      },
+      {
+        "speaker": 28,
+        "text": {
+          "es": "Por 1.200 $ te doy el código de la escotilla... ¡y trae incluida una imprenta de dinero y laboratorio privado!",
+          "en": "For $1,200 I'll sell you the hatch code - includes a counterfeit machine and private lab!"
+        }
+      }
+    ],
+    "oasis_guest": [
+      {
+        "speaker": 11,
+        "text": {
+          "es": "¡Me encanta tu Villa Oasis! Qué paz se respira lejos del jaleo del hotel. Gracias por invitarme a tu casa nueva.",
+          "en": "I love your Villa Oasis! So peaceful away from the hotel bustle."
+        }
+      }
+    ]
+  },
+  "new_locations": [
+    {
+      "id": "barrio_residencial",
+      "name": {
+        "es": "Barrio Residencial",
+        "en": "Residential District"
+      },
+      "template": 24,
+      "alias": 5,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "BarrioResidencial",
+        "floor_y": 0.0,
+        "size": [
+          128,
+          32,
+          114
+        ],
+        "open_sky": true,
+        "sun": [
+          0.5,
+          0.88,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "grass",
+          "c1": "#64b04c",
+          "c2": "#4c9438",
+          "c3": "#88d064",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#e4cda8",
+          "c2": "#d2b68c",
+          "c3": "#a4865c",
+          "uv": [
+            8,
+            2
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "CulDeSacRoad",
+            "pos": [
+              0,
+              0.25,
+              16
+            ],
+            "size": [
+              44,
+              0.5,
+              76
+            ],
+            "tex": "asphalt",
+            "c1": "#62606a",
+            "c2": "#504e58",
+            "c3": "#f0d460",
+            "uv": [
+              3,
+              5
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "AptBuilding",
+            "pos": [
+              0,
+              14,
+              -52
+            ],
+            "size": [
+              48,
+              28,
+              10
+            ],
+            "tex": "brick",
+            "c1": "#c87858",
+            "c2": "#b06244",
+            "c3": "#e8dcc8",
+            "uv": [
+              4,
+              3
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "AgencyKiosk",
+            "pos": [
+              -44,
+              9,
+              -18
+            ],
+            "size": [
+              22,
+              18,
+              18
+            ],
+            "tex": "stucco",
+            "c1": "#f4ecd4",
+            "c2": "#e4d4b4",
+            "c3": "#28a868",
+            "uv": [
+              3,
+              2
+            ]
+          },
+          {
+            "shape": "prism",
+            "name": "AgencyRoof",
+            "pos": [
+              -44,
+              21,
+              -18
+            ],
+            "size": [
+              26,
+              6,
+              22
+            ],
+            "tex": "brick",
+            "c1": "#289858",
+            "c2": "#1c7844",
+            "c3": "#145430",
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "VillaModelHouse",
+            "pos": [
+              44,
+              8,
+              -18
+            ],
+            "size": [
+              22,
+              16,
+              18
+            ],
+            "tex": "stucco",
+            "c1": "#f6e6c8",
+            "c2": "#e8d2a8",
+            "c3": "#d09854",
+            "uv": [
+              3,
+              2
+            ]
+          },
+          {
+            "shape": "prism",
+            "name": "VillaModelRoof",
+            "pos": [
+              44,
+              19,
+              -18
+            ],
+            "size": [
+              26,
+              6,
+              22
+            ],
+            "tex": "brick",
+            "c1": "#c85030",
+            "c2": "#a83c20",
+            "c3": "#7c2814",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            42,
+            180
+          ],
+          [
+            1,
+            0,
+            1,
+            -34,
+            0
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 54,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 5,
+                    "object": 9,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 52,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 5,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -26,
+                  "y": 1,
+                  "z": -8,
+                  "fields": {
+                    "angle_deg": 45,
+                    "npc": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 24,
+                  "y": 1,
+                  "z": -8,
+                  "fields": {
+                    "angle_deg": -45,
+                    "npc": 21
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 28,
+                  "y": 1,
+                  "z": 24,
+                  "fields": {
+                    "angle_deg": -90,
+                    "npc": 28
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -26,
+                  "y": 1,
+                  "z": 18,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 55
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -40,
+                  "y": 1,
+                  "z": 28,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 42,
+                  "y": 2,
+                  "z": 34,
+                  "fields": {
+                    "prop": 72,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_residencial"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 26,
+                  "z": 0,
+                  "fields": {
+                    "radius": 78,
+                    "r": 31,
+                    "g": 30,
+                    "b": 27
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [
+                {
+                  "type": 3,
+                  "x": 0,
+                  "y": 1,
+                  "z": -44,
+                  "fields": {
+                    "size_x": 20,
+                    "size_y": 8,
+                    "size_z": 14,
+                    "repeat": 1,
+                    "group": 1,
+                    "script": 9
+                  }
+                }
+              ],
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": -54,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:apartamento_mirador",
+                    "entry": 0,
+                    "object": 16,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": -52,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:apartamento_mirador",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:house_oasis_owned, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=10, conv=@conv:luthor_agency, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=600, npc=10, script=3)\n  spawn_run(group=1, script=5)",
+              "script 3\n  set_flag(flag=@flag:house_oasis_owned, value=1)\n  npc_set_talk(npc=10, conv=@conv:luthor_sold, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:luthor_sold, group=1, script=10)",
+              "script 4\n  npc_set_talk(npc=10, conv=@conv:luthor_sold, b2=88, b3=0, flag=0)\n  spawn_run(group=1, script=5)",
+              "script 5\n  if_flag(flag=@flag:house_apt_owned, group=2, script=7, else_group=1, else_script=6)",
+              "script 6\n  npc_set_talk(npc=21, conv=@conv:manu_apt, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=950, npc=21, script=8)\n  spawn_run(group=1, script=7)",
+              "script 7\n  if_flag(flag=@flag:house_bunker_owned, group=1, script=0, else_group=1, else_script=11)",
+              "script 8\n  set_flag(flag=@flag:house_apt_owned, value=1)\n  spawn_run(group=2, script=0)\n  message(msg=@msg:house_bought_apt, script=0, queued=1)",
+              "script 9\n  message(msg=@msg:apt_locked, script=0, queued=1)",
+              "script 10\n  message(msg=@msg:house_bought_oasis, script=0, queued=1)",
+              "script 11\n  npc_set_talk(npc=28, conv=@conv:bob_bunker, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=1200, npc=28, script=12)",
+              "script 12\n  set_flag(flag=@flag:house_bunker_owned, value=1)\n  message(msg=@msg:house_bought_bunker, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "villa_oasis",
+      "name": {
+        "es": "Villa Oasis (Tu Casa)",
+        "en": "Villa Oasis (Home)"
+      },
+      "template": 16,
+      "alias": 16,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "VillaOasisHome",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          28,
+          92
+        ],
+        "sun": [
+          0.45,
+          0.88,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "wood",
+          "c1": "#d6a66c",
+          "c2": "#c08e54",
+          "c3": "#8e6434",
+          "uv": [
+            6,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#f6ead4",
+          "c2": "#e8d6b8",
+          "c3": "#c4a87c",
+          "trim_color": "#b47c44",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "wood",
+          "c1": "#e4d2b4",
+          "c2": "#d2bc98",
+          "c3": "#a48c68",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "LivingRug",
+            "pos": [
+              0,
+              0.2,
+              4
+            ],
+            "size": [
+              38,
+              0.4,
+              28
+            ],
+            "tex": "carpet",
+            "c1": "#2898a8",
+            "c2": "#f4d478",
+            "c3": "#e86848",
+            "uv": [
+              3,
+              2
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "BathDivider",
+            "pos": [
+              24,
+              9,
+              -24
+            ],
+            "size": [
+              3,
+              18,
+              38
+            ],
+            "tex": "tile",
+            "c1": "#e6f4f4",
+            "c2": "#c4e4e4",
+            "c3": "#50b0b0",
+            "uv": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:oasis_palmeras",
+                    "entry": 1,
+                    "object": 15,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:oasis_palmeras",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 116
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -38,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 89
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -10,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 128
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 197
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 221
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": 2,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 239
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 30,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 150
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 31,
+                    "g": 30,
+                    "b": 26
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [],
+              [
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 104
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -20,
+                  "y": 1,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 14,
+                  "y": 1,
+                  "z": 24,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 97
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 92
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -8,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 11
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:house_oasis_luxury, group=2, script=2, else_group=1, else_script=0)",
+              "script 2\n  npc_set_talk(npc=11, conv=@conv:oasis_guest, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "apartamento_mirador",
+      "name": {
+        "es": "Apartamento Mirador",
+        "en": "Mirador Apartment"
+      },
+      "template": 1,
+      "alias": 1,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "ApartamentoMirador",
+        "floor_y": 0.0,
+        "size": [
+          100,
+          28,
+          88
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.66,
+        "floor": {
+          "tex": "marble",
+          "c1": "#ece8e0",
+          "c2": "#dad4c8",
+          "c3": "#a8a092",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#36445c",
+          "c2": "#445470",
+          "c3": "#e8c058",
+          "trim_color": "#e8c058",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#f0eee8",
+          "c2": "#e0dcd4",
+          "c3": "#c0bab0",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "CityWindow",
+            "pos": [
+              0,
+              14,
+              -43.5
+            ],
+            "size": [
+              52,
+              14,
+              1
+            ],
+            "tex": "window",
+            "c1": "#58a8e8",
+            "c2": "#f8a868",
+            "c3": "#2a303c",
+            "uv": [
+              4,
+              1
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "LoftRug",
+            "pos": [
+              0,
+              0.2,
+              2
+            ],
+            "size": [
+              34,
+              0.4,
+              24
+            ],
+            "tex": "carpet",
+            "c1": "#c84048",
+            "c2": "#f0a050",
+            "c3": "#ffe080",
+            "uv": [
+              3,
+              2
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            32,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:barrio_residencial",
+                    "entry": 1,
+                    "object": 16,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 40,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:barrio_residencial",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 89
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 136
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 197
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 221
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 239
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 155
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 22,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 163
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 31,
+                    "g": 29,
+                    "b": 27
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [],
+              [
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -6,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 104
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -24,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 20,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 178
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 18,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 17
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:house_apt_luxury, group=2, script=0, else_group=1, else_script=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bunker_42",
+      "name": {
+        "es": "Búnker Subterráneo 42",
+        "en": "Underground Bunker 42"
+      },
+      "template": 21,
+      "alias": 21,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "Bunker42Home",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          26,
+          92
+        ],
+        "sun": [
+          0.35,
+          0.85,
+          0.25
+        ],
+        "ambient": 0.56,
+        "floor": {
+          "tex": "metal",
+          "c1": "#485058",
+          "c2": "#384048",
+          "c3": "#e8a828",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "metal",
+          "c1": "#586068",
+          "c2": "#444c54",
+          "c3": "#2a3038",
+          "trim_color": "#e8a828",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#2c3238",
+          "c2": "#22282e",
+          "c3": "#181c20",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "ControlWall",
+            "pos": [
+              0,
+              9,
+              -40
+            ],
+            "size": [
+              44,
+              18,
+              6
+            ],
+            "tex": "circuit",
+            "c1": "#202834",
+            "c2": "#f0a020",
+            "c3": "#40e0ff",
+            "uv": [
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 3,
+                    "object": 23,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 3,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 86
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 197
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 221
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 239
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -14,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 161
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 14,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": 4,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 53
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 20,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 28,
+                    "g": 30,
+                    "b": 26
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "boot_tests": [
+    {
+      "tag": "residencial",
+      "location": "@loc:barrio_residencial",
+      "entry": 0
+    },
+    {
+      "tag": "villa_oasis",
+      "location": "@loc:villa_oasis",
+      "entry": 0
+    }
+  ]
+}

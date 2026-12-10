@@ -10,3 +10,10 @@ saves/*
 !saves/.gitkeep
 .DS_Store
 *.local
+
+# Expanded Edition toolkit
+external/
+.venv/
+build/
+__pycache__/
+*.nds.rebuilt

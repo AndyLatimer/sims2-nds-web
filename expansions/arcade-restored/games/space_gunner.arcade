@@ -1,0 +1,233 @@
+; PISTOLERO ESPACIAL (Prop 175 - Restored Cut Cabinet for Sims 2 DS: Expanded Edition)
+; Controles: IZQ/DER/ARR/ABJ = mover nave, B = disparar laser. (A sale de la maquina)
+palette #080414, #FFFFFF, #FF3060, #30FF90
+
+sprite player
+.......3........
+......313.......
+.....31113......
+....3311133.....
+..33.33333.33...
+..33331313333...
+...3..2.2..3....
+......2.2.......
+end
+
+sprite ufo
+.....222222.....
+...2211111122...
+..222222222222..
+.2122122212212..
+..222222222222..
+....22....22....
+...2........2...
+................
+end
+
+sprite blast
+...2...2...2....
+.....21112......
+..2.1111111.2...
+....1122211.....
+..2.1111111.2...
+.....21112......
+...2...2...2....
+................
+end
+
+var px, py, lives, score, wave, over, cool
+var bx, by, ba
+var ex[6], ey[6], ea[6], evx[6]
+var efx, efy, efa
+var i, alive
+keep best
+
+func spawn_wave
+  for i = 0 to 5
+    ex[i] = 8 + i * 20
+    ey[i] = 18 + (i & 1) * 14
+    ea[i] = 1
+    evx[i] = 1 + (wave / 2)
+    if (i & 1) == 1
+      evx[i] = -evx[i]
+    end
+  end
+  efa = 0
+end
+
+func init
+  px = 56
+  py = 108
+  lives = 3
+  score = 0
+  wave = 1
+  over = 0
+  cool = 0
+  ba = 0
+  spawn_wave
+end
+
+func frame
+  cls 0
+  draw_bg
+  if attract
+    draw_title
+    return
+  end
+  if over
+    draw_hud
+    text "FIN DE PARTIDA", 34, 46, 2
+    text "PUNTOS:", 38, 60, 1
+    num score, 70, 60, 3
+    text "RECORD:", 38, 70, 1
+    num best, 70, 70, 3
+    text "B: JUGAR MAS", 38, 86, 1
+    if pressed(B)
+      init
+    end
+    return
+  end
+  step_game
+  draw_game
+  draw_hud
+end
+
+func draw_bg
+  pix 15, (tick * 2 + 10) & 127, 1
+  pix 42, (tick + 50) & 127, 1
+  pix 78, (tick * 2 + 90) & 127, 3
+  pix 105, (tick + 20) & 127, 1
+  pix 60, (tick * 2 + 33) & 127, 1
+  pix 120, (tick + 77) & 127, 2
+end
+
+func draw_title
+  text "SPACE", 26, 22, 3, 3
+  text "GUNNER", 20, 42, 2, 3
+  spr ufo, 24, 68
+  spr ufo, 56, 68
+  spr ufo, 88, 68
+  spr player, 56, 92
+  text "B: DISPARAR LASER", 28, 108, 1
+  text "INSERTA MONEDA", 36, 118, 2
+end
+
+func step_game
+  if held(LEFT)
+    px -= 3
+  end
+  if held(RIGHT)
+    px += 3
+  end
+  if held(UP)
+    py -= 2
+  end
+  if held(DOWN)
+    py += 2
+  end
+  px = max(2, min(110, px))
+  py = max(78, min(114, py))
+
+  if cool > 0
+    cool -= 1
+  end
+  if held(B) and ba == 0 and cool == 0
+    ba = 1
+    bx = px + 7
+    by = py - 4
+    cool = 4
+    sfx SFX_LASER
+  end
+  if ba
+    by -= 6
+    if by < 10
+      ba = 0
+    end
+  end
+
+  alive = 0
+  for i = 0 to 5
+    if ea[i]
+      alive += 1
+      ex[i] += evx[i]
+      if ex[i] < 2 or ex[i] > 110
+        evx[i] = -evx[i]
+        ey[i] += 6
+      end
+      if ey[i] > 106
+        ey[i] = 18
+      end
+      if ba and hit(bx, by, 3, 6, ex[i], ey[i], 14, 8)
+        ea[i] = 0
+        ba = 0
+        score += 50 * wave
+        best = max(best, score)
+        sfx SFX_EXPLODE
+      end
+      if hit(px + 2, py + 1, 12, 6, ex[i] + 1, ey[i] + 1, 12, 6)
+        ea[i] = 0
+        hurt_player
+      end
+      if efa == 0 and rnd(90) == 0
+        efa = 1
+        efx = ex[i] + 7
+        efy = ey[i] + 8
+        sfx SFX_ENEMY_SHOT
+      end
+    end
+  end
+
+  if efa
+    efy += 3 + (wave / 3)
+    if efy > 126
+      efa = 0
+    elif hit(efx, efy, 3, 5, px + 2, py + 1, 12, 6)
+      efa = 0
+      hurt_player
+    end
+  end
+
+  if alive == 0
+    wave += 1
+    score += 150
+    best = max(best, score)
+    sfx SFX_BLIP
+    spawn_wave
+  end
+end
+
+func hurt_player
+  lives -= 1
+  sfx SFX_LOST
+  if lives <= 0
+    over = 1
+  else
+    px = 56
+    py = 108
+  end
+end
+
+func draw_game
+  spr player, px, py
+  if ba
+    rect bx, by, 2, 6, 3
+  end
+  if efa
+    rect efx, efy, 3, 5, 2
+  end
+  for i = 0 to 5
+    if ea[i]
+      spr ufo, ex[i], ey[i]
+    end
+  end
+end
+
+func draw_hud
+  rect 0, 0, 128, 10, 0
+  text "PTS", 2, 2, 1
+  num score, 18, 2, 3
+  text "OL", 58, 2, 1
+  num wave, 70, 2, 2
+  text "V:", 96, 2, 1
+  num lives, 106, 2, 3
+end

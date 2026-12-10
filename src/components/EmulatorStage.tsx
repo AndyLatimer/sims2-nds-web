@@ -11,6 +11,7 @@ import type {
   BiosKind,
   BootPayload,
   GamepadFamily,
+  LiveDevTelemetry,
   SlotId,
   UserSettings,
 } from '../types';
@@ -39,6 +40,19 @@ export interface EmulatorStageHandle {
   togglePause: () => void;
   restart: () => void;
   focusFrame: () => void;
+  captureScreenshot: () => Promise<string | null>;
+  devReadState: () => Promise<LiveDevTelemetry | null>;
+  devWarp: (locationId: number, entryId?: number, mode?: number) => Promise<LiveDevTelemetry | null>;
+  devSetMoney: (amount: number) => Promise<LiveDevTelemetry | null>;
+  devSetFlag: (flag: number, value: boolean) => Promise<LiveDevTelemetry | null>;
+  devSetAppearance: (opts: {
+    hairNode?: number;
+    hairColor?: number;
+    skinTone?: number;
+    topColor?: number;
+    bottomColor?: number;
+    reloadRoom?: boolean;
+  }) => Promise<LiveDevTelemetry | null>;
 }
 
 interface EmulatorStageProps {
@@ -210,6 +224,16 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
       focusFrame: () => {
         iframeRef.current?.focus();
       },
+      captureScreenshot: () => sendCommand<string | null>({ type: 'CAPTURE_SCREENSHOT' }),
+      devReadState: () => sendCommand<LiveDevTelemetry | null>({ type: 'DEV_READ_STATE' }),
+      devWarp: (locationId: number, entryId = 0, mode = 5) =>
+        sendCommand<LiveDevTelemetry | null>({ type: 'DEV_WARP', locationId, entryId, mode }),
+      devSetMoney: (amount: number) =>
+        sendCommand<LiveDevTelemetry | null>({ type: 'DEV_SET_MONEY', amount }),
+      devSetFlag: (flag: number, value: boolean) =>
+        sendCommand<LiveDevTelemetry | null>({ type: 'DEV_SET_FLAG', flag, value }),
+      devSetAppearance: (opts) =>
+        sendCommand<LiveDevTelemetry | null>({ type: 'DEV_SET_APPEARANCE', ...opts }),
     }));
 
     useEffect(() => {
@@ -352,6 +376,17 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
           }
           case 'SRAM_INJECTED': {
             resolvePending(msg.requestId, Boolean(msg.ok));
+            break;
+          }
+          case 'SCREENSHOT_CAPTURED': {
+            resolvePending(
+              msg.requestId,
+              typeof msg.dataUrl === 'string' ? msg.dataUrl : null,
+            );
+            break;
+          }
+          case 'DEV_RESPONSE': {
+            resolvePending(msg.requestId, (msg.payload as LiveDevTelemetry) ?? null);
             break;
           }
           case 'ERROR': {

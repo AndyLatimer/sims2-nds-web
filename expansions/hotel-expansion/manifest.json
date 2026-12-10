@@ -1,0 +1,1781 @@
+{
+  "id": "hotel-expansion",
+  "name": "Grand Hotel Expansion & VIP Wing",
+  "name_es": "Expansión del Gran Hotel y Ala VIP",
+  "version": "1.0.0",
+  "category": "hotel",
+  "enabled_by_default": true,
+  "dependencies": [
+    "arcade-restored"
+  ],
+  "description_es": "Añade un Ala VIP en la segunda planta del hotel y 5 nuevas instalaciones adquiribles directamente en el menú de construcción del Ayuntamiento (Suite Oasis Real, Suite Ciber-Futurista, Cafetería del Hotel, Discoteca Club Plumbob y Spa Bienestar en el Atrio), además de personal contratable y mejoras de mobiliario.",
+  "highlights_es": [
+    "5 nuevas salas del hotel comprables en el menú oficial de construcción (IDs 34..38)",
+    "Nuevo Pasillo Ala VIP conectado a la 2ª Planta del Hotel y nueva puerta en el Atrio",
+    "Discoteca Club Plumbob con DJ Rock Ola, mezclador musical y pista de baile",
+    "Robot mayordomo BAM-7000, personal de cafetería contratable y Spa de lujo"
+  ],
+  "flags": [
+    "vip_wing_welcome",
+    "hotel_staff_hired",
+    "club_party_done",
+    "spa_vip_done",
+    "ratman_archive_found"
+  ],
+  "collect_bits": [
+    "orb_vip_wing",
+    "orb_club_plumbob",
+    "orb_hotel_spa"
+  ],
+  "messages": {
+    "vip_welcome": {
+      "t1": {
+        "es": "¡Bienvenido al Ala VIP del Hotel! Compra los permisos en el Ayuntamiento para abrir la Suite Oasis Real, la Suite Ciber-Futurista, la Cafetería del Hotel y el Club Plumbob.",
+        "en": "Welcome to the Hotel VIP Wing! Buy permits at City Hall to unlock the Royal Oasis Suite, Cyber Suite, Hotel Bistro, and Club Plumbob."
+      }
+    },
+    "staff_hired": {
+      "t1": {
+        "es": "¡Personal de hostelería contratado! Tu cafetería del hotel ahora genera propinas VIP y recibes un bono inaugural de 500 $.",
+        "en": "Hotel staff hired! Your Hotel Bistro earns an inaugural $500 VIP bonus."
+      }
+    },
+    "club_bonus": {
+      "t1": {
+        "es": "¡Fiesta privada en el Club Plumbob! DJ Rock Ola llena la pista y recaudas 700 $ en entradas VIP.",
+        "en": "Private party at Club Plumbob! You collect $700 in VIP ticket revenue."
+      }
+    }
+  },
+  "conversations": {
+    "bam_butler": [
+      {
+        "speaker": 37,
+        "text": {
+          "es": "BEEP-BOOP. Unidad mayordomo BAM-7000 activada en la Suite Ciber-Futurista. Temperatura óptima, gravedad estable.",
+          "en": "BEEP-BOOP. Butler unit BAM-7000 active in the Cyber-Futuristic Suite."
+        }
+      },
+      {
+        "speaker": 37,
+        "text": {
+          "es": "Esta suite cuenta con máquina de paracaidismo interior, TV de plasma y cama moderna. ¡La valoración del hotel sube como la espuma!",
+          "en": "This suite features an indoor skydiving machine, plasma TV, and mod bed!"
+        }
+      }
+    ],
+    "bistro_staff": [
+      {
+        "speaker": 48,
+        "text": {
+          "es": "¡Hola, jefe! Qué maravilla la nueva Cafetería del Hotel. Si inviertes 150 $ en uniformes y plantilla fija, puedo organizar desayunos de lujo.",
+          "en": "Hey boss! Invest $150 in staff uniforms for the Hotel Bistro and we'll host luxury breakfasts."
+        }
+      },
+      {
+        "speaker": 48,
+        "text": {
+          "es": "Los huéspedes VIP ya han reservado mesas para hoy: ¡te garantizo 500 $ de recaudación inicial!",
+          "en": "VIP guests already booked tables today - guaranteed $500 opening revenue!"
+        }
+      }
+    ],
+    "bistro_hired": [
+      {
+        "speaker": 48,
+        "text": {
+          "es": "¡Plantilla contratada y cafetería a pleno rendimiento! Aquí tienes los 500 $ de las primeras reservas VIP.",
+          "en": "Staff hired and bistro booming! Here's $500 from our first VIP bookings."
+        }
+      }
+    ],
+    "dj_rock": [
+      {
+        "speaker": 17,
+        "text": {
+          "es": "¡Yeeeaaah! Soy Rock Ola, residente oficial del Club Plumbob. ¡Sube el volumen en el mezclador y a quemar la pista!",
+          "en": "Yeeeaaah! Kent Hackett spinning live at Club Plumbob!"
+        }
+      },
+      {
+        "speaker": 17,
+        "text": {
+          "es": "Si financias el equipo de luces con 200 $, montamos una fiesta privada esta noche con 700 $ garantizados en taquilla.",
+          "en": "Fund the light rig for $200 and we'll throw a private bash guaranteeing $700 at the door!"
+        }
+      }
+    ],
+    "dj_rock_done": [
+      {
+        "speaker": 17,
+        "text": {
+          "es": "¡Menudo fiestón en el Club Plumbob! Todo Las Rarezas habla de tu hotel. ¡Toma tus 700 $ de la taquilla VIP!",
+          "en": "What a party at Club Plumbob! Here's your $700 VIP door take!"
+        }
+      }
+    ],
+    "spa_doc": [
+      {
+        "speaker": 11,
+        "text": {
+          "es": "Bienvenida al Spa y Clínica Bienestar del Atrio. Aquí los huéspedes recuperan energía entre baños de burbujas, camas UVA y cintas de correr.",
+          "en": "Welcome to the Atrium Wellness Spa & Clinic! Guests recharge with bubblers, tanning beds, and treadmills."
+        }
+      }
+    ]
+  },
+  "new_locations": [
+    {
+      "id": "suite_oasis_real",
+      "name": {
+        "es": "Suite Oasis Real",
+        "en": "Royal Oasis Suite"
+      },
+      "template": 16,
+      "alias": 16,
+      "price": 1200,
+      "score": 5,
+      "parent": 27,
+      "offered": true,
+      "scene": {
+        "name": "SuiteOasisReal",
+        "floor_y": 0.0,
+        "size": [
+          100,
+          28,
+          88
+        ],
+        "sun": [
+          0.45,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "marble",
+          "c1": "#f6ecd8",
+          "c2": "#e4d0a8",
+          "c3": "#c4a058",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "carpet",
+          "c1": "#1c6868",
+          "c2": "#288884",
+          "c3": "#f0c858",
+          "trim_color": "#f0c858",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "marble",
+          "c1": "#f8f0e0",
+          "c2": "#e8d8b8",
+          "c3": "#c8a868",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "RoyalCarpet",
+            "pos": [
+              0,
+              0.2,
+              0
+            ],
+            "size": [
+              44,
+              0.4,
+              34
+            ],
+            "tex": "carpet",
+            "c1": "#a82448",
+            "c2": "#e8a838",
+            "c3": "#fff0b0",
+            "uv": [
+              4,
+              3
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            32,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 1,
+                    "object": 3,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 40,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -32,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 126
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -30,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 177
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 32,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 101
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 97
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 136
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 31,
+                    "g": 29,
+                    "b": 24
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "suite_ciber",
+      "name": {
+        "es": "Suite Ciber-Futurista",
+        "en": "Cyber-Future Suite"
+      },
+      "template": 0,
+      "alias": 0,
+      "price": 1800,
+      "score": 6,
+      "parent": 27,
+      "offered": true,
+      "scene": {
+        "name": "SuiteCiber",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          30,
+          92
+        ],
+        "sun": [
+          0.4,
+          0.9,
+          0.3
+        ],
+        "ambient": 0.64,
+        "floor": {
+          "tex": "neon",
+          "c1": "#142038",
+          "c2": "#38d8ff",
+          "c3": "#203860",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "metal",
+          "c1": "#dce6f4",
+          "c2": "#b8cce4",
+          "c3": "#30c0ff",
+          "trim_color": "#38e0ff",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "circuit",
+          "c1": "#101c30",
+          "c2": "#30c8ff",
+          "c3": "#a0f0ff",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "HoloStage",
+            "pos": [
+              0,
+              0.4,
+              -14
+            ],
+            "size": [
+              34,
+              0.8,
+              24
+            ],
+            "tex": "circuit",
+            "c1": "#183050",
+            "c2": "#40f0ff",
+            "c3": "#ff50b8",
+            "uv": [
+              3,
+              2
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 2,
+                    "object": 16,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 2,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -18,
+                  "y": 1,
+                  "z": -12,
+                  "fields": {
+                    "angle_deg": 45,
+                    "npc": 37
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 24,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 180
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 104
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 96
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 68,
+                    "r": 22,
+                    "g": 29,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=37, conv=@conv:bam_butler, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hotel_cafeteria",
+      "name": {
+        "es": "Cafetería del Hotel",
+        "en": "Hotel Bistro"
+      },
+      "template": 31,
+      "alias": 31,
+      "price": 900,
+      "score": 4,
+      "parent": 27,
+      "offered": true,
+      "scene": {
+        "name": "HotelCafeteria",
+        "floor_y": 0.0,
+        "size": [
+          96,
+          26,
+          86
+        ],
+        "sun": [
+          0.45,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "wood",
+          "c1": "#c48a54",
+          "c2": "#ae7440",
+          "c3": "#7c5028",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#f6e6cc",
+          "c2": "#e8d2b0",
+          "c3": "#c49c6c",
+          "trim_color": "#6c4424",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#f6efe4",
+          "c2": "#e8dcc8",
+          "c3": "#c8b8a0",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "EspressoBar",
+            "pos": [
+              0,
+              4,
+              -26
+            ],
+            "size": [
+              44,
+              8,
+              10
+            ],
+            "tex": "wood",
+            "c1": "#6c4224",
+            "c2": "#543218",
+            "c3": "#d8a858",
+            "uv": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            30,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 41,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 3,
+                    "object": 22,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 39,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 3,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 48
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -32,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 89
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 32,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 28
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -30,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 128
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 30,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 133
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -16,
+                  "y": 1,
+                  "z": -12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 0
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 16,
+                  "y": 1,
+                  "z": -12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 0
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 20,
+                  "z": 0,
+                  "fields": {
+                    "radius": 60,
+                    "r": 31,
+                    "g": 28,
+                    "b": 23
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:hotel_staff_hired, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=48, conv=@conv:bistro_staff, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=150, npc=48, script=3)",
+              "script 3\n  set_flag(flag=@flag:hotel_staff_hired, value=1)\n  money_add(amount=500)\n  npc_set_talk(npc=48, conv=@conv:bistro_hired, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:bistro_hired, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=48, conv=@conv:bistro_hired, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:staff_hired, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "club_plumbob",
+      "name": {
+        "es": "Discoteca Club Plumbob",
+        "en": "Club Plumbob Nightclub"
+      },
+      "template": 26,
+      "alias": 26,
+      "price": 2200,
+      "score": 7,
+      "parent": 27,
+      "offered": true,
+      "scene": {
+        "name": "ClubPlumbob",
+        "floor_y": 0.0,
+        "size": [
+          112,
+          30,
+          96
+        ],
+        "sun": [
+          0.3,
+          0.9,
+          0.25
+        ],
+        "ambient": 0.56,
+        "floor": {
+          "tex": "checker",
+          "c1": "#1c1234",
+          "c2": "#48f068",
+          "c3": "#ff38b8",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "neon",
+          "c1": "#180c2e",
+          "c2": "#ff38b8",
+          "c3": "#48f068",
+          "trim_color": "#48f068",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#120a20",
+          "c2": "#201438",
+          "c3": "#38f068",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "DJBooth",
+            "pos": [
+              0,
+              4.5,
+              -34
+            ],
+            "size": [
+              36,
+              9,
+              12
+            ],
+            "tex": "neon",
+            "c1": "#201040",
+            "c2": "#48f068",
+            "c3": "#38d8ff",
+            "uv": [
+              3,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "DanceFloor",
+            "pos": [
+              0,
+              0.25,
+              2
+            ],
+            "size": [
+              44,
+              0.5,
+              36
+            ],
+            "tex": "neon",
+            "c1": "#281450",
+            "c2": "#ff40c0",
+            "c3": "#ffe040",
+            "uv": [
+              4,
+              4
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            36,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 4,
+                    "object": 20,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 4,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -20,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 17
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 178
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 22,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 178
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 28
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 18,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -40,
+                  "y": 1,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 136
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 40,
+                  "y": 1,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 136
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 40,
+                  "y": 2,
+                  "z": -34,
+                  "fields": {
+                    "prop": 71,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_club_plumbob"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 70,
+                    "r": 26,
+                    "g": 31,
+                    "b": 22
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": -30,
+                  "y": 16,
+                  "z": -20,
+                  "fields": {
+                    "radius": 42,
+                    "r": 31,
+                    "g": 16,
+                    "b": 28
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 30,
+                  "y": 16,
+                  "z": -20,
+                  "fields": {
+                    "radius": 42,
+                    "r": 16,
+                    "g": 31,
+                    "b": 28
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:club_party_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=17, conv=@conv:dj_rock, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=200, npc=17, script=3)",
+              "script 3\n  set_flag(flag=@flag:club_party_done, value=1)\n  money_add(amount=700)\n  npc_set_talk(npc=17, conv=@conv:dj_rock_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:dj_rock_done, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=17, conv=@conv:dj_rock_done, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:club_bonus, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hotel_spa_clinic",
+      "name": {
+        "es": "Spa y Clínica Bienestar",
+        "en": "Wellness Spa & Clinic"
+      },
+      "template": 12,
+      "alias": 12,
+      "price": 1500,
+      "score": 5,
+      "parent": 2,
+      "offered": true,
+      "scene": {
+        "name": "HotelSpaClinic",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          28,
+          92
+        ],
+        "sun": [
+          0.45,
+          0.88,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "tile",
+          "c1": "#d8f0ee",
+          "c2": "#bfe4e0",
+          "c3": "#74b8b4",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "marble",
+          "c1": "#eef8f8",
+          "c2": "#cde8e6",
+          "c3": "#54b4ac",
+          "trim_color": "#48a8a0",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#f4fcfc",
+          "c2": "#e0f2f0",
+          "c3": "#b8dad8",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "SpaPool",
+            "pos": [
+              0,
+              0.25,
+              -8
+            ],
+            "size": [
+              34,
+              0.5,
+              22
+            ],
+            "tex": "water",
+            "c1": "#38d8e8",
+            "c2": "#20a8c8",
+            "c3": "#c8ffff",
+            "uv": [
+              3,
+              2
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 2,
+                    "entry": 5,
+                    "object": 8,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 2,
+                    "entry": 5,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 11
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 182
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 182
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 183
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 183
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 177
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 18,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 101
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 36,
+                  "y": 2,
+                  "z": 32,
+                  "fields": {
+                    "prop": 73,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_hotel_spa"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 68,
+                    "r": 24,
+                    "g": 31,
+                    "b": 30
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=11, conv=@conv:spa_doc, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hotel_vip_wing",
+      "name": {
+        "es": "Ala VIP del Hotel",
+        "en": "Hotel VIP Wing"
+      },
+      "template": 16,
+      "alias": 16,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "HotelVipWing",
+        "floor_y": 0.0,
+        "size": [
+          128,
+          28,
+          76
+        ],
+        "sun": [
+          0.45,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.66,
+        "floor": {
+          "tex": "carpet",
+          "c1": "#7e1c34",
+          "c2": "#b88428",
+          "c3": "#f4d878",
+          "uv": [
+            8,
+            4
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#f0e2c8",
+          "c2": "#e0cca8",
+          "c3": "#b88838",
+          "trim_color": "#8c5c20",
+          "uv": [
+            8,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "marble",
+          "c1": "#f4ece0",
+          "c2": "#e4d6c0",
+          "c3": "#c4a878",
+          "uv": [
+            5,
+            3
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "GoldRunner",
+            "pos": [
+              0,
+              0.2,
+              0
+            ],
+            "size": [
+              116,
+              0.4,
+              16
+            ],
+            "tex": "carpet",
+            "c1": "#a82440",
+            "c2": "#f0c448",
+            "c3": "#ffffff",
+            "uv": [
+              10,
+              1
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            24,
+            180
+          ],
+          [
+            1,
+            -40,
+            1,
+            -20,
+            0
+          ],
+          [
+            2,
+            -14,
+            1,
+            -20,
+            0
+          ],
+          [
+            3,
+            14,
+            1,
+            -20,
+            0
+          ],
+          [
+            4,
+            40,
+            1,
+            -20,
+            0
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 36,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 27,
+                    "entry": 0,
+                    "object": 9,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 27,
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -40,
+                  "y": 0,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:suite_oasis_real",
+                    "entry": 0,
+                    "object": 3,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -38,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:suite_oasis_real",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -14,
+                  "y": 0,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:suite_ciber",
+                    "entry": 0,
+                    "object": 16,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -12,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:suite_ciber",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 14,
+                  "y": 0,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_cafeteria",
+                    "entry": 0,
+                    "object": 22,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 12,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_cafeteria",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 40,
+                  "y": 0,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:club_plumbob",
+                    "entry": 0,
+                    "object": 20,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 38,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:club_plumbob",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -54,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 99
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 54,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 99
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -54,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 14
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 54,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 15
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 0,
+                  "y": 2,
+                  "z": -14,
+                  "fields": {
+                    "prop": 72,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_vip_wing"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 75,
+                    "r": 31,
+                    "g": 29,
+                    "b": 24
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:vip_wing_welcome, group=1, script=0, else_group=1, else_script=2)",
+              "script 2\n  player_control(enable=0)\n  message(msg=@msg:vip_welcome, script=3, queued=1)",
+              "script 3\n  set_flag(flag=@flag:vip_wing_welcome, value=1)\n  player_control(enable=1)"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "patch_locations": [
+    {
+      "location": 27,
+      "add_items": [
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -38,
+          "y": 0,
+          "z": 2,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:hotel_vip_wing",
+            "entry": 0,
+            "object": 17,
+            "size_x": 12,
+            "size_y": 2,
+            "size_z": 16
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -38,
+          "y": 1,
+          "z": 5,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:hotel_vip_wing",
+            "entry": 0,
+            "object": 30,
+            "size_x": 10,
+            "size_y": 2,
+            "size_z": 8
+          }
+        }
+      ]
+    },
+    {
+      "location": 2,
+      "add_items": [
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": 128,
+          "y": 0,
+          "z": -271,
+          "fields": {
+            "angle_deg": -45,
+            "dest": "@loc:hotel_spa_clinic",
+            "entry": 0,
+            "object": 8,
+            "size_x": 15,
+            "size_y": 2,
+            "size_z": 15
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": 126,
+          "y": 1,
+          "z": -269,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:hotel_spa_clinic",
+            "entry": 0,
+            "object": 30,
+            "size_x": 10,
+            "size_y": 2,
+            "size_z": 10
+          }
+        }
+      ]
+    }
+  ],
+  "furniture_edits": [
+    {
+      "location": 20,
+      "index": 1,
+      "prop": 179
+    },
+    {
+      "location": 8,
+      "index": 1,
+      "prop": 116
+    }
+  ],
+  "boot_tests": [
+    {
+      "tag": "vip_wing",
+      "location": "@loc:hotel_vip_wing",
+      "entry": 0
+    },
+    {
+      "tag": "club_plumbob",
+      "location": "@loc:club_plumbob",
+      "entry": 0
+    },
+    {
+      "tag": "hotel_spa",
+      "location": "@loc:hotel_spa_clinic",
+      "entry": 0
+    }
+  ]
+}

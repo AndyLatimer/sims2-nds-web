@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeftRight, FastForward, Menu, RotateCcw, Zap } from 'lucide-react';
+import { DevToolkitDrawer } from './components/DevToolkitDrawer';
 import {
   EmulatorStage,
   type EmulatorStageHandle,
 } from './components/EmulatorStage';
+import { ExpansionDrawer } from './components/ExpansionDrawer';
 import { GuideDrawer } from './components/GuideDrawer';
 import { MobileMenuSheet } from './components/MobileMenuSheet';
 import { PhoneAccessModal } from './components/PhoneAccessModal';
@@ -30,6 +32,12 @@ import {
   pushSramToDisk,
   syncOnGameLoad,
 } from './lib/localSync';
+import {
+  buildExpandedRomBuffer,
+  fetchExpansionManifest,
+  isCompatibleBaseRom,
+  type ExpansionManifest,
+} from './lib/expansions';
 import { computeGameKey, parseNdsHeader } from './lib/ndsHeader';
 import {
   clearActiveRom,
@@ -39,6 +47,7 @@ import {
   loadActiveRom,
   loadAllBios,
   loadSettings,
+  loadSram,
   saveActiveRom,
   saveBiosFile,
   saveSettings,
@@ -71,6 +80,7 @@ export function App() {
   const shellRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<EmulatorStageHandle | null>(null);
   const hotSwapStateRef = useRef<Uint8Array | null>(null);
+  const baseRomRef = useRef<ActiveRomRecord | null>(null);
   const device = useDeviceProfile();
   const [menuOpen, setMenuOpen] = useState(false);
   const [phoneOpen, setPhoneOpen] = useState(false);
@@ -79,6 +89,12 @@ export function App() {
   const [loadingRom, setLoadingRom] = useState(false);
   const [localDiskAvailable, setLocalDiskAvailable] = useState(false);
   const [localRoms, setLocalRoms] = useState<LocalRomSummary[]>([]);
+
+  const [expansionManifest, setExpansionManifest] = useState<ExpansionManifest | null>(null);
+  const [expandedActive, setExpandedActive] = useState(false);
+  const [canToggleExpanded, setCanToggleExpanded] = useState(false);
+  const [hasVanillaSaveToMigrate, setHasVanillaSaveToMigrate] = useState(false);
+  const [busySwitchingEdition, setBusySwitchingEdition] = useState(false);
 
   const [rom, setRom] = useState<ActiveRomRecord | null>(null);
   const [sram, setSram] = useState<SramRecord | null>(null);
@@ -92,9 +108,9 @@ export function App() {
   const [fastForward, setFastForward] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const [activeDrawer, setActiveDrawer] = useState<'saves' | 'guide' | 'settings' | null>(
-    null,
-  );
+  const [activeDrawer, setActiveDrawer] = useState<
+    'saves' | 'guide' | 'settings' | 'expansion' | 'dev' | null
+  >(null);
   const [storageStatus, setStorageStatus] = useState<StorageStatus>({
     localDiskAvailable: false,
     lastSavedAt: null,
@@ -115,6 +131,80 @@ export function App() {
     [],
   );
 
+  const mountBaseRecord = useCallback(
+    async (
+      baseRecord: ActiveRomRecord,
+      diskAvailable: boolean,
+      manifest: ExpansionManifest | null,
+      wantExpanded: boolean,
+      announce: boolean,
+    ) => {
+      baseRomRef.current = baseRecord;
+      const compatible = Boolean(manifest && isCompatibleBaseRom(baseRecord.buffer, manifest));
+      setCanToggleExpanded(compatible);
+
+      let activeRecord: ActiveRomRecord = baseRecord;
+      let isExpanded = false;
+
+      if (compatible && wantExpanded && manifest) {
+        try {
+          const patchedBuffer = await buildExpandedRomBuffer(baseRecord.buffer, manifest);
+          activeRecord = {
+            ...baseRecord,
+            buffer: patchedBuffer,
+            byteLength: patchedBuffer.byteLength,
+            gameKey: `${baseRecord.gameKey}_expanded`,
+          };
+          isExpanded = true;
+        } catch (err) {
+          pushToast(
+            'warning',
+            err instanceof Error
+              ? `No se pudo aplicar el parche Expanded Edition: ${err.message}`
+              : 'No se pudo aplicar el parche Expanded Edition; arrancando original.',
+          );
+        }
+      }
+
+      const [synced, vanillaSram] = await Promise.all([
+        syncOnGameLoad(activeRecord.gameKey, diskAvailable),
+        isExpanded ? loadSram(baseRecord.gameKey).catch(() => null) : Promise.resolve(null),
+      ]);
+
+      setExpandedActive(isExpanded);
+      setHasVanillaSaveToMigrate(Boolean(isExpanded && vanillaSram && !synced.sram));
+      setRom(activeRecord);
+      setSram(synced.sram);
+      setInitialSramBytes(synced.sram ? synced.sram.data : null);
+      setSlots(synced.slots);
+      setBootGeneration((g) => g + 1);
+      setStorageStatus((prev) => ({
+        ...prev,
+        lastSavedAt: synced.sram?.updatedAt ?? null,
+      }));
+
+      if (announce) {
+        if (!baseRecord.header.supportsSpanish) {
+          pushToast(
+            'warning',
+            `ROM detectada como ${baseRecord.header.regionLabel}. Para jugar en Español y Expanded Edition usa la versión Europa (ASJP).`,
+          );
+        } else if (isExpanded && manifest) {
+          pushToast(
+            'success',
+            `Los Sims 2 DS: Expanded Edition v${manifest.version} listo (+${manifest.stats.newLocations} zonas 3D, ${manifest.stats.arcadeGames} recreativas).`,
+          );
+        } else {
+          pushToast(
+            'success',
+            `${baseRecord.header.isSims2 ? 'Los Sims 2' : baseRecord.header.title} listo en Español.`,
+          );
+        }
+      }
+    },
+    [pushToast],
+  );
+
   const activateRomBuffer = useCallback(
     async (
       buffer: ArrayBuffer,
@@ -124,7 +214,7 @@ export function App() {
     ) => {
       const header = parseNdsHeader(buffer);
       const identity = await computeGameKey(buffer, header);
-      const record: ActiveRomRecord = {
+      const baseRecord: ActiveRomRecord = {
         id: 'active-rom',
         fileName,
         byteLength: buffer.byteLength,
@@ -136,47 +226,33 @@ export function App() {
       };
 
       if (persistRom) {
-        await saveActiveRom(record);
+        await saveActiveRom(baseRecord);
       }
 
-      const synced = await syncOnGameLoad(record.gameKey, diskAvailable);
-      setRom(record);
-      setSram(synced.sram);
-      setInitialSramBytes(synced.sram ? synced.sram.data : null);
-      setSlots(synced.slots);
-      setBootGeneration((g) => g + 1);
-      setStorageStatus((prev) => ({
-        ...prev,
-        lastSavedAt: synced.sram?.updatedAt ?? null,
-      }));
-
-      if (!header.supportsSpanish) {
-        pushToast(
-          'warning',
-          `ROM detectada como ${header.regionLabel}. Para jugar en Español usa la versión Europa (EUR).`,
-        );
-      } else {
-        pushToast('success', `${header.isSims2 ? 'Los Sims 2' : header.title} listo en Español.`);
-      }
+      const manifest = expansionManifest ?? (await fetchExpansionManifest());
+      if (manifest && !expansionManifest) setExpansionManifest(manifest);
+      await mountBaseRecord(baseRecord, diskAvailable, manifest, settings.expandedEdition, true);
     },
-    [pushToast],
+    [expansionManifest, mountBaseRecord, settings.expandedEdition],
   );
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const [diskOk, loadedSettings, loadedBios, cachedRom] = await Promise.all([
+        const [diskOk, loadedSettings, loadedBios, cachedRom, manifest] = await Promise.all([
           checkLocalDiskAvailable(),
           loadSettings(),
           loadAllBios(),
           loadActiveRom(),
+          fetchExpansionManifest(),
         ]);
         if (cancelled) return;
 
         setLocalDiskAvailable(diskOk);
         setSettings(loadedSettings);
         setBiosRecords(loadedBios);
+        setExpansionManifest(manifest);
         setStorageStatus({
           localDiskAvailable: diskOk,
           lastSavedAt: null,
@@ -202,16 +278,13 @@ export function App() {
         }
 
         if (cachedRom) {
-          const synced = await syncOnGameLoad(cachedRom.gameKey, diskOk);
-          if (cancelled) return;
-          setRom(cachedRom);
-          setSram(synced.sram);
-          setInitialSramBytes(synced.sram ? synced.sram.data : null);
-          setSlots(synced.slots);
-          setStorageStatus((prev) => ({
-            ...prev,
-            lastSavedAt: synced.sram?.updatedAt ?? null,
-          }));
+          await mountBaseRecord(
+            cachedRom,
+            diskOk,
+            manifest,
+            loadedSettings.expandedEdition,
+            false,
+          );
         }
       } finally {
         if (!cancelled) setInitializing(false);
@@ -220,7 +293,82 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [mountBaseRecord]);
+
+  useEffect(() => {
+    document.documentElement.style.fontSize = settings.uiScale === 'large' ? '112%' : '';
+  }, [settings.uiScale]);
+
+  const handleToggleExpanded = useCallback(
+    async (enabled: boolean) => {
+      const base = baseRomRef.current;
+      if (!base || busySwitchingEdition) return;
+      setBusySwitchingEdition(true);
+      try {
+        if (emulatorReady && stageRef.current) {
+          const flushed = await stageRef.current.flushSram();
+          if (flushed) await handleSramUpdate(flushed);
+        }
+        const nextSettings: UserSettings = { ...settings, expandedEdition: enabled };
+        setSettings(nextSettings);
+        await saveSettings(nextSettings);
+        await mountBaseRecord(base, localDiskAvailable, expansionManifest, enabled, true);
+      } finally {
+        setBusySwitchingEdition(false);
+      }
+    },
+    [
+      busySwitchingEdition,
+      emulatorReady,
+      expansionManifest,
+      localDiskAvailable,
+      mountBaseRecord,
+      settings,
+    ],
+  );
+
+  const handleMigrateVanillaSave = useCallback(async () => {
+    const base = baseRomRef.current;
+    if (!base || !rom || !expandedActive) return;
+    const vanilla = await loadSram(base.gameKey);
+    if (!vanilla) {
+      pushToast('info', 'No se encontró ninguna partida SRAM de la versión original.');
+      return;
+    }
+    const copy = new Uint8Array(vanilla.data.byteLength);
+    copy.set(vanilla.data);
+    await saveSram({
+      gameKey: rom.gameKey,
+      data: copy,
+      updatedAt: Date.now(),
+      byteLength: copy.byteLength,
+    });
+    if (localDiskAvailable) {
+      await pushSramToDisk(rom.gameKey, copy, Date.now());
+    }
+    setHasVanillaSaveToMigrate(false);
+    setInitialSramBytes(copy);
+    if (emulatorReady && stageRef.current) {
+      await stageRef.current.injectSram(copy);
+    } else {
+      setBootGeneration((g) => g + 1);
+    }
+    pushToast('success', 'Partida SRAM original migrada a Expanded Edition.');
+  }, [emulatorReady, expandedActive, localDiskAvailable, pushToast, rom]);
+
+  const handleCaptureScreenshot = useCallback(async () => {
+    if (!emulatorReady || !stageRef.current) return;
+    const dataUrl = await stageRef.current.captureScreenshot();
+    if (!dataUrl) {
+      pushToast('error', 'No se pudo capturar la pantalla en este momento.');
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = `sims2-expanded-${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+    link.click();
+    pushToast('success', 'Captura PNG guardada.');
+  }, [emulatorReady, pushToast]);
 
   const handleSramUpdate = useCallback(
     async (bytes: Uint8Array) => {
@@ -762,6 +910,8 @@ export function App() {
               showPhoneButton={!device.touch}
               touchControlsVisible={touchControlsVisible}
               gamepadName={gamepad.connected ? gamepad.name : null}
+              expandedActive={expandedActive}
+              devMode={Boolean(settings.devMode)}
               onToggleTouchControls={toggleTouchControls}
               onSwapScreen={handleSwapScreen}
               onOpenMenu={() => setMenuOpen(true)}
@@ -770,11 +920,14 @@ export function App() {
               onQuickSave={() => handleSaveSlot('quick', 'Guardado rápido')}
               onQuickLoad={() => handleLoadSlot('quick')}
               onFlushSram={handleFlushSram}
+              onCaptureScreenshot={handleCaptureScreenshot}
               onToggleFastForward={() => {
                 const next = !fastForward;
                 setFastForward(next);
                 stageRef.current?.setFastForward(next);
               }}
+              onOpenExpansion={() => setActiveDrawer('expansion')}
+              onOpenDevToolkit={() => setActiveDrawer('dev')}
               onOpenSaves={() => setActiveDrawer('saves')}
               onOpenGuide={() => setActiveDrawer('guide')}
               onOpenSettings={() => setActiveDrawer('settings')}
@@ -975,6 +1128,40 @@ export function App() {
           <GuideDrawer
             open={activeDrawer === 'guide'}
             onClose={() => setActiveDrawer(null)}
+          />
+
+          <ExpansionDrawer
+            open={activeDrawer === 'expansion'}
+            manifest={expansionManifest}
+            expandedActive={expandedActive}
+            canToggleExpanded={canToggleExpanded}
+            busySwitching={busySwitchingEdition}
+            hasVanillaSaveToMigrate={hasVanillaSaveToMigrate}
+            devMode={Boolean(settings.devMode)}
+            onClose={() => setActiveDrawer(null)}
+            onToggleExpanded={handleToggleExpanded}
+            onMigrateVanillaSave={handleMigrateVanillaSave}
+            onOpenDevToolkit={() => setActiveDrawer('dev')}
+          />
+
+          <DevToolkitDrawer
+            open={activeDrawer === 'dev' && Boolean(settings.devMode)}
+            emulatorReady={emulatorReady}
+            manifest={expansionManifest}
+            onClose={() => setActiveDrawer(null)}
+            onReadState={() => stageRef.current?.devReadState() ?? Promise.resolve(null)}
+            onWarp={(locId, entryId) =>
+              stageRef.current?.devWarp(locId, entryId) ?? Promise.resolve(null)
+            }
+            onSetMoney={(amt) =>
+              stageRef.current?.devSetMoney(amt) ?? Promise.resolve(null)
+            }
+            onSetFlag={(flag, value) =>
+              stageRef.current?.devSetFlag(flag, value) ?? Promise.resolve(null)
+            }
+            onSetAppearance={(opts) =>
+              stageRef.current?.devSetAppearance(opts) ?? Promise.resolve(null)
+            }
           />
 
           <SettingsDrawer

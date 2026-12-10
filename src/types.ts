@@ -122,6 +122,24 @@ export interface UserSettings {
   gamepadLayout: GamepadButtonLayout;
   gamepadStylus: boolean;
   gamepadRumble: boolean;
+  expandedEdition: boolean;
+  devMode: boolean;
+  uiScale: 'normal' | 'large';
+}
+
+export interface LiveDevTelemetry {
+  found: boolean;
+  reason?: string;
+  locationId: number;
+  money: number;
+  simModel: number;
+  hairNode: number;
+  hairColor: number;
+  skinTone: number;
+  topColor: number;
+  bottomColor: number;
+  flagsHex: [string, string, string];
+  flagsSet: number[];
 }
 
 export interface LocalRomSummary {

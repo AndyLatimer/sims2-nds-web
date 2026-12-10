@@ -520,6 +520,41 @@ export function SettingsDrawer({
             </label>
           </section>
 
+          <section className="section-card">
+            <h3 className="section-title">
+              <span>Expanded Edition, Accesibilidad y Modo Dev</span>
+            </h3>
+            <div className="field-group">
+              <label htmlFor="ui-scale-select">Tamaño de interfaz web (accesibilidad)</label>
+              <select
+                id="ui-scale-select"
+                className="select-input"
+                value={settings.uiScale ?? 'normal'}
+                onChange={(e) =>
+                  onUpdateSettings(
+                    { uiScale: e.target.value as 'normal' | 'large' },
+                    false,
+                  )
+                }
+              >
+                <option value="normal">Normal (100%)</option>
+                <option value="large">Grande / Accesible (112%)</option>
+              </select>
+            </div>
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={Boolean(settings.devMode)}
+                onChange={(e) => onUpdateSettings({ devMode: e.target.checked }, false)}
+              />
+              Activar Sims DS Expansion Toolkit (Modo Desarrollador)
+            </label>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+              Protegido y separado del juego normal. Permite teletransportarse a cualquiera de las
+              55 localizaciones, cambiar el aspecto del Sim en vivo e inspeccionar variables RAM.
+            </div>
+          </section>
+
           {settings.core === 'melonds' && (
             <section className="section-card">
               <h3 className="section-title">

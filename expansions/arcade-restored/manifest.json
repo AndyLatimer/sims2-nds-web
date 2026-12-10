@@ -1,0 +1,656 @@
+{
+  "id": "arcade-restored",
+  "name": "Neon 88 Arcade & Restored Cabinets",
+  "name_es": "Salón Recreativo Neón 88 y Recreativas Restauradas",
+  "version": "1.0.0",
+  "category": "minigames",
+  "enabled_by_default": true,
+  "description_es": "Restaura los 3 muebles recreativos descartados del juego original (Aterrizaje Lunar, Pistolero Espacial y Salto de Tronco) con videojuegos completos jugables en la máquina virtual ARM9, añade el nuevo Salón Recreativo Neón 88 conectado al Bar de Mamá y trae de vuelta a Jonny Melavo con un torneo persistente.",
+  "highlights_es": [
+    "3 juegos recreativos originales programados para la VM ARM9 (props 174, 175 y 176)",
+    "Nueva localización 3D: Salón Recreativo Neón 88 (acceso desde el Bar de Mamá)",
+    "Mueble de Aterrizaje Lunar jugable directamente en el Bar de Mamá",
+    "Personaje clásico restaurado: Jonny Melavo + misión persistente del Torneo Neón"
+  ],
+  "flags": [
+    "neon_arcade_welcome",
+    "neon_tourney_won"
+  ],
+  "collect_bits": [
+    "orb_neon_arcade"
+  ],
+  "text_overrides": {
+    "5": {
+      "es": "Los Sims 2 DS: Expanded Edition\nToca la pantalla táctil para continuar.",
+      "en": "The Sims 2 DS: Expanded Edition\nTouch the Touch Screen to continue."
+    },
+    "6": {
+      "es": "Crear un Sim (Expanded)",
+      "en": "Create-a-Sim (Expanded)"
+    }
+  },
+  "arcade_games": [
+    {
+      "prop": 174,
+      "name": "Aterrizaje Lunar",
+      "source_file": "games/lunar_lander.arcade"
+    },
+    {
+      "prop": 175,
+      "name": "Pistolero Espacial",
+      "source_file": "games/space_gunner.arcade"
+    },
+    {
+      "prop": 176,
+      "name": "Salto de Tronco",
+      "source_file": "games/log_jump.arcade"
+    }
+  ],
+  "messages": {
+    "neon_welcome": {
+      "t1": {
+        "es": "¡Bienvenido al Salón Recreativo Neón 88! Aquí se han restaurado las tres máquinas perdidas de Las Rarezas: Aterrizaje Lunar, Pistolero Espacial y Salto de Tronco.",
+        "en": "Welcome to Neon 88 Arcade! The three lost cabinets of Strangetown have been restored here: Lunar Lander, Space Gunner, and Log Jump."
+      },
+      "t2": null
+    },
+    "neon_prize": {
+      "t1": {
+        "es": "¡Enhorabuena! Has ganado el Torneo Neón 88 de Jonny Melavo. Has recibido 350 $ y el trofeo Caldero de Oro ahora decora la sala.",
+        "en": "Congratulations! You won Dusty Hogg's Neon 88 Tournament. You received $350 and the Pot o' Gold trophy now shines in the arcade."
+      },
+      "t2": null
+    }
+  },
+  "conversations": {
+    "dusty_intro": [
+      {
+        "speaker": 7,
+        "text": {
+          "es": "¡Eh, tú! ¿Te acuerdas de mí? Soy Jonny Melavo. He rescatado tres prototipos recreativos que el Ayuntamiento tiró al desierto.",
+          "en": "Hey there! Remember me? Dusty Hogg. I rescued three arcade prototypes City Hall dumped in the desert."
+        }
+      },
+      {
+        "speaker": 7,
+        "text": {
+          "es": "Aterrizaje Lunar, Pistolero Espacial y Salto de Tronco... ¡por fin funcionan de verdad! Si te ves capaz, apúntate al Torneo Neón 88 por 100 $.",
+          "en": "Lunar Lander, Space Gunner, and Log Jump... they finally work for real! If you're up for it, enter the Neon 88 Tournament for $100."
+        }
+      },
+      {
+        "speaker": 7,
+        "text": {
+          "es": "Si te inscribes hoy, te llevas el bote acumulado de 350 $ y mi trofeo especial. ¡Dale caña a los botones B y la cruceta!",
+          "en": "Sign up today and you'll take home the $350 jackpot and my special trophy. Hit the B button and D-pad!"
+        }
+      }
+    ],
+    "dusty_won": [
+      {
+        "speaker": 7,
+        "text": {
+          "es": "¡Toma ya, leyenda del píxel! Eres oficialmente el campeón de Neón 88. Aquí tienes tus 350 $ recién salidos de la caja.",
+          "en": "Boom, pixel legend! You're officially the Neon 88 champion. Here's your $350 straight from the till."
+        }
+      },
+      {
+        "speaker": 7,
+        "text": {
+          "es": "Vuelve cuando quieras a batir tus récords en las recreativas restauradas. ¡Las puntuaciones máximas se mantienen mientras juegues!",
+          "en": "Come back anytime to beat your high scores on the restored cabinets!"
+        }
+      }
+    ],
+    "dusty_repeat": [
+      {
+        "speaker": 7,
+        "text": {
+          "es": "¡Qué pasa, campeón de Neón 88! Recuerda: en las recreativas restauradas usa el botón B para propulsar o disparar, porque el botón A cierra la partida.",
+          "en": "What's up, Neon 88 champ! Remember: use B to thrust or fire in the restored cabinets, since A exits the machine."
+        }
+      }
+    ]
+  },
+  "new_locations": [
+    {
+      "id": "neon_arcade",
+      "name": {
+        "es": "Salón Recreativo Neón 88",
+        "en": "Neon 88 Arcade"
+      },
+      "template": 24,
+      "alias": 24,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "NeonArcade88",
+        "floor_y": 0.0,
+        "size": [
+          108,
+          28,
+          96
+        ],
+        "sun": [
+          0.35,
+          0.9,
+          0.25
+        ],
+        "ambient": 0.62,
+        "floor": {
+          "tex": "neon",
+          "c1": "#181030",
+          "c2": "#48d8ff",
+          "c3": "#2a1c54",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#261844",
+          "c2": "#34205c",
+          "c3": "#ff40a0",
+          "trim_color": "#38f0ff",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#140e24",
+          "c2": "#22183a",
+          "c3": "#302454",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "PrizeCounter",
+            "pos": [
+              0,
+              3.5,
+              -36
+            ],
+            "size": [
+              34,
+              7,
+              10
+            ],
+            "tex": "marble",
+            "c1": "#ff4aa8",
+            "c2": "#a02080",
+            "c3": "#38f0ff",
+            "uv": [
+              3,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "MarqueeSign",
+            "pos": [
+              0,
+              18,
+              -46.5
+            ],
+            "size": [
+              48,
+              7,
+              1.5
+            ],
+            "tex": "neon",
+            "c1": "#1c0a38",
+            "c2": "#ff50b8",
+            "c3": "#50f0ff",
+            "uv": [
+              4,
+              1
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "NeonPillarNW",
+            "pos": [
+              -34,
+              14,
+              -26
+            ],
+            "r": 2.2,
+            "h": 28,
+            "tex": "stripes",
+            "c1": "#28c8ff",
+            "c2": "#ff3ca0",
+            "c3": "#ffffff",
+            "uv": [
+              2,
+              4
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "NeonPillarNE",
+            "pos": [
+              34,
+              14,
+              -26
+            ],
+            "r": 2.2,
+            "h": 28,
+            "tex": "stripes",
+            "c1": "#28c8ff",
+            "c2": "#ff3ca0",
+            "c3": "#ffffff",
+            "uv": [
+              2,
+              4
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "NeonPillarSW",
+            "pos": [
+              -34,
+              14,
+              24
+            ],
+            "r": 2.2,
+            "h": 28,
+            "tex": "stripes",
+            "c1": "#28c8ff",
+            "c2": "#ff3ca0",
+            "c3": "#ffffff",
+            "uv": [
+              2,
+              4
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "NeonPillarSE",
+            "pos": [
+              34,
+              14,
+              24
+            ],
+            "r": 2.2,
+            "h": 28,
+            "tex": "stripes",
+            "c1": "#28c8ff",
+            "c2": "#ff3ca0",
+            "c3": "#ffffff",
+            "uv": [
+              2,
+              4
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "CenterStageCarpet",
+            "pos": [
+              0,
+              0.15,
+              2
+            ],
+            "size": [
+              42,
+              0.3,
+              30
+            ],
+            "tex": "carpet",
+            "c1": "#361868",
+            "c2": "#ff40a0",
+            "c3": "#ffe040",
+            "uv": [
+              3,
+              2
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 24,
+                    "entry": 0,
+                    "object": 1,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 24,
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 14,
+                    "size_y": 3,
+                    "size_z": 8
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -20,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 7
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": -16,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 174
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -2,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 175
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 22,
+                  "y": 1,
+                  "z": -16,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 176
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -46,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 166
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -46,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 167
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -46,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 168
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 46,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 170
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 46,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 171
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 46,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 172
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -24,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 178
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 26,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 184
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": -38,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": -38,
+                  "y": 2,
+                  "z": -38,
+                  "fields": {
+                    "prop": 71,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_neon_arcade"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 20,
+                  "z": 0,
+                  "fields": {
+                    "radius": 60,
+                    "r": 28,
+                    "g": 24,
+                    "b": 31
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": -34,
+                  "y": 16,
+                  "z": -20,
+                  "fields": {
+                    "radius": 38,
+                    "r": 18,
+                    "g": 28,
+                    "b": 31
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 34,
+                  "y": 16,
+                  "z": -20,
+                  "fields": {
+                    "radius": 38,
+                    "r": 31,
+                    "g": 16,
+                    "b": 28
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [],
+              [
+                {
+                  "type": 2,
+                  "x": -14,
+                  "y": 1,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 100
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 14,
+                  "y": 1,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 102
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:neon_arcade_welcome, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  player_control(enable=0)\n  message(msg=@msg:neon_welcome, script=3, queued=1)",
+              "script 3\n  set_flag(flag=@flag:neon_arcade_welcome, value=1)\n  player_control(enable=1)\n  spawn_run(group=1, script=4)",
+              "script 4\n  if_flag(flag=@flag:neon_tourney_won, group=2, script=7, else_group=1, else_script=5)",
+              "script 5\n  npc_set_talk(npc=7, conv=@conv:dusty_intro, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=100, npc=7, script=6)",
+              "script 6\n  set_flag(flag=@flag:neon_tourney_won, value=1)\n  money_add(amount=350)\n  npc_set_talk(npc=7, conv=@conv:dusty_repeat, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:dusty_won, group=2, script=8)",
+              "script 7\n  npc_set_talk(npc=7, conv=@conv:dusty_repeat, b2=88, b3=0, flag=0)",
+              "script 8\n  message(msg=@msg:neon_prize, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "patch_locations": [
+    {
+      "location": 24,
+      "add_items": [
+        {
+          "block": 0,
+          "group": 0,
+          "type": 2,
+          "x": -22,
+          "y": 1,
+          "z": 52,
+          "fields": {
+            "angle_deg": 0,
+            "prop": 174
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -44,
+          "y": 0,
+          "z": 20,
+          "fields": {
+            "angle_deg": 90,
+            "dest": "@loc:neon_arcade",
+            "entry": 0,
+            "object": 1,
+            "size_x": 14,
+            "size_y": 3,
+            "size_z": 14
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -41,
+          "y": 1,
+          "z": 20,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:neon_arcade",
+            "entry": 0,
+            "object": 30,
+            "size_x": 8,
+            "size_y": 3,
+            "size_z": 12
+          }
+        }
+      ]
+    }
+  ],
+  "boot_tests": [
+    {
+      "tag": "saloon_mod",
+      "location": 24,
+      "entry": 0
+    },
+    {
+      "tag": "neon_arcade",
+      "location": "@loc:neon_arcade",
+      "entry": 0
+    }
+  ]
+}

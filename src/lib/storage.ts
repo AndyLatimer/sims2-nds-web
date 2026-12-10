@@ -58,6 +58,9 @@ export function getDefaultSettings(): UserSettings {
     gamepadLayout: 'modern',
     gamepadStylus: true,
     gamepadRumble: true,
+    expandedEdition: true,
+    devMode: false,
+    uiScale: 'normal',
   };
 }
 

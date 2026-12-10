@@ -1,0 +1,301 @@
+{
+  "edition": "The Sims 2 DS: Expanded Edition",
+  "version": "1.0.0",
+  "patchFile": "./patches/expanded-edition.bps",
+  "patchBytes": 2385030,
+  "patchSha1": "7fe705902b24b8798681c8387843bfd0201b67fb",
+  "baseRom": {
+    "gameCode": "ASJP",
+    "region": "Europe (En,Fr,De,Es,It)",
+    "sha1": "7148355a2006184a34446433f0b1cfe8f38cdf0a",
+    "crc32": "9f04ae42"
+  },
+  "stats": {
+    "packs": 4,
+    "newLocations": 22,
+    "modifiedLocations": 5,
+    "newConversations": 28,
+    "newMessages": 18,
+    "newStrings": 90,
+    "arcadeGames": 3,
+    "furnitureEdits": 2
+  },
+  "packs": [
+    {
+      "id": "arcade-restored",
+      "name": "Salón Recreativo Neón 88 y Recreativas Restauradas",
+      "category": "minigames",
+      "description": "Restaura los 3 muebles recreativos descartados del juego original (Aterrizaje Lunar, Pistolero Espacial y Salto de Tronco) con videojuegos completos jugables en la máquina virtual ARM9, añade el nuevo Salón Recreativo Neón 88 conectado al Bar de Mamá y trae de vuelta a Jonny Melavo con un torneo persistente.",
+      "version": "1.0.0",
+      "highlights": [
+        "3 juegos recreativos originales programados para la VM ARM9 (props 174, 175 y 176)",
+        "Nueva localización 3D: Salón Recreativo Neón 88 (acceso desde el Bar de Mamá)",
+        "Mueble de Aterrizaje Lunar jugable directamente en el Bar de Mamá",
+        "Personaje clásico restaurado: Jonny Melavo + misión persistente del Torneo Neón"
+      ]
+    },
+    {
+      "id": "hotel-expansion",
+      "name": "Expansión del Gran Hotel y Ala VIP",
+      "category": "hotel",
+      "description": "Añade un Ala VIP en la segunda planta del hotel y 5 nuevas instalaciones adquiribles directamente en el menú de construcción del Ayuntamiento (Suite Oasis Real, Suite Ciber-Futurista, Cafetería del Hotel, Discoteca Club Plumbob y Spa Bienestar en el Atrio), además de personal contratable y mejoras de mobiliario.",
+      "version": "1.0.0",
+      "highlights": [
+        "5 nuevas salas del hotel comprables en el menú oficial de construcción (IDs 34..38)",
+        "Nuevo Pasillo Ala VIP conectado a la 2ª Planta del Hotel y nueva puerta en el Atrio",
+        "Discoteca Club Plumbob con DJ Rock Ola, mezclador musical y pista de baile",
+        "Robot mayordomo BAM-7000, personal de cafetería contratable y Spa de lujo"
+      ]
+    },
+    {
+      "id": "strangetown-districts",
+      "name": "Nuevos Distritos de Las Rarezas",
+      "category": "world",
+      "description": "Expande enormemente el mapa de Las Rarezas con 11 localizaciones 3D originales conectadas coherentemente al pueblo y al desierto: Avenida Comercial, Taller Mecánico, Parque y Estación de Autobuses, Restaurante, Boutique, Biblioteca y Clínica, Comisaría, Oasis del Desierto, Mina Abandonada, Laboratorio Sector 51 y Cementerio.",
+      "version": "1.0.0",
+      "highlights": [
+        "11 nuevas localizaciones 3D con geometría original, texturas y colisiones BSP",
+        "Red de Autobuses exprés en el Parque para viajar entre distritos",
+        "Nuevos trabajos jugables: Mecánico, Camarero/Repartidor, Investigador y Cazafantasmas",
+        "Conspiración del Sector 51 con alienígenas restaurados y 9 nuevos orbes de habilidad"
+      ]
+    },
+    {
+      "id": "player-housing",
+      "name": "Vivienda Propia e Inmobiliaria",
+      "category": "housing",
+      "description": "Permite adquirir tres viviendas independientes más allá del hotel (Villa Oasis, Apartamento Mirador y Búnker 42) a través de la Inmobiliaria de Lútor Millonetis en el Barrio Residencial, mejorar su mobiliario funcional de forma persistente y recibir visitas.",
+      "version": "1.0.0",
+      "highlights": [
+        "Barrio Residencial con Agencia Inmobiliaria de Lútor Millonetis",
+        "3 viviendas propias adquiribles: Villa Oasis (600 $), Apartamento Mirador (950 $) y Búnker 42 (1200 $)",
+        "Mobiliario completamente funcional: camas, duchas, retretes, neveras, televisores, ordenadores y estéreos",
+        "Mejora permanente de decoración de lujo en la Boutique Estilo Rareza (400 $)"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": 34,
+      "sym": "suite_oasis_real",
+      "name": "Suite Oasis Real",
+      "price": 1200,
+      "score": 5
+    },
+    {
+      "id": 35,
+      "sym": "suite_ciber",
+      "name": "Suite Ciber-Futurista",
+      "price": 1800,
+      "score": 6
+    },
+    {
+      "id": 36,
+      "sym": "hotel_cafeteria",
+      "name": "Cafetería del Hotel",
+      "price": 900,
+      "score": 4
+    },
+    {
+      "id": 37,
+      "sym": "club_plumbob",
+      "name": "Discoteca Club Plumbob",
+      "price": 2200,
+      "score": 7
+    },
+    {
+      "id": 38,
+      "sym": "hotel_spa_clinic",
+      "name": "Spa y Clínica Bienestar",
+      "price": 1500,
+      "score": 5
+    },
+    {
+      "id": 39,
+      "sym": "neon_arcade",
+      "name": "Salón Recreativo Neón 88",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 40,
+      "sym": "hotel_vip_wing",
+      "name": "Ala VIP del Hotel",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 41,
+      "sym": "avenida_rarezas",
+      "name": "Avenida de las Rarezas",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 42,
+      "sym": "taller_jebediah",
+      "name": "Taller y Gasolinera",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 43,
+      "sym": "parque_autobuses",
+      "name": "Parque y Estación de Bus",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 44,
+      "sym": "oasis_palmeras",
+      "name": "Oasis de las Palmeras",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 45,
+      "sym": "mina_abandonada",
+      "name": "Mina Abandonada",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 46,
+      "sym": "sector_51",
+      "name": "Laboratorio Sector 51",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 47,
+      "sym": "restaurante_cactus",
+      "name": "Rest. El Cactus Dorado",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 48,
+      "sym": "boutique_estilo",
+      "name": "Boutique Estilo Rareza",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 49,
+      "sym": "biblioteca_clinica",
+      "name": "Biblioteca y Clínica",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 50,
+      "sym": "comisaria_alguacil",
+      "name": "Comisaría del Alguacil",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 51,
+      "sym": "cementerio_rarezas",
+      "name": "Cementerio de Las Rarezas",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 52,
+      "sym": "barrio_residencial",
+      "name": "Barrio Residencial",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 53,
+      "sym": "villa_oasis",
+      "name": "Villa Oasis (Tu Casa)",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 54,
+      "sym": "apartamento_mirador",
+      "name": "Apartamento Mirador",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 55,
+      "sym": "bunker_42",
+      "name": "Búnker Subterráneo 42",
+      "price": 0,
+      "score": 0
+    }
+  ],
+  "arcadeGames": [
+    {
+      "code_bytes": 1199,
+      "name": "Aterrizaje Lunar",
+      "prop": 174,
+      "sprites": 3
+    },
+    {
+      "code_bytes": 1435,
+      "name": "Pistolero Espacial",
+      "prop": 175,
+      "sprites": 3
+    },
+    {
+      "code_bytes": 1258,
+      "name": "Salto de Tronco",
+      "prop": 176,
+      "sprites": 2
+    }
+  ],
+  "symbols": {
+    "locations": {
+      "apartamento_mirador": 54,
+      "avenida_rarezas": 41,
+      "barrio_residencial": 52,
+      "biblioteca_clinica": 49,
+      "boutique_estilo": 48,
+      "bunker_42": 55,
+      "cementerio_rarezas": 51,
+      "club_plumbob": 37,
+      "comisaria_alguacil": 50,
+      "hotel_cafeteria": 36,
+      "hotel_spa_clinic": 38,
+      "hotel_vip_wing": 40,
+      "mina_abandonada": 45,
+      "neon_arcade": 39,
+      "oasis_palmeras": 44,
+      "parque_autobuses": 43,
+      "restaurante_cactus": 47,
+      "sector_51": 46,
+      "suite_ciber": 35,
+      "suite_oasis_real": 34,
+      "taller_jebediah": 42,
+      "villa_oasis": 53
+    },
+    "flags": {
+      "avenida_welcome": 89,
+      "cafe_job_done": 91,
+      "club_party_done": 78,
+      "ghost_hunt_done": 92,
+      "hotel_staff_hired": 77,
+      "house_apt_luxury": 25,
+      "house_apt_owned": 24,
+      "house_bunker_owned": 26,
+      "house_oasis_luxury": 23,
+      "house_oasis_owned": 95,
+      "housing_welcome": 28,
+      "neon_arcade_welcome": 74,
+      "neon_tourney_won": 75,
+      "oasis_visitor_invited": 29,
+      "ratman_archive_found": 80,
+      "sector51_clue": 93,
+      "sector51_solved": 94,
+      "spa_vip_done": 79,
+      "taller_job_done": 90,
+      "vip_wing_welcome": 76
+    }
+  }
+}

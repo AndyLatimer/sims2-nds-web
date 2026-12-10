@@ -53,10 +53,12 @@ export function RomLoader({
         <div className="loader-hero">
           <PlumbobLogo size={42} />
           <div>
-            <h1>Los Sims 2 · Nintendo DS Web</h1>
+            <h1>Los Sims 2 DS · Expanded Edition</h1>
             <p>
-              Edición preparada para jugar en <strong>Español</strong> directamente desde tu
-              navegador, con guardado persistente automático y vista optimizada para Las Rarezas.
+              Edición ampliada y modernizada en <strong>Español</strong> con <strong>+22 nuevas
+              localizaciones 3D</strong>, sistema de <strong>vivienda propia</strong>, nuevas alas
+              del hotel, misiones inéditas y los <strong>3 juegos recreativos restaurados</strong>.
+              El parche BPS se aplica localmente sobre tu copia legal europea (ASJP).
             </p>
           </div>
         </div>

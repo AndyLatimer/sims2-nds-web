@@ -1,0 +1,4269 @@
+{
+  "id": "strangetown-districts",
+  "name": "Strangetown Expanded Districts",
+  "name_es": "Nuevos Distritos de Las Rarezas",
+  "version": "1.0.0",
+  "category": "world",
+  "enabled_by_default": true,
+  "dependencies": [
+    "arcade-restored"
+  ],
+  "description_es": "Expande enormemente el mapa de Las Rarezas con 11 localizaciones 3D originales conectadas coherentemente al pueblo y al desierto: Avenida Comercial, Taller Mecánico, Parque y Estación de Autobuses, Restaurante, Boutique, Biblioteca y Clínica, Comisaría, Oasis del Desierto, Mina Abandonada, Laboratorio Sector 51 y Cementerio.",
+  "highlights_es": [
+    "11 nuevas localizaciones 3D con geometría original, texturas y colisiones BSP",
+    "Red de Autobuses exprés en el Parque para viajar entre distritos",
+    "Nuevos trabajos jugables: Mecánico, Camarero/Repartidor, Investigador y Cazafantasmas",
+    "Conspiración del Sector 51 con alienígenas restaurados y 9 nuevos orbes de habilidad"
+  ],
+  "flags": [
+    "avenida_welcome",
+    "taller_job_done",
+    "cafe_job_done",
+    "ghost_hunt_done",
+    "sector51_clue",
+    "sector51_solved"
+  ],
+  "collect_bits": [
+    "orb_town_plaza",
+    "orb_desert_ridge",
+    "orb_avenida",
+    "orb_taller",
+    "orb_parque",
+    "orb_oasis",
+    "orb_mina",
+    "orb_sector51",
+    "orb_cementerio"
+  ],
+  "messages": {
+    "avenida_welcome": {
+      "t1": {
+        "es": "¡Bienvenido a la Avenida de las Rarezas! Desde aquí puedes visitar el Restaurante El Cactus Dorado, la Boutique Estilo Rareza, la Biblioteca y Clínica, la Comisaría y el Barrio Residencial.",
+        "en": "Welcome to Strangetown Avenue! Visit the Golden Cactus Diner, Style Boutique, Library & Clinic, Police HQ, and Residential District."
+      }
+    },
+    "taller_reward": {
+      "t1": {
+        "es": "¡Trabajo mecánico completado! Jebediah y Pepe Pimienta te pagan 450 $ por calibrar el turbo del coche del desierto.",
+        "en": "Mechanic job complete! You earned $450 tuning the desert turbo."
+      }
+    },
+    "cafe_reward": {
+      "t1": {
+        "es": "¡Turno en El Cactus Dorado completado! Futo Maki te entrega 400 $ de salario y propinas de los clientes.",
+        "en": "Diner shift complete! Futo Maki pays you $400 in wages and tips."
+      }
+    },
+    "ghost_reward": {
+      "t1": {
+        "es": "¡Misterio paranormal resuelto! El Vaquero Ceñudo te recompensa con 600 $ por apaciguar al fantasma del cementerio.",
+        "en": "Paranormal mystery solved! The Grim Cowboy rewards you with $600."
+      }
+    },
+    "sector51_reward": {
+      "t1": {
+        "es": "¡Conspiración del Sector 51 destapada! El Alguacil te nombra Investigador Honorario y te concede 800 $ de recompensa municipal.",
+        "en": "Sector 51 conspiracy uncovered! The Sheriff grants you an $800 reward."
+      }
+    },
+    "bus_welcome": {
+      "t1": {
+        "es": "Estación de Autobuses y Parque El Cactus Feliz: cruza cualquiera de las marquesinas para viajar al instante al Oasis del Desierto, a la Avenida Comercial o de vuelta a la Plaza.",
+        "en": "Happy Cactus Park & Bus Depot: walk through any bus bay to fast-travel to the Desert Oasis, Commercial Avenue, or Town Square."
+      }
+    }
+  },
+  "conversations": {
+    "taller_intro": [
+      {
+        "speaker": 16,
+        "text": {
+          "es": "¡Buenas, colega! Soy Pepe Pimienta. Jebediah me ha dejado al cargo del taller mientras arregla ese cacharro de la plaza.",
+          "en": "Hey pal! Pepper Pete here. Jebediah left me running the garage."
+        }
+      },
+      {
+        "speaker": 16,
+        "text": {
+          "es": "Necesito piezas de repuesto para un motor marciano que me trajo un cliente misterioso. Si pones 50 $ para bujías y aceite, repartimos la factura: ¡te llevas 450 $!",
+          "en": "I need parts for a weird desert engine. Pitch in $50 for spark plugs and we split the bill: you get $450!"
+        }
+      },
+      {
+        "speaker": 16,
+        "text": {
+          "es": "Ah, y por el portón del fondo puedes coger nuestro atajo de servicio hacia la Avenida Comercial.",
+          "en": "And through the back gate you can take our service shortcut to the Avenue."
+        }
+      }
+    ],
+    "taller_done": [
+      {
+        "speaker": 16,
+        "text": {
+          "es": "¡Menudo sonido tiene este motor ahora! Toma tus 450 $. ¡Cuando necesites transporte o curro de mecánico, ya sabes dónde encontrarnos!",
+          "en": "That engine purrs now! Here's your $450!"
+        }
+      }
+    ],
+    "cafe_intro": [
+      {
+        "speaker": 47,
+        "text": {
+          "es": "¡Bienvenido al Restaurante y Cafetería El Cactus Dorado! Hoy tenemos tortitas de nopal, café radiactivo y sushi del desierto.",
+          "en": "Welcome to the Golden Cactus Diner & Cafe!"
+        }
+      },
+      {
+        "speaker": 47,
+        "text": {
+          "es": "Estoy desbordado con los pedidos del hotel y la oficina. Si adelantas 40 $ en ingredientes frescos y cubres este turno, te pago 400 $ al contado.",
+          "en": "I'm swamped with orders! Cover $40 in fresh ingredients and help this shift and I'll pay you $400 cash."
+        }
+      }
+    ],
+    "cafe_done": [
+      {
+        "speaker": 47,
+        "text": {
+          "es": "¡Servicio impecable! Los clientes han dejado unas propinas fantásticas. Aquí tienes tus 400 $.",
+          "en": "Flawless service! Here is your $400."
+        }
+      }
+    ],
+    "comisaria_intro": [
+      {
+        "speaker": 52,
+        "text": {
+          "es": "Alto ahí, ciudadano. En esta comisaría estamos investigando luces verdes que salen de la Mina Abandonada al oeste del desierto.",
+          "en": "Hold it, citizen. We are investigating green lights coming from the Abandoned Mine in the west desert."
+        }
+      },
+      {
+        "speaker": 52,
+        "text": {
+          "es": "Sospechamos que existe un laboratorio clandestino llamado Sector 51. Si investigas la mina y traes pruebas de lo que traman allí, el Ayuntamiento paga 800 $.",
+          "en": "We suspect a clandestine lab called Sector 51. Investigate the mine and bring proof for an $800 bounty."
+        }
+      }
+    ],
+    "comisaria_solved": [
+      {
+        "speaker": 52,
+        "text": {
+          "es": "¡Increíble! Así que Búrpel estaba robando electricidad del hotel para cargar sus platillos volantes en el Sector 51...",
+          "en": "Incredible! So Burple was siphoning hotel power in Sector 51..."
+        }
+      },
+      {
+        "speaker": 52,
+        "text": {
+          "es": "Excelente trabajo de investigación. Aquí tienes tu recompensa de 800 $ y el expediente queda cerrado... de momento.",
+          "en": "Outstanding detective work. Here is your $800 reward!"
+        }
+      }
+    ],
+    "comisaria_after": [
+      {
+        "speaker": 52,
+        "text": {
+          "es": "Todo tranquilo en la Comisaría de Las Rarezas gracias a ti, investigador. Aunque Auda sigue mirando los archivos de Ratman...",
+          "en": "All quiet at Police HQ thanks to you, detective."
+        }
+      }
+    ],
+    "burpel_lab": [
+      {
+        "speaker": 32,
+        "text": {
+          "es": "¡Zzzap! ¡Humano detectado en el Sector 51! Soy Búrpel, técnico jefe de baterías galácticas del Emperador Xizzle.",
+          "en": "Zzzap! Human detected in Sector 51! I am Burple, chief galactic battery tech."
+        }
+      },
+      {
+        "speaker": 32,
+        "text": {
+          "es": "Vale, vale, lo confieso: estamos desviando voltios de la Mina Abandonada para calentar nuestras sopas cósmicas. ¡No se lo digas al Alguacil... o espera, ya tienes pruebas!",
+          "en": "Okay, I confess: we've been siphoning volts from the Abandoned Mine. Don't tell the Sheriff!"
+        }
+      },
+      {
+        "speaker": 32,
+        "text": {
+          "es": "¡Vuelve a la Comisaría en la Avenida de las Rarezas si quieres cobrar la recompensa, terrícola!",
+          "en": "Report back to Police HQ on Strangetown Avenue to claim your bounty, earthling!"
+        }
+      }
+    ],
+    "ghost_intro": [
+      {
+        "speaker": 50,
+        "text": {
+          "es": "Buenas noches, forastero. Soy el Vaquero Ceñudo. En este cementerio el fantasma local no deja dormir ni a las plantas rodantes.",
+          "en": "Good evening, stranger. Grim Cowboy here. The local ghost won't let anyone rest."
+        }
+      },
+      {
+        "speaker": 50,
+        "text": {
+          "es": "Si colaboras con 75 $ para incienso ectoplásmico y te enfrentas al misterio conmigo, los vecinos reunieron 600 $ de recompensa para un cazafantasmas valiente.",
+          "en": "Pitch in $75 for ectoplasmic incense and help me calm the spirit for a $600 Ghost Hunter reward."
+        }
+      }
+    ],
+    "ghost_done": [
+      {
+        "speaker": 55,
+        "text": {
+          "es": "¡Búuuu! ¡Por fin alguien con modales en este cementerio! Sólo quería que alguien escuchara mis chistes de ultratumba.",
+          "en": "Boooo! Finally someone polite in this graveyard!"
+        }
+      },
+      {
+        "speaker": 50,
+        "text": {
+          "es": "Trabajo limpio, cazafantasmas. Aquí tienes tus 600 $ bien ganados.",
+          "en": "Clean job, ghost hunter. Here's your $600."
+        }
+      }
+    ],
+    "biblio_horus": [
+      {
+        "speaker": 13,
+        "text": {
+          "es": "Silencio en la Biblioteca Municipal, mortal. Estoy catalogando los papiros secretos de Las Rarezas... y unos planos antiguos del Búnker 42 bajo la Mina Abandonada.",
+          "en": "Silence in the Municipal Library, mortal. I am cataloging secret blueprints of Bunker 42 beneath the Abandoned Mine."
+        }
+      },
+      {
+        "speaker": 13,
+        "text": {
+          "es": "Según estos documentos, Ratman construyó un refugio subterráneo completo cerca de la mina. Lútor Millonetis vende las llaves en el Barrio Residencial.",
+          "en": "According to these scrolls, Ratman built a secret shelter near the mine. Luthor Bigbucks sells the keys in the Residential District."
+        }
+      }
+    ],
+    "boutique_talk": [
+      {
+        "speaker": 9,
+        "text": {
+          "es": "¡Hola, tesoro! Soy Quelin Bernal y esta es la Boutique y Tienda de Muebles Estilo Rareza.",
+          "en": "Hi darling! Kayleigh Wintercrest here, welcome to Style Boutique & Furniture."
+        }
+      },
+      {
+        "speaker": 9,
+        "text": {
+          "es": "Aquí exponemos nuestras mejores camas modernas, sofás, cómodas y espejos de vanidad. ¡Cuando compres tu propia casa en la Inmobiliaria, pásate a decorarla con estilo!",
+          "en": "We showcase our finest beds, couches, dressers and vanity mirrors. Once you own a house, come upgrade its decor!"
+        }
+      }
+    ],
+    "oasis_tanque": [
+      {
+        "speaker": 19,
+        "text": {
+          "es": "¡Firmes! Soy Tanque Reclutas. Este Oasis de las Palmeras es el secreto mejor guardado del desierto de Las Rarezas.",
+          "en": "Ten-hut! Tank Grunt here. Palm Oasis is the best-kept secret of the Strangetown desert."
+        }
+      },
+      {
+        "speaker": 19,
+        "text": {
+          "es": "Justo al fondo tienes la parcela de Villa Oasis. Si hablas con Lútor Millonetis en el Barrio Residencial podrás comprarla y convertirla en tu propia casa.",
+          "en": "Right ahead is Villa Oasis. Talk to Luthor Bigbucks in the Residential District to buy it as your own home!"
+        }
+      }
+    ],
+    "parque_ninja": [
+      {
+        "speaker": 49,
+        "text": {
+          "es": "Psst... Soy el Ninja Nocturno. Desde esta Estación de Autobuses puedes desplazarte en segundos a la Avenida Comercial, al Oasis o a la Plaza del Pueblo.",
+          "en": "Psst... Nite Ninja here. Use this Bus Depot to travel in seconds across Strangetown."
+        }
+      },
+      {
+        "speaker": 49,
+        "text": {
+          "es": "Y si buscas tesoros, hemos escondido 14 orbes de habilidad nuevos por todos los distritos expandidos. ¡Que empiece la búsqueda!",
+          "en": "14 brand-new Skill Orbs are hidden across the expanded districts. Happy hunting!"
+        }
+      }
+    ]
+  },
+  "new_locations": [
+    {
+      "id": "avenida_rarezas",
+      "name": {
+        "es": "Avenida de las Rarezas",
+        "en": "Strangetown Avenue"
+      },
+      "template": 24,
+      "alias": 5,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "AvenidaRarezas",
+        "floor_y": 0.0,
+        "size": [
+          150,
+          34,
+          130
+        ],
+        "open_sky": true,
+        "sun": [
+          0.5,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.65,
+        "floor": {
+          "tex": "asphalt",
+          "c1": "#585660",
+          "c2": "#46444e",
+          "c3": "#f2cc48",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#dfbe94",
+          "c2": "#cca476",
+          "c3": "#9e764c",
+          "trim_color": "#b48252",
+          "uv": [
+            8,
+            2
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "SidewalkN",
+            "pos": [
+              0,
+              0.4,
+              -52
+            ],
+            "size": [
+              146,
+              0.8,
+              22
+            ],
+            "tex": "tile",
+            "c1": "#d6ccb8",
+            "c2": "#c4b8a0",
+            "c3": "#988c78",
+            "uv": [
+              10,
+              2
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "SidewalkS",
+            "pos": [
+              0,
+              0.4,
+              52
+            ],
+            "size": [
+              146,
+              0.8,
+              22
+            ],
+            "tex": "tile",
+            "c1": "#d6ccb8",
+            "c2": "#c4b8a0",
+            "c3": "#988c78",
+            "uv": [
+              10,
+              2
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "DinerAwning",
+            "pos": [
+              -46,
+              15,
+              -62
+            ],
+            "size": [
+              34,
+              3,
+              7
+            ],
+            "tex": "stripes",
+            "c1": "#e83838",
+            "c2": "#fff6e0",
+            "c3": "#b82020",
+            "uv": [
+              4,
+              1
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "BoutiqueAwning",
+            "pos": [
+              0,
+              15,
+              -62
+            ],
+            "size": [
+              34,
+              3,
+              7
+            ],
+            "tex": "stripes",
+            "c1": "#e048a8",
+            "c2": "#ffe8f8",
+            "c3": "#982070",
+            "uv": [
+              4,
+              1
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "PoliceAwning",
+            "pos": [
+              46,
+              15,
+              -62
+            ],
+            "size": [
+              34,
+              3,
+              7
+            ],
+            "tex": "stripes",
+            "c1": "#2858c8",
+            "c2": "#dceaff",
+            "c3": "#183480",
+            "uv": [
+              4,
+              1
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "MedianPark",
+            "pos": [
+              0,
+              1.0,
+              4
+            ],
+            "size": [
+              32,
+              2.0,
+              14
+            ],
+            "tex": "grass",
+            "c1": "#58a848",
+            "c2": "#408834",
+            "c3": "#78c858",
+            "uv": [
+              3,
+              2
+            ]
+          },
+          {
+            "shape": "cyl",
+            "name": "PalmTrunk1",
+            "pos": [
+              -10,
+              10,
+              4
+            ],
+            "r": 1.3,
+            "h": 18,
+            "tex": "wood",
+            "c1": "#8e6238",
+            "c2": "#744c28",
+            "c3": "#583818",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "PalmCrown1",
+            "pos": [
+              -10,
+              20,
+              4
+            ],
+            "size": [
+              11,
+              5,
+              11
+            ],
+            "tex": "grass",
+            "c1": "#3aa042",
+            "c2": "#28782e",
+            "c3": "#60c450",
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "PalmTrunk2",
+            "pos": [
+              10,
+              10,
+              4
+            ],
+            "r": 1.3,
+            "h": 18,
+            "tex": "wood",
+            "c1": "#8e6238",
+            "c2": "#744c28",
+            "c3": "#583818",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "PalmCrown2",
+            "pos": [
+              10,
+              20,
+              4
+            ],
+            "size": [
+              11,
+              5,
+              11
+            ],
+            "tex": "grass",
+            "c1": "#3aa042",
+            "c2": "#28782e",
+            "c3": "#60c450",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            46,
+            180
+          ],
+          [
+            1,
+            -46,
+            1,
+            -44,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            -44,
+            0
+          ],
+          [
+            3,
+            46,
+            1,
+            -44,
+            0
+          ],
+          [
+            4,
+            -56,
+            1,
+            14,
+            90
+          ],
+          [
+            5,
+            56,
+            1,
+            14,
+            -90
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 62,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 5,
+                    "entry": 1,
+                    "object": 21,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 60,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 5,
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -46,
+                  "y": 0,
+                  "z": -62,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:restaurante_cactus",
+                    "entry": 0,
+                    "object": 19,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -44,
+                  "y": 1,
+                  "z": -60,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:restaurante_cactus",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": -62,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:boutique_estilo",
+                    "entry": 0,
+                    "object": 21,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": -60,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:boutique_estilo",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 46,
+                  "y": 0,
+                  "z": -62,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:comisaria_alguacil",
+                    "entry": 0,
+                    "object": 11,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 44,
+                  "y": 1,
+                  "z": -60,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:comisaria_alguacil",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -72,
+                  "y": 0,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:biblioteca_clinica",
+                    "entry": 0,
+                    "object": 2,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -70,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:biblioteca_clinica",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 72,
+                  "y": 0,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:barrio_residencial",
+                    "entry": 0,
+                    "object": 9,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 70,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:barrio_residencial",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -28,
+                  "y": 1,
+                  "z": 30,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 28,
+                  "y": 1,
+                  "z": 30,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -56,
+                  "y": 1,
+                  "z": -20,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 55
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 54,
+                  "y": 1,
+                  "z": -20,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 41
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 0,
+                  "y": 2,
+                  "z": 18,
+                  "fields": {
+                    "prop": 72,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_avenida"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 26,
+                  "z": 0,
+                  "fields": {
+                    "radius": 80,
+                    "r": 31,
+                    "g": 30,
+                    "b": 27
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": -46,
+                  "y": 20,
+                  "z": -48,
+                  "fields": {
+                    "radius": 42,
+                    "r": 31,
+                    "g": 25,
+                    "b": 22
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 46,
+                  "y": 20,
+                  "z": -48,
+                  "fields": {
+                    "radius": 42,
+                    "r": 22,
+                    "g": 26,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:avenida_welcome, group=1, script=0, else_group=1, else_script=2)",
+              "script 2\n  player_control(enable=0)\n  message(msg=@msg:avenida_welcome, script=3, queued=1)",
+              "script 3\n  set_flag(flag=@flag:avenida_welcome, value=1)\n  player_control(enable=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "taller_jebediah",
+      "name": {
+        "es": "Taller y Gasolinera",
+        "en": "Mechanic & Gas Station"
+      },
+      "template": 28,
+      "alias": 28,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "TallerJebediah",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          28,
+          92
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.58,
+        "floor": {
+          "tex": "asphalt",
+          "c1": "#48484c",
+          "c2": "#38383c",
+          "c3": "#d8a028",
+          "uv": [
+            5,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "brick",
+          "c1": "#9e543c",
+          "c2": "#84422c",
+          "c3": "#583428",
+          "trim_color": "#e0a020",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#404448",
+          "c2": "#303438",
+          "c3": "#202428",
+          "uv": [
+            5,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "GasPump1",
+            "pos": [
+              -34,
+              5,
+              -24
+            ],
+            "size": [
+              6,
+              10,
+              6
+            ],
+            "tex": "metal",
+            "c1": "#e03828",
+            "c2": "#c02018",
+            "c3": "#f8f0d8"
+          },
+          {
+            "shape": "box",
+            "name": "GasPump2",
+            "pos": [
+              -20,
+              5,
+              -24
+            ],
+            "size": [
+              6,
+              10,
+              6
+            ],
+            "tex": "metal",
+            "c1": "#2880d8",
+            "c2": "#1860a8",
+            "c3": "#f8f0d8"
+          },
+          {
+            "shape": "box",
+            "name": "WorkBench",
+            "pos": [
+              26,
+              4,
+              -36
+            ],
+            "size": [
+              32,
+              8,
+              10
+            ],
+            "tex": "wood",
+            "c1": "#8e6238",
+            "c2": "#744c28",
+            "c3": "#483018",
+            "uv": [
+              3,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "ToolSign",
+            "pos": [
+              26,
+              16,
+              -45.5
+            ],
+            "size": [
+              28,
+              7,
+              1
+            ],
+            "tex": "stripes",
+            "c1": "#f0c020",
+            "c2": "#282828",
+            "c3": "#e03828",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 5,
+                    "entry": 5,
+                    "object": 24,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 5,
+                    "entry": 5,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 48,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 46,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 20,
+                  "y": 1,
+                  "z": -18,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 16
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -16,
+                  "y": 1,
+                  "z": 4,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 41
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 24,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 43
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 24
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 40,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": -40,
+                  "y": 2,
+                  "z": -34,
+                  "fields": {
+                    "prop": 75,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_taller"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 60,
+                    "r": 31,
+                    "g": 28,
+                    "b": 22
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:taller_job_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=16, conv=@conv:taller_intro, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=50, npc=16, script=3)",
+              "script 3\n  set_flag(flag=@flag:taller_job_done, value=1)\n  money_add(amount=450)\n  npc_set_talk(npc=16, conv=@conv:taller_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:taller_done, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=16, conv=@conv:taller_done, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:taller_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "parque_autobuses",
+      "name": {
+        "es": "Parque y Estación de Bus",
+        "en": "Park & Bus Depot"
+      },
+      "template": 24,
+      "alias": 5,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "ParqueAutobuses",
+        "floor_y": 0.0,
+        "size": [
+          124,
+          30,
+          112
+        ],
+        "open_sky": true,
+        "sun": [
+          0.5,
+          0.9,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "grass",
+          "c1": "#54a844",
+          "c2": "#3c8830",
+          "c3": "#74c854",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "brick",
+          "c1": "#c49c6e",
+          "c2": "#b08858",
+          "c3": "#785a38",
+          "trim_color": "#589040",
+          "uv": [
+            8,
+            2
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "StonePath",
+            "pos": [
+              0,
+              0.25,
+              0
+            ],
+            "size": [
+              24,
+              0.5,
+              106
+            ],
+            "tex": "tile",
+            "c1": "#dcd0b8",
+            "c2": "#c8bca4",
+            "c3": "#9c9078",
+            "uv": [
+              2,
+              8
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "CrossPath",
+            "pos": [
+              0,
+              0.25,
+              -16
+            ],
+            "size": [
+              118,
+              0.5,
+              22
+            ],
+            "tex": "tile",
+            "c1": "#dcd0b8",
+            "c2": "#c8bca4",
+            "c3": "#9c9078",
+            "uv": [
+              8,
+              2
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "BusShelterN",
+            "pos": [
+              0,
+              12,
+              -46
+            ],
+            "size": [
+              48,
+              2,
+              12
+            ],
+            "tex": "metal",
+            "c1": "#2890d8",
+            "c2": "#1868a8",
+            "c3": "#f8e048",
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "FountainBase",
+            "pos": [
+              0,
+              1.5,
+              10
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ],
+            "tex": "water",
+            "c1": "#28b8e8",
+            "c2": "#1888c8",
+            "c3": "#b8f4ff",
+            "uv": [
+              2,
+              2
+            ]
+          },
+          {
+            "shape": "cyl",
+            "name": "TreeTrunk1",
+            "pos": [
+              -38,
+              9,
+              20
+            ],
+            "r": 1.8,
+            "h": 18,
+            "tex": "wood",
+            "c1": "#7e522c",
+            "c2": "#644020",
+            "c3": "#482e14",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "TreeTop1",
+            "pos": [
+              -38,
+              20,
+              20
+            ],
+            "size": [
+              14,
+              9,
+              14
+            ],
+            "tex": "grass",
+            "c1": "#2c9838",
+            "c2": "#1e7428",
+            "c3": "#58c458",
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "TreeTrunk2",
+            "pos": [
+              38,
+              9,
+              20
+            ],
+            "r": 1.8,
+            "h": 18,
+            "tex": "wood",
+            "c1": "#7e522c",
+            "c2": "#644020",
+            "c3": "#482e14",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "TreeTop2",
+            "pos": [
+              38,
+              20,
+              20
+            ],
+            "size": [
+              14,
+              9,
+              14
+            ],
+            "tex": "grass",
+            "c1": "#2c9838",
+            "c2": "#1e7428",
+            "c3": "#58c458",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            38,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 54,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 5,
+                    "entry": 7,
+                    "object": 9,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 52,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 5,
+                    "entry": 7,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -22,
+                  "y": 0,
+                  "z": -52,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 0,
+                    "object": 21,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -20,
+                  "y": 1,
+                  "z": -50,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 22,
+                  "y": 0,
+                  "z": -52,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:oasis_palmeras",
+                    "entry": 0,
+                    "object": 13,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 20,
+                  "y": 1,
+                  "z": -50,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:oasis_palmeras",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 58,
+                  "y": 0,
+                  "z": -16,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:cementerio_rarezas",
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 56,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:cementerio_rarezas",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -24,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": 90,
+                    "npc": 49
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -26,
+                  "y": 1,
+                  "z": 36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 97
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 26,
+                  "y": 1,
+                  "z": 36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 92
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 42,
+                  "y": 2,
+                  "z": 38,
+                  "fields": {
+                    "prop": 73,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_parque"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 26,
+                  "z": 0,
+                  "fields": {
+                    "radius": 75,
+                    "r": 31,
+                    "g": 31,
+                    "b": 28
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=49, conv=@conv:parque_ninja, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "oasis_palmeras",
+      "name": {
+        "es": "Oasis de las Palmeras",
+        "en": "Palm Desert Oasis"
+      },
+      "template": 24,
+      "alias": 9,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "OasisPalmeras",
+        "floor_y": 0.0,
+        "size": [
+          132,
+          32,
+          118
+        ],
+        "open_sky": true,
+        "sun": [
+          0.55,
+          0.85,
+          0.25
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "sand",
+          "c1": "#e8ca8c",
+          "c2": "#d8b472",
+          "c3": "#c09654",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#c8905c",
+          "c2": "#b07644",
+          "c3": "#84542c",
+          "uv": [
+            7,
+            2
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "OasisLagoon",
+            "pos": [
+              0,
+              0.2,
+              -4
+            ],
+            "size": [
+              52,
+              0.4,
+              34
+            ],
+            "tex": "water",
+            "c1": "#18b8d8",
+            "c2": "#1088b4",
+            "c3": "#98f4ff",
+            "uv": [
+              4,
+              3
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "LagoonBorder",
+            "pos": [
+              0,
+              0.1,
+              -4
+            ],
+            "size": [
+              62,
+              0.2,
+              44
+            ],
+            "tex": "grass",
+            "c1": "#4ea842",
+            "c2": "#38882e",
+            "c3": "#74cc54",
+            "uv": [
+              5,
+              4
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "VillaFacade",
+            "pos": [
+              0,
+              12,
+              -55
+            ],
+            "size": [
+              40,
+              24,
+              6
+            ],
+            "tex": "stucco",
+            "c1": "#f6ecd8",
+            "c2": "#e6d4b8",
+            "c3": "#c4a882",
+            "uv": [
+              4,
+              2
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "VillaRoof",
+            "pos": [
+              0,
+              27,
+              -55
+            ],
+            "size": [
+              44,
+              7,
+              10
+            ],
+            "tex": "brick",
+            "c1": "#cc5834",
+            "c2": "#b04424",
+            "c3": "#883018",
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "Palm1",
+            "pos": [
+              -34,
+              11,
+              -18
+            ],
+            "r": 1.6,
+            "h": 22,
+            "tex": "wood",
+            "c1": "#8c6036",
+            "c2": "#704824",
+            "c3": "#523214",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "PalmTop1",
+            "pos": [
+              -34,
+              23,
+              -18
+            ],
+            "size": [
+              14,
+              6,
+              14
+            ],
+            "tex": "grass",
+            "c1": "#36a43e",
+            "c2": "#247c2a",
+            "c3": "#60d058",
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "Palm2",
+            "pos": [
+              34,
+              11,
+              -18
+            ],
+            "r": 1.6,
+            "h": 22,
+            "tex": "wood",
+            "c1": "#8c6036",
+            "c2": "#704824",
+            "c3": "#523214",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "PalmTop2",
+            "pos": [
+              34,
+              23,
+              -18
+            ],
+            "size": [
+              14,
+              6,
+              14
+            ],
+            "tex": "grass",
+            "c1": "#36a43e",
+            "c2": "#247c2a",
+            "c3": "#60d058",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            44,
+            180
+          ],
+          [
+            1,
+            0,
+            1,
+            -36,
+            0
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 56,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 9,
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 54,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 9,
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -62,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 0,
+                    "object": 13,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -60,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -32,
+                  "y": 1,
+                  "z": 20,
+                  "fields": {
+                    "angle_deg": 90,
+                    "npc": 19
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 32,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 32,
+                  "y": 1,
+                  "z": -2,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -46,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 101
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 46,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 97
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 48,
+                  "y": 2,
+                  "z": 36,
+                  "fields": {
+                    "prop": 74,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_oasis"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 28,
+                  "z": 0,
+                  "fields": {
+                    "radius": 80,
+                    "r": 31,
+                    "g": 30,
+                    "b": 26
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [
+                {
+                  "type": 3,
+                  "x": 0,
+                  "y": 1,
+                  "z": -48,
+                  "fields": {
+                    "size_x": 22,
+                    "size_y": 8,
+                    "size_z": 14,
+                    "repeat": 1,
+                    "group": 1,
+                    "script": 2
+                  }
+                }
+              ],
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": -56,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:villa_oasis",
+                    "entry": 0,
+                    "object": 15,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": -54,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:villa_oasis",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=19, conv=@conv:oasis_tanque, b2=88, b3=0, flag=0)\n  if_flag(flag=@flag:house_oasis_owned, group=2, script=0, else_group=1, else_script=0)",
+              "script 2\n  message(msg=@msg:villa_locked, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mina_abandonada",
+      "name": {
+        "es": "Mina Abandonada",
+        "en": "Abandoned Mine"
+      },
+      "template": 21,
+      "alias": 21,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "MinaAbandonada",
+        "floor_y": 0.0,
+        "size": [
+          112,
+          28,
+          104
+        ],
+        "sun": [
+          0.3,
+          0.7,
+          0.2
+        ],
+        "ambient": 0.48,
+        "floor": {
+          "tex": "stone",
+          "c1": "#584c42",
+          "c2": "#463c34",
+          "c3": "#2c2420",
+          "uv": [
+            6,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stone",
+          "c1": "#6a5646",
+          "c2": "#544234",
+          "c3": "#342820",
+          "trim_color": "#483424",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "stone",
+          "c1": "#362c24",
+          "c2": "#282018",
+          "c3": "#1a1410",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "MineTrack",
+            "pos": [
+              0,
+              0.2,
+              0
+            ],
+            "size": [
+              14,
+              0.4,
+              96
+            ],
+            "tex": "wood",
+            "c1": "#6c4828",
+            "c2": "#54361c",
+            "c3": "#888c94",
+            "uv": [
+              1,
+              10
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "BeamNW",
+            "pos": [
+              -16,
+              13,
+              -24
+            ],
+            "r": 1.6,
+            "h": 26,
+            "tex": "wood",
+            "c1": "#6c4828",
+            "c2": "#54361c",
+            "c3": "#3c2410",
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "BeamNE",
+            "pos": [
+              16,
+              13,
+              -24
+            ],
+            "r": 1.6,
+            "h": 26,
+            "tex": "wood",
+            "c1": "#6c4828",
+            "c2": "#54361c",
+            "c3": "#3c2410",
+            "tag": "nocol"
+          },
+          {
+            "shape": "prism",
+            "name": "Crystal1",
+            "pos": [
+              -34,
+              6,
+              -12
+            ],
+            "size": [
+              7,
+              12,
+              7
+            ],
+            "tex": "neon",
+            "c1": "#20b868",
+            "c2": "#80ff98",
+            "c3": "#146838"
+          },
+          {
+            "shape": "prism",
+            "name": "Crystal2",
+            "pos": [
+              34,
+              5,
+              16
+            ],
+            "size": [
+              6,
+              10,
+              6
+            ],
+            "tex": "neon",
+            "c1": "#20a8d8",
+            "c2": "#80f0ff",
+            "c3": "#105880"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            38,
+            180
+          ],
+          [
+            1,
+            0,
+            1,
+            -34,
+            0
+          ],
+          [
+            2,
+            -38,
+            1,
+            0,
+            90
+          ],
+          [
+            3,
+            38,
+            1,
+            0,
+            -90
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 50,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": 9,
+                    "entry": 0,
+                    "object": 28,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 48,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 9,
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": -50,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:sector_51",
+                    "entry": 0,
+                    "object": 7,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": -48,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:sector_51",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -54,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:cementerio_rarezas",
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -52,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:cementerio_rarezas",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -28,
+                  "y": 1,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 32
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 28,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 32
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -32,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 23
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 38,
+                  "y": 2,
+                  "z": 34,
+                  "fields": {
+                    "prop": 75,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_mina"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 18,
+                  "z": 0,
+                  "fields": {
+                    "radius": 55,
+                    "r": 22,
+                    "g": 31,
+                    "b": 20
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": -34,
+                  "y": 10,
+                  "z": -12,
+                  "fields": {
+                    "radius": 35,
+                    "r": 16,
+                    "g": 31,
+                    "b": 18
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [
+                {
+                  "type": 3,
+                  "x": 50,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "size_x": 14,
+                    "size_y": 8,
+                    "size_z": 18,
+                    "repeat": 1,
+                    "group": 1,
+                    "script": 2
+                  }
+                }
+              ],
+              [
+                {
+                  "type": 4,
+                  "x": 54,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:bunker_42",
+                    "entry": 0,
+                    "object": 23,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 52,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:bunker_42",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:house_bunker_owned, group=2, script=0, else_group=1, else_script=0)",
+              "script 2\n  message(msg=@msg:bunker_locked, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sector_51",
+      "name": {
+        "es": "Laboratorio Sector 51",
+        "en": "Sector 51 Secret Lab"
+      },
+      "template": 0,
+      "alias": 0,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "Sector51Lab",
+        "floor_y": 0.0,
+        "size": [
+          108,
+          30,
+          96
+        ],
+        "sun": [
+          0.3,
+          0.9,
+          0.2
+        ],
+        "ambient": 0.56,
+        "floor": {
+          "tex": "circuit",
+          "c1": "#182824",
+          "c2": "#30e880",
+          "c3": "#a0ffd0",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "metal",
+          "c1": "#3a4850",
+          "c2": "#2a363e",
+          "c3": "#40f090",
+          "trim_color": "#38e880",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#182228",
+          "c2": "#223038",
+          "c3": "#30d070",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "cyl",
+            "name": "AlienVatL",
+            "pos": [
+              -34,
+              11,
+              -30
+            ],
+            "r": 5.5,
+            "h": 22,
+            "tex": "water",
+            "c1": "#30e860",
+            "c2": "#18a040",
+            "c3": "#c8ffc0"
+          },
+          {
+            "shape": "cyl",
+            "name": "AlienVatR",
+            "pos": [
+              34,
+              11,
+              -30
+            ],
+            "r": 5.5,
+            "h": 22,
+            "tex": "water",
+            "c1": "#30e860",
+            "c2": "#18a040",
+            "c3": "#c8ffc0"
+          },
+          {
+            "shape": "box",
+            "name": "Mainframe",
+            "pos": [
+              0,
+              8,
+              -42
+            ],
+            "size": [
+              36,
+              16,
+              8
+            ],
+            "tex": "circuit",
+            "c1": "#182838",
+            "c2": "#38d8ff",
+            "c3": "#ff4080",
+            "uv": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            36,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 1,
+                    "object": 7,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 32
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -26,
+                  "y": 1,
+                  "z": -6,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 26,
+                  "y": 1,
+                  "z": -6,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 149
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 23
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 40
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 50
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 162
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 38,
+                  "y": 2,
+                  "z": 32,
+                  "fields": {
+                    "prop": 71,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_sector51"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": -10,
+                  "fields": {
+                    "radius": 65,
+                    "r": 18,
+                    "g": 31,
+                    "b": 20
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  set_flag(flag=@flag:sector51_clue, value=1)\n  npc_set_talk(npc=32, conv=@conv:burpel_lab, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "restaurante_cactus",
+      "name": {
+        "es": "Rest. El Cactus Dorado",
+        "en": "Golden Cactus Diner"
+      },
+      "template": 31,
+      "alias": 31,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "CactusDiner",
+        "floor_y": 0.0,
+        "size": [
+          98,
+          26,
+          88
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.66,
+        "floor": {
+          "tex": "checker",
+          "c1": "#f6efe0",
+          "c2": "#d43838",
+          "c3": "#282828",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#f8ecd4",
+          "c2": "#48b8a8",
+          "c3": "#e84040",
+          "trim_color": "#e84040",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#f4ead8",
+          "c2": "#e6d8c0",
+          "c3": "#c4b49c",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "DinerBar",
+            "pos": [
+              0,
+              4,
+              -26
+            ],
+            "size": [
+              52,
+              8,
+              10
+            ],
+            "tex": "marble",
+            "c1": "#f8f0e4",
+            "c2": "#e84040",
+            "c3": "#40c0b0",
+            "uv": [
+              4,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "MenuBoard",
+            "pos": [
+              0,
+              16,
+              -43.5
+            ],
+            "size": [
+              38,
+              7,
+              1
+            ],
+            "tex": "wood",
+            "c1": "#382820",
+            "c2": "#281c16",
+            "c3": "#f8d048",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            32,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 1,
+                    "object": 19,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 40,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 47
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -32,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 89
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 32,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 86
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 128
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 136
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 0
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 18,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 0
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 28,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 105
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 20,
+                  "z": 0,
+                  "fields": {
+                    "radius": 60,
+                    "r": 31,
+                    "g": 29,
+                    "b": 25
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:cafe_job_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=47, conv=@conv:cafe_intro, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=40, npc=47, script=3)",
+              "script 3\n  set_flag(flag=@flag:cafe_job_done, value=1)\n  money_add(amount=400)\n  npc_set_talk(npc=47, conv=@conv:cafe_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:cafe_done, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=47, conv=@conv:cafe_done, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:cafe_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "boutique_estilo",
+      "name": {
+        "es": "Boutique Estilo Rareza",
+        "en": "Strangetown Boutique"
+      },
+      "template": 1,
+      "alias": 1,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "BoutiqueEstilo",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          28,
+          92
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "wood",
+          "c1": "#d8a878",
+          "c2": "#c49262",
+          "c3": "#986c42",
+          "uv": [
+            6,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "carpet",
+          "c1": "#f6dce8",
+          "c2": "#e8b8d0",
+          "c3": "#d884b4",
+          "trim_color": "#c86098",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#fff8fa",
+          "c2": "#f2e4ec",
+          "c3": "#dfc8d6",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "Runway",
+            "pos": [
+              0,
+              0.3,
+              -4
+            ],
+            "size": [
+              22,
+              0.6,
+              64
+            ],
+            "tex": "carpet",
+            "c1": "#d83888",
+            "c2": "#f888c0",
+            "c3": "#ffe060",
+            "uv": [
+              2,
+              6
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "DisplayCounter",
+            "pos": [
+              0,
+              4,
+              -36
+            ],
+            "size": [
+              34,
+              8,
+              10
+            ],
+            "tex": "marble",
+            "c1": "#ffffff",
+            "c2": "#f0d4e4",
+            "c3": "#d098b8",
+            "uv": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 2,
+                    "object": 21,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 2,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -20,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 9
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 155
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 163
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 126
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 104
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 136
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 97
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 22,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 92
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 31,
+                    "g": 28,
+                    "b": 30
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:house_oasis_luxury, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=9, conv=@conv:boutique_talk, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=400, npc=9, script=3)",
+              "script 3\n  set_flag(flag=@flag:house_oasis_luxury, value=1)\n  set_flag(flag=@flag:house_apt_luxury, value=1)\n  message(msg=@msg:decor_pack_bought, script=0, queued=1)",
+              "script 4\n  npc_set_talk(npc=9, conv=@conv:boutique_talk, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "biblioteca_clinica",
+      "name": {
+        "es": "Biblioteca y Clínica",
+        "en": "Library & Clinic"
+      },
+      "template": 16,
+      "alias": 16,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "BibliotecaClinica",
+        "floor_y": 0.0,
+        "size": [
+          108,
+          28,
+          92
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.64,
+        "floor": {
+          "tex": "marble",
+          "c1": "#e8ece8",
+          "c2": "#cfd8d4",
+          "c3": "#98aaa4",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "books",
+          "c1": "#a84434",
+          "c2": "#386898",
+          "c3": "#6c4828",
+          "trim_color": "#583a20",
+          "uv": [
+            8,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "wood",
+          "c1": "#98744e",
+          "c2": "#84623e",
+          "c3": "#5c4228",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "BookcaseW",
+            "pos": [
+              -38,
+              10,
+              -24
+            ],
+            "size": [
+              6,
+              20,
+              32
+            ],
+            "tex": "books",
+            "c1": "#c04838",
+            "c2": "#3878a8",
+            "c3": "#6c4828",
+            "uv": [
+              4,
+              2
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "ClinicPartition",
+            "pos": [
+              18,
+              9,
+              -20
+            ],
+            "size": [
+              3,
+              18,
+              42
+            ],
+            "tex": "tile",
+            "c1": "#f0f8f8",
+            "c2": "#d0eae8",
+            "c3": "#48b0a8",
+            "uv": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 4,
+                    "object": 2,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 4,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -16,
+                  "y": 1,
+                  "z": -12,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 13
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -8,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 52
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": 6,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 239
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 26,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 14
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -30,
+                  "y": 1,
+                  "z": 18,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 144
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 30,
+                    "g": 30,
+                    "b": 28
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  set_flag(flag=@flag:ratman_archive_found, value=1)\n  npc_set_talk(npc=13, conv=@conv:biblio_horus, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comisaria_alguacil",
+      "name": {
+        "es": "Comisaría del Alguacil",
+        "en": "Sheriff Police HQ"
+      },
+      "template": 1,
+      "alias": 6,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "ComisariaAlguacil",
+        "floor_y": 0.0,
+        "size": [
+          96,
+          26,
+          86
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.62,
+        "floor": {
+          "tex": "tile",
+          "c1": "#cfd4dc",
+          "c2": "#b8c0cc",
+          "c3": "#707c90",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#d6e0ec",
+          "c2": "#becce0",
+          "c3": "#305088",
+          "trim_color": "#284880",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#e4e8ee",
+          "c2": "#d4dce6",
+          "c3": "#a8b4c4",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "ChiefDesk",
+            "pos": [
+              0,
+              4,
+              -22
+            ],
+            "size": [
+              34,
+              8,
+              10
+            ],
+            "tex": "wood",
+            "c1": "#744c2c",
+            "c2": "#5e3c20",
+            "c3": "#3c2410",
+            "uv": [
+              3,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "EvidenceBoard",
+            "pos": [
+              0,
+              15,
+              -42.5
+            ],
+            "size": [
+              32,
+              9,
+              1
+            ],
+            "tex": "carpet",
+            "c1": "#c49c68",
+            "c2": "#e84848",
+            "c3": "#38a858",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            30,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 41,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 3,
+                    "object": 11,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 39,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 3,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -8,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 52
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 24,
+                  "y": 1,
+                  "z": 6,
+                  "fields": {
+                    "angle_deg": -90,
+                    "npc": 3
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -32,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 52
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -32,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 51
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 28,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 32,
+                  "y": 1,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 14
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 20,
+                  "z": 0,
+                  "fields": {
+                    "radius": 60,
+                    "r": 28,
+                    "g": 30,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:sector51_solved, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  if_flag(flag=@flag:sector51_clue, group=1, script=3, else_group=1, else_script=5)",
+              "script 3\n  set_flag(flag=@flag:sector51_solved, value=1)\n  money_add(amount=800)\n  npc_set_talk(npc=52, conv=@conv:comisaria_after, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:comisaria_solved, group=1, script=6)",
+              "script 4\n  npc_set_talk(npc=52, conv=@conv:comisaria_after, b2=88, b3=0, flag=0)",
+              "script 5\n  npc_set_talk(npc=52, conv=@conv:comisaria_intro, b2=88, b3=0, flag=0)",
+              "script 6\n  message(msg=@msg:sector51_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cementerio_rarezas",
+      "name": {
+        "es": "Cementerio de Las Rarezas",
+        "en": "Strangetown Graveyard"
+      },
+      "template": 10,
+      "alias": 9,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "CementerioRarezas",
+        "floor_y": 0.0,
+        "size": [
+          116,
+          30,
+          104
+        ],
+        "open_sky": true,
+        "sun": [
+          0.25,
+          0.7,
+          0.25
+        ],
+        "ambient": 0.44,
+        "floor": {
+          "tex": "grass",
+          "c1": "#2e4838",
+          "c2": "#203428",
+          "c3": "#486854",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stone",
+          "c1": "#585c68",
+          "c2": "#444854",
+          "c3": "#2a2e38",
+          "trim_color": "#383c48",
+          "uv": [
+            7,
+            2
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "CryptMain",
+            "pos": [
+              0,
+              10,
+              -38
+            ],
+            "size": [
+              28,
+              20,
+              16
+            ],
+            "tex": "stone",
+            "c1": "#686c78",
+            "c2": "#505460",
+            "c3": "#343844",
+            "uv": [
+              3,
+              2
+            ]
+          },
+          {
+            "shape": "prism",
+            "name": "CryptRoof",
+            "pos": [
+              0,
+              23,
+              -38
+            ],
+            "size": [
+              32,
+              7,
+              20
+            ],
+            "tex": "stone",
+            "c1": "#484c58",
+            "c2": "#343844",
+            "c3": "#242830",
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "Grave1",
+            "pos": [
+              -30,
+              4,
+              -8
+            ],
+            "size": [
+              6,
+              8,
+              2
+            ],
+            "tex": "stone",
+            "c1": "#7e828c",
+            "c2": "#666a74",
+            "c3": "#444850"
+          },
+          {
+            "shape": "box",
+            "name": "Grave2",
+            "pos": [
+              -30,
+              4,
+              14
+            ],
+            "size": [
+              6,
+              8,
+              2
+            ],
+            "tex": "stone",
+            "c1": "#7e828c",
+            "c2": "#666a74",
+            "c3": "#444850"
+          },
+          {
+            "shape": "box",
+            "name": "Grave3",
+            "pos": [
+              30,
+              4,
+              -8
+            ],
+            "size": [
+              6,
+              8,
+              2
+            ],
+            "tex": "stone",
+            "c1": "#7e828c",
+            "c2": "#666a74",
+            "c3": "#444850"
+          },
+          {
+            "shape": "box",
+            "name": "Grave4",
+            "pos": [
+              30,
+              4,
+              14
+            ],
+            "size": [
+              6,
+              8,
+              2
+            ],
+            "tex": "stone",
+            "c1": "#7e828c",
+            "c2": "#666a74",
+            "c3": "#444850"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            38,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 50,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 1,
+                  "z": 48,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 54,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 2,
+                    "object": 28,
+                    "size_x": 16,
+                    "size_y": 3,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 52,
+                  "y": 1,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 2,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 3,
+                    "size_z": 10
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -12,
+                  "y": 1,
+                  "z": 6,
+                  "fields": {
+                    "angle_deg": 45,
+                    "npc": 50
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 14,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -45,
+                    "npc": 55
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 36
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 94
+                  }
+                },
+                {
+                  "type": 10,
+                  "x": 0,
+                  "y": 2,
+                  "z": -18,
+                  "fields": {
+                    "prop": 74,
+                    "hour_slot": 0,
+                    "value": 0,
+                    "collect_bit": "@bit:orb_cementerio"
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 18,
+                  "z": -10,
+                  "fields": {
+                    "radius": 65,
+                    "r": 18,
+                    "g": 24,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:ghost_hunt_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=50, conv=@conv:ghost_intro, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=75, npc=50, script=3)",
+              "script 3\n  set_flag(flag=@flag:ghost_hunt_done, value=1)\n  money_add(amount=600)\n  npc_set_talk(npc=50, conv=@conv:ghost_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:ghost_done, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=50, conv=@conv:ghost_done, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:ghost_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "patch_locations": [
+    {
+      "location": 5,
+      "add_items": [
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -542,
+          "y": 15,
+          "z": -110,
+          "fields": {
+            "angle_deg": 90,
+            "dest": "@loc:avenida_rarezas",
+            "entry": 0,
+            "object": 21,
+            "size_x": 16,
+            "size_y": 3,
+            "size_z": 16
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -538,
+          "y": 16,
+          "z": -110,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:avenida_rarezas",
+            "entry": 0,
+            "object": 30,
+            "size_x": 10,
+            "size_y": 3,
+            "size_z": 12
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -220,
+          "y": 1,
+          "z": 28,
+          "fields": {
+            "angle_deg": 180,
+            "dest": "@loc:taller_jebediah",
+            "entry": 0,
+            "object": 24,
+            "size_x": 16,
+            "size_y": 3,
+            "size_z": 16
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -220,
+          "y": 2,
+          "z": 24,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:taller_jebediah",
+            "entry": 0,
+            "object": 30,
+            "size_x": 12,
+            "size_y": 3,
+            "size_z": 8
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -520,
+          "y": 15,
+          "z": -172,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:parque_autobuses",
+            "entry": 0,
+            "object": 9,
+            "size_x": 16,
+            "size_y": 3,
+            "size_z": 16
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -520,
+          "y": 16,
+          "z": -168,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:parque_autobuses",
+            "entry": 0,
+            "object": 30,
+            "size_x": 12,
+            "size_y": 3,
+            "size_z": 8
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 10,
+          "x": -430,
+          "y": 16,
+          "z": -75,
+          "fields": {
+            "prop": 74,
+            "hour_slot": 0,
+            "value": 0,
+            "collect_bit": "@bit:orb_town_plaza"
+          }
+        }
+      ]
+    },
+    {
+      "location": 9,
+      "add_items": [
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": 50,
+          "y": 6,
+          "z": 410,
+          "fields": {
+            "angle_deg": 180,
+            "dest": "@loc:oasis_palmeras",
+            "entry": 0,
+            "object": 13,
+            "size_x": 18,
+            "size_y": 3,
+            "size_z": 18
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": 50,
+          "y": 7,
+          "z": 405,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:oasis_palmeras",
+            "entry": 0,
+            "object": 30,
+            "size_x": 14,
+            "size_y": 3,
+            "size_z": 10
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -220,
+          "y": 7,
+          "z": 150,
+          "fields": {
+            "angle_deg": 90,
+            "dest": "@loc:mina_abandonada",
+            "entry": 0,
+            "object": 28,
+            "size_x": 18,
+            "size_y": 3,
+            "size_z": 18
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 4,
+          "x": -215,
+          "y": 8,
+          "z": 150,
+          "fields": {
+            "angle_deg": 0,
+            "dest": "@loc:mina_abandonada",
+            "entry": 0,
+            "object": 30,
+            "size_x": 10,
+            "size_y": 3,
+            "size_z": 14
+          }
+        },
+        {
+          "block": 0,
+          "group": 0,
+          "type": 10,
+          "x": 0,
+          "y": 5,
+          "z": 220,
+          "fields": {
+            "prop": 75,
+            "hour_slot": 0,
+            "value": 0,
+            "collect_bit": "@bit:orb_desert_ridge"
+          }
+        }
+      ]
+    }
+  ],
+  "boot_tests": [
+    {
+      "tag": "avenida",
+      "location": "@loc:avenida_rarezas",
+      "entry": 0
+    },
+    {
+      "tag": "oasis",
+      "location": "@loc:oasis_palmeras",
+      "entry": 0
+    },
+    {
+      "tag": "sector51",
+      "location": "@loc:sector_51",
+      "entry": 0
+    },
+    {
+      "tag": "cementerio",
+      "location": "@loc:cementerio_rarezas",
+      "entry": 0
+    }
+  ]
+}
