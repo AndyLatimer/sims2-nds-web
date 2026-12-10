@@ -14,6 +14,7 @@ import {
   Rows2,
   Save,
   Settings,
+  Shirt,
   Smartphone,
   Sparkles,
   Touchpad,
@@ -50,6 +51,7 @@ interface TopBarProps {
   onCaptureScreenshot: () => void;
   onToggleFastForward: () => void;
   onOpenExpansion: () => void;
+  onOpenWardrobe: () => void;
   onOpenDevToolkit: () => void;
   onOpenSaves: () => void;
   onOpenGuide: () => void;
@@ -136,6 +138,7 @@ export function TopBar({
   onCaptureScreenshot,
   onToggleFastForward,
   onOpenExpansion,
+  onOpenWardrobe,
   onOpenDevToolkit,
   onOpenSaves,
   onOpenGuide,
@@ -339,6 +342,16 @@ export function TopBar({
         >
           <Sparkles size={14} />
           <span>Expansión</span>
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-icon"
+          disabled={!emulatorReady}
+          onClick={onOpenWardrobe}
+          title="Peluquería y Vestuario CAS en vivo (peinados, prendas, conjuntos y desbloqueables)"
+        >
+          <Shirt size={15} />
         </button>
 
         {devMode && (

@@ -7,8 +7,11 @@ reads RAM and saves screenshots as test evidence.
 """
 from __future__ import annotations
 
+import atexit
 import os
+import shutil
 import sys
+import tempfile
 
 from desmume.emulator import DeSmuME, SCREEN_WIDTH, SCREEN_HEIGHT  # noqa: F401
 from desmume.controls import Keys, keymask
@@ -22,10 +25,23 @@ KEY = {
 
 class Harness:
     def __init__(self, rom: str):
-        self.emu = DeSmuME()
-        self.emu.open(rom)
-        self.emu.volume_set(0)
+        self._tmpdir = tempfile.mkdtemp(prefix="s2x_emu_")
+        atexit.register(lambda d=self._tmpdir: shutil.rmtree(d, ignore_errors=True))
+        staged = os.path.join(self._tmpdir, os.path.basename(rom))
+        shutil.copyfile(rom, staged)
+        orig_cwd = os.getcwd()
+        try:
+            os.chdir(self._tmpdir)
+            self.emu = DeSmuME()
+            self.emu.open(staged, auto_resume=False)
+            self.emu.volume_set(0)
+            self.emu.resume()
+        finally:
+            os.chdir(orig_cwd)
         self.frame = 0
+
+    def cleanup(self) -> None:
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
 
     def run(self, frames: int) -> None:
         for _ in range(frames):

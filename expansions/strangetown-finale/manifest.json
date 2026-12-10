@@ -1,0 +1,2481 @@
+{
+  "id": "strangetown-finale",
+  "name": "Strangetown Finale & World Simulation",
+  "name_es": "Gran Expansión: Hospital, Mercado, Ruinas y Complejo Omega",
+  "version": "2.0.0",
+  "category": "expansion",
+  "enabled_by_default": true,
+  "dependencies": [
+    "strangetown-districts",
+    "player-housing",
+    "hotel-expansion"
+  ],
+  "description_es": "Completa las 30 localizaciones nuevas del motor (63 en total) añadiendo el Hospital General, Supermercado y Mercado Nocturno (con rutina día/noche y carrito descartado restaurado), Urbanización Abandonada, Ruinas del Desierto, Radio Rareza FM, Azotea Panorámica del Hotel, Gimnasio Músculo Solar y el Complejo Gubernamental Omega con el gran desenlace secreto de Ratman.",
+  "highlights_es": [
+    "8 nuevas localizaciones 3D hasta el límite de 63 mapas totales del motor",
+    "Simulación horaria día/noche (if_time): Supermercado diurno vs Mercado Nocturno clandestino y visitantes nocturnos",
+    "Profesiones adicionales: Médico/Enfermero, Dependiente, Fotógrafo/Locutor y Competición Atlética",
+    "Gran desenlace secreto en el Complejo Omega (1.500 $) con los archivos ocultos de Ratman y Emperador Xizzle"
+  ],
+  "flags": [
+    "hospital_job_done",
+    "ruins_treasure_done",
+    "omega_finale_done"
+  ],
+  "messages": {
+    "hospital_reward": {
+      "t1": {
+        "es": "¡Guardia médica completada! La Dra. Nieves Pesas te entrega 500 $ por curar la epidemia de hipo radiactivo.",
+        "en": "Hospital shift complete! Dr. Misty Waters pays you $500."
+      }
+    },
+    "market_reward": {
+      "t1": {
+        "es": "¡Turno de dependiente completado en el Supermercado! Recibes 350 $ de salario y bono de caja.",
+        "en": "Supermarket clerk shift complete! You earned $350."
+      }
+    },
+    "ruins_reward": {
+      "t1": {
+        "es": "¡Tesoro antiguo descubierto en las Ruinas del Desierto! Lord Topo y Horus comparten contigo 650 $ en oro faraónico.",
+        "en": "Ancient treasure uncovered! You earn $650 from the Desert Ruins."
+      }
+    },
+    "radio_reward": {
+      "t1": {
+        "es": "¡Reportaje fotográfico y programa emitido en Radio Rareza FM! Marvin Serenata te abona 450 $ por la exclusiva.",
+        "en": "Photo shoot & broadcast aired on Radio Strangetown FM! Earned $450."
+      }
+    },
+    "gym_reward": {
+      "t1": {
+        "es": "¡Campeón del Circuito Músculo Solar! Tanque Reclutas te otorga la medalla y 500 $ del premio deportivo.",
+        "en": "Solar Muscle Fitness Champion! Tank Grunt awards you $500."
+      }
+    },
+    "omega_reward": {
+      "t1": {
+        "es": "¡ARCHIVO OMEGA COMPLETADO! Has descubierto el cuartel secreto de Ratman y la conspiración municipal de Las Rarezas. Recibes 1.500 $ y el rango de Leyenda de Las Rarezas.",
+        "en": "OMEGA FILE COMPLETE! You uncovered Ratman's secret HQ and earn $1,500!"
+      }
+    },
+    "abandoned_clue": {
+      "t1": {
+        "es": "Urbanización Abandonada Vista Cactus: el Ayuntamiento recalificó estos solares tras descubrir túneles de Ratman bajo el desierto.",
+        "en": "Abandoned Vista Cactus Suburb: City Hall condemned this block after discovering underground tunnels."
+      }
+    }
+  },
+  "conversations": {
+    "hospital_doc": [
+      {
+        "speaker": 11,
+        "text": {
+          "es": "¡Menos mal que llegas al Hospital General! Tenemos media plaza con hipo fluorescente por beber zarzaparrilla caducada.",
+          "en": "Thank goodness you're at General Hospital! Half the town has glowing hiccups."
+        }
+      },
+      {
+        "speaker": 11,
+        "text": {
+          "es": "Si ayudas a financiar 30 $ en suero anti-rarezas y haces esta guardia conmigo, el hospital paga 500 $ al momento.",
+          "en": "Cover $30 in antidote supplies and help this shift for $500 cash!"
+        }
+      }
+    ],
+    "hospital_done": [
+      {
+        "speaker": 11,
+        "text": {
+          "es": "¡Pacientes estabilizados y sin brillo en la oscuridad! Aquí tienes tus 500 $, doctor honoris causa.",
+          "en": "Patients stabilized! Here is your $500."
+        }
+      }
+    ],
+    "market_day": [
+      {
+        "speaker": 44,
+        "text": {
+          "es": "¡Bienvenido al Supermercado de Las Rarezas! De día vendemos provisiones frescas y hasta hemos rescatado los carritos de compra del almacén.",
+          "en": "Welcome to Strangetown Supermarket! Fresh groceries by day!"
+        }
+      },
+      {
+        "speaker": 44,
+        "text": {
+          "es": "Si cubres el turno de caja poniendo 25 $ de cambio inicial, al cerrar te llevas 350 $ de sueldo. Ah, y ten cuidado de noche: ¡aquí se cuela el mercado negro!",
+          "en": "Work a clerk shift with $25 register float to earn $350. Watch out at night - the black market sneaks in!"
+        }
+      }
+    ],
+    "market_night": [
+      {
+        "speaker": 8,
+        "text": {
+          "es": "Shhh... Entre las 19:00 y las 07:00 el Supermercado se convierte en el Mercado Nocturno de Giuseppi Ruedi.",
+          "en": "Shhh... Between 7 PM and 7 AM this becomes Giuseppi's Night Market."
+        }
+      },
+      {
+        "speaker": 25,
+        "text": {
+          "es": "Soy Tommy el Dedos. Si buscas chollos raros o pistas sobre Vista Cactus, vuelve también por la Urbanización Abandonada.",
+          "en": "Tommy the Toe here. Check out the Abandoned Suburb if you want dirt on City Hall."
+        }
+      }
+    ],
+    "abandoned_gang": [
+      {
+        "speaker": 25,
+        "text": {
+          "es": "¡Eh! ¿Qué haces husmeando en la Urbanización Abandonada Vista Cactus? Aquí nos escondemos Andrés Incendio y yo.",
+          "en": "Hey! Snooping around Abandoned Vista Cactus?"
+        }
+      },
+      {
+        "speaker": 29,
+        "text": {
+          "es": "Te cuento un secreto: el Ayuntamiento cerró estas casas porque debajo pasa el conducto de energía que alimenta el Complejo Omega.",
+          "en": "City Hall abandoned these houses because the Omega Complex power conduit runs right underneath!"
+        }
+      }
+    ],
+    "ruins_expedition": [
+      {
+        "speaker": 12,
+        "text": {
+          "es": "¡Ajá! Soy Lord Topo. Junto a Horus hemos excavado estas Ruinas del Desierto bajo el Oasis.",
+          "en": "Aha! Lord Mole here! Horus and I excavated these Desert Ruins beneath the Oasis."
+        }
+      },
+      {
+        "speaker": 13,
+        "text": {
+          "es": "Si aportas 60 $ para antorchas y poleas, abriremos el sarcófago del tesoro juntos y te llevarás 650 $ en reliquias.",
+          "en": "Chip in $60 for torches and pulleys to claim $650 in ancient treasure!"
+        }
+      }
+    ],
+    "ruins_done": [
+      {
+        "speaker": 12,
+        "text": {
+          "es": "¡Magnífica expedición! Con este hallazgo ya tienes fondos de sobra para mejorar el hotel o comprar una casa.",
+          "en": "Splendid expedition! Enjoy your ancient treasure!"
+        }
+      }
+    ],
+    "radio_gig": [
+      {
+        "speaker": 46,
+        "text": {
+          "es": "¡Estás en directo en Radio Rareza FM! Soy Marvin Serenata y este es nuestro estudio musical y fotográfico.",
+          "en": "You're live on Radio Strangetown FM! Marvin Serenata here!"
+        }
+      },
+      {
+        "speaker": 46,
+        "text": {
+          "es": "Necesitamos un fotógrafo y técnico de sonido hoy: aporta 35 $ para revelado y te pagamos 450 $ por el reportaje completo.",
+          "en": "Pitch in $35 for film developing and earn $450 for the photo & audio feature!"
+        }
+      }
+    ],
+    "rooftop_xizzle": [
+      {
+        "speaker": 14,
+        "text": {
+          "es": "¡Saludos desde la Azotea Panorámica del Hotel! Soy Alfred Óptimo supervisando el helipuerto y los cielos de Las Rarezas.",
+          "en": "Greetings from the Hotel Panoramic Rooftop! Optimum Alfred scanning the skies!"
+        }
+      },
+      {
+        "speaker": 1,
+        "text": {
+          "es": "¡MUAHAHAHA! ¡Soy el Emperador Xizzle! Observad mi retorno nocturno... bueno, cuando termine de admirar las vistas de tu hotel de cinco estrellas.",
+          "en": "MUAHAHAHA! Emperor Xizzle returns - right after admiring your five-star hotel view!"
+        }
+      }
+    ],
+    "gym_comp": [
+      {
+        "speaker": 19,
+        "text": {
+          "es": "¡A sudar la gota gorda en el Gimnasio Músculo Solar! Si te inscribes al circuito atlético por 45 $, el ganador se lleva 500 $.",
+          "en": "Time to sweat at Solar Muscle Gym! Enter the fitness circuit for $45 to win $500!"
+        }
+      }
+    ],
+    "omega_finale": [
+      {
+        "speaker": 39,
+        "text": {
+          "es": "ACCESO AUTORIZADO. Unidad EEP-5000 del Complejo Gubernamental Omega. Has encontrado el cuartel definitivo de Ratman.",
+          "en": "ACCESS GRANTED. Unit EEP-5000 of Government Complex Omega. Welcome to Ratman's ultimate HQ."
+        }
+      },
+      {
+        "speaker": 15,
+        "text": {
+          "es": "¡Lo conseguiste! Soy Penélope Rojj. Desde aquí se controla toda la red secreta de túneles, el Sector 51 y las reservas de Las Rarezas.",
+          "en": "You made it! Penelope Redd here. Every secret tunnel and Sector 51 links right here."
+        }
+      },
+      {
+        "speaker": 15,
+        "text": {
+          "es": "Por completar la gran investigación de Expanded Edition te otorgamos la recompensa secreta de 1.500 $. ¡Las Rarezas nunca volverá a ser igual!",
+          "en": "For solving the Expanded Edition mystery, take this $1,500 secret reward!"
+        }
+      }
+    ]
+  },
+  "new_locations": [
+    {
+      "id": "hospital_rarezas",
+      "name": {
+        "es": "Hospital General",
+        "en": "General Hospital"
+      },
+      "template": 12,
+      "alias": 12,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "HospitalGeneral",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          28,
+          92
+        ],
+        "sun": [
+          0.45,
+          0.88,
+          0.3
+        ],
+        "ambient": 0.72,
+        "floor": {
+          "tex": "tile",
+          "c1": "#f0f8f8",
+          "c2": "#dceeed",
+          "c3": "#88c8c4",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stucco",
+          "c1": "#f6fcfc",
+          "c2": "#e2f2f2",
+          "c3": "#e84848",
+          "trim_color": "#e84848",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#ffffff",
+          "c2": "#eef6f6",
+          "c3": "#c4dada",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "ReceptionDesk",
+            "pos": [
+              0,
+              4,
+              -26
+            ],
+            "size": [
+              34,
+              8,
+              10
+            ],
+            "tex": "marble",
+            "c1": "#ffffff",
+            "c2": "#d4f0ee",
+            "c3": "#e84848",
+            "uv": [
+              3,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "RedCrossH",
+            "pos": [
+              0,
+              17,
+              -45.5
+            ],
+            "size": [
+              12,
+              3.5,
+              1
+            ],
+            "color": "#e83030",
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "RedCrossV",
+            "pos": [
+              0,
+              17,
+              -45.5
+            ],
+            "size": [
+              3.5,
+              12,
+              1
+            ],
+            "color": "#e83030",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 6,
+                    "object": 8,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 40,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 6,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 11
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 8,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 179
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 239
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 18,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 149
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 70,
+                    "r": 31,
+                    "g": 31,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:hospital_job_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=11, conv=@conv:hospital_doc, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=30, npc=11, script=3)",
+              "script 3\n  set_flag(flag=@flag:hospital_job_done, value=1)\n  money_add(amount=500)\n  npc_set_talk(npc=11, conv=@conv:hospital_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:hospital_done, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=11, conv=@conv:hospital_done, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:hospital_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "supermercado_mercado",
+      "name": {
+        "es": "Supermercado y Mercado",
+        "en": "Supermarket & Night Market"
+      },
+      "template": 31,
+      "alias": 31,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "SupermercadoRarezas",
+        "floor_y": 0.0,
+        "size": [
+          108,
+          28,
+          96
+        ],
+        "sun": [
+          0.45,
+          0.88,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "checker",
+          "c1": "#f4f2e8",
+          "c2": "#dce6d4",
+          "c3": "#8ca87c",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#f8f4e0",
+          "c2": "#48b058",
+          "c3": "#f0a028",
+          "trim_color": "#48b058",
+          "uv": [
+            7,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "tile",
+          "c1": "#f6f6f0",
+          "c2": "#e6e8dc",
+          "c3": "#c4c8bc",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "AisleL",
+            "pos": [
+              -28,
+              6,
+              -8
+            ],
+            "size": [
+              8,
+              12,
+              44
+            ],
+            "tex": "books",
+            "c1": "#e85038",
+            "c2": "#f0c030",
+            "c3": "#389848",
+            "uv": [
+              4,
+              2
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "AisleR",
+            "pos": [
+              28,
+              6,
+              -8
+            ],
+            "size": [
+              8,
+              12,
+              44
+            ],
+            "tex": "books",
+            "c1": "#3888d8",
+            "c2": "#f0a030",
+            "c3": "#d84080",
+            "uv": [
+              4,
+              2
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "CheckoutCounter",
+            "pos": [
+              0,
+              4,
+              -34
+            ],
+            "size": [
+              32,
+              8,
+              10
+            ],
+            "tex": "metal",
+            "c1": "#40a858",
+            "c2": "#308844",
+            "c3": "#f8e048",
+            "uv": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            36,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 7,
+                    "object": 21,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:avenida_rarezas",
+                    "entry": 7,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 30,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 13
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -24,
+                  "y": 1,
+                  "z": 30,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 55
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -44,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 89
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -44,
+                  "y": 1,
+                  "z": 4,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 86
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 44,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 83
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 44,
+                  "y": 1,
+                  "z": 4,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 35
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 14,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 25
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -14,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 25
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 70,
+                    "r": 31,
+                    "g": 31,
+                    "b": 28
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -20,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 44
+                  }
+                }
+              ],
+              [
+                {
+                  "type": 1,
+                  "x": -12,
+                  "y": 1,
+                  "z": -16,
+                  "fields": {
+                    "angle_deg": 30,
+                    "npc": 8
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 14,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -30,
+                    "npc": 25
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 34
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  if_time(h1=7, m1=0, h2=19, m2=0, group=1, script=2, else_group=2, else_script=4)",
+              "script 2\n  npc_set_talk(npc=44, conv=@conv:market_day, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=25, npc=44, script=3)",
+              "script 3\n  money_add(amount=350)\n  message(msg=@msg:market_reward, script=0, queued=1)",
+              "script 4\n  npc_set_talk(npc=8, conv=@conv:market_night, b2=88, b3=0, flag=0)\n  npc_set_talk(npc=25, conv=@conv:market_night, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "urbanizacion_abandonada",
+      "name": {
+        "es": "Urbanización Abandonada",
+        "en": "Abandoned Suburb"
+      },
+      "template": 28,
+      "alias": 9,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "VistaCactusAbandonada",
+        "floor_y": 0.0,
+        "size": [
+          128,
+          30,
+          114
+        ],
+        "open_sky": true,
+        "sun": [
+          0.45,
+          0.78,
+          0.3
+        ],
+        "ambient": 0.54,
+        "floor": {
+          "tex": "sand",
+          "c1": "#c4a87c",
+          "c2": "#a88c62",
+          "c3": "#7c6648",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "brick",
+          "c1": "#9e7c64",
+          "c2": "#84644e",
+          "c3": "#584234",
+          "uv": [
+            8,
+            2
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "CrackedRoad",
+            "pos": [
+              0,
+              0.2,
+              0
+            ],
+            "size": [
+              28,
+              0.4,
+              108
+            ],
+            "tex": "asphalt",
+            "c1": "#5a5452",
+            "c2": "#484240",
+            "c3": "#b89c54",
+            "uv": [
+              2,
+              7
+            ],
+            "tag": "nocol"
+          },
+          {
+            "shape": "box",
+            "name": "RuinedHouseW",
+            "pos": [
+              -42,
+              8,
+              -24
+            ],
+            "size": [
+              24,
+              16,
+              22
+            ],
+            "tex": "stucco",
+            "c1": "#b8a48c",
+            "c2": "#9c8870",
+            "c3": "#6c5c4c",
+            "uv": [
+              3,
+              2
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "RuinedHouseE",
+            "pos": [
+              42,
+              7,
+              -18
+            ],
+            "size": [
+              24,
+              14,
+              20
+            ],
+            "tex": "stucco",
+            "c1": "#a89888",
+            "c2": "#8c7c6c",
+            "c3": "#64584c",
+            "uv": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            42,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 54,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:barrio_residencial",
+                    "entry": 2,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 50,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:barrio_residencial",
+                    "entry": 2,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": -54,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 9,
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": -50,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": 9,
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -18,
+                  "y": 1,
+                  "z": -8,
+                  "fields": {
+                    "angle_deg": 45,
+                    "npc": 25
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 18,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -45,
+                    "npc": 29
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": 18,
+                  "fields": {
+                    "angle_deg": 130,
+                    "prop": 41
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 24,
+                  "y": 1,
+                  "z": 20,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 43
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -14,
+                  "y": 1,
+                  "z": -30,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 8
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 16,
+                  "y": 1,
+                  "z": -28,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 7
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 30,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 32
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 24,
+                  "z": 0,
+                  "fields": {
+                    "radius": 75,
+                    "r": 30,
+                    "g": 26,
+                    "b": 22
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [
+                {
+                  "type": 3,
+                  "x": 0,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "size_x": 24,
+                    "size_y": 8,
+                    "size_z": 14,
+                    "repeat": 0,
+                    "group": 1,
+                    "script": 2
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=25, conv=@conv:abandoned_gang, b2=88, b3=0, flag=0)\n  npc_set_talk(npc=29, conv=@conv:abandoned_gang, b2=88, b3=0, flag=0)",
+              "script 2\n  message(msg=@msg:abandoned_clue, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruinas_desierto",
+      "name": {
+        "es": "Ruinas del Desierto",
+        "en": "Desert Ruins & Caves"
+      },
+      "template": 21,
+      "alias": 21,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "RuinasDesierto",
+        "floor_y": 0.0,
+        "size": [
+          116,
+          32,
+          104
+        ],
+        "sun": [
+          0.4,
+          0.8,
+          0.3
+        ],
+        "ambient": 0.54,
+        "floor": {
+          "tex": "sand",
+          "c1": "#d4ae6c",
+          "c2": "#bc9250",
+          "c3": "#8c6834",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stone",
+          "c1": "#b89058",
+          "c2": "#9c7642",
+          "c3": "#6c4e28",
+          "trim_color": "#d8a838",
+          "uv": [
+            7,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "stone",
+          "c1": "#4c3c28",
+          "c2": "#382c1c",
+          "c3": "#241c12",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "prism",
+            "name": "TempleAltar",
+            "pos": [
+              0,
+              8,
+              -32
+            ],
+            "size": [
+              26,
+              16,
+              22
+            ],
+            "tex": "stone",
+            "c1": "#d8b468",
+            "c2": "#b89044",
+            "c3": "#886428"
+          },
+          {
+            "shape": "cyl",
+            "name": "RuinsCol1",
+            "pos": [
+              -30,
+              14,
+              -14
+            ],
+            "r": 3.0,
+            "h": 28,
+            "tex": "stone",
+            "c1": "#ccb078",
+            "c2": "#ae9058",
+            "c3": "#745c34"
+          },
+          {
+            "shape": "cyl",
+            "name": "RuinsCol2",
+            "pos": [
+              30,
+              14,
+              -14
+            ],
+            "r": 3.0,
+            "h": 28,
+            "tex": "stone",
+            "c1": "#ccb078",
+            "c2": "#ae9058",
+            "c3": "#745c34"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            38,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 50,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:oasis_palmeras",
+                    "entry": 2,
+                    "object": 28,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:oasis_palmeras",
+                    "entry": 2,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -54,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 0,
+                    "object": 28,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -50,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:mina_abandonada",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -14,
+                  "y": 1,
+                  "z": -8,
+                  "fields": {
+                    "angle_deg": 30,
+                    "npc": 12
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 14,
+                  "y": 1,
+                  "z": -8,
+                  "fields": {
+                    "angle_deg": -30,
+                    "npc": 13
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 36
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": -32,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 42
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": 10,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 37
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 25
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 24,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 100
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 20,
+                  "z": -10,
+                  "fields": {
+                    "radius": 70,
+                    "r": 31,
+                    "g": 26,
+                    "b": 16
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:ruins_treasure_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  npc_set_talk(npc=12, conv=@conv:ruins_expedition, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=60, npc=12, script=3)",
+              "script 3\n  set_flag(flag=@flag:ruins_treasure_done, value=1)\n  money_add(amount=650)\n  npc_set_talk(npc=12, conv=@conv:ruins_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:ruins_done, group=1, script=5)",
+              "script 4\n  npc_set_talk(npc=12, conv=@conv:ruins_done, b2=88, b3=0, flag=0)",
+              "script 5\n  message(msg=@msg:ruins_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "radio_rareza",
+      "name": {
+        "es": "Radio Rareza FM",
+        "en": "Strangetown Radio FM"
+      },
+      "template": 26,
+      "alias": 26,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "RadioRarezaFM",
+        "floor_y": 0.0,
+        "size": [
+          100,
+          28,
+          88
+        ],
+        "sun": [
+          0.4,
+          0.85,
+          0.3
+        ],
+        "ambient": 0.62,
+        "floor": {
+          "tex": "wood",
+          "c1": "#8e5c34",
+          "c2": "#764a28",
+          "c3": "#4c2e16",
+          "uv": [
+            6,
+            5
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#2c2440",
+          "c2": "#3e325c",
+          "c3": "#ff9028",
+          "trim_color": "#ff9028",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#1c182c",
+          "c2": "#28223e",
+          "c3": "#403860",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "StudioDesk",
+            "pos": [
+              0,
+              4,
+              -26
+            ],
+            "size": [
+              38,
+              8,
+              10
+            ],
+            "tex": "metal",
+            "c1": "#384050",
+            "c2": "#28303e",
+            "c3": "#ff8820",
+            "uv": [
+              3,
+              1
+            ]
+          },
+          {
+            "shape": "box",
+            "name": "OnAirSign",
+            "pos": [
+              0,
+              17,
+              -43.5
+            ],
+            "size": [
+              28,
+              6,
+              1
+            ],
+            "color": "#ff3030",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            32,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 42,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 1,
+                    "object": 20,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 38,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -10,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 46
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 24,
+                  "y": 1,
+                  "z": 12,
+                  "fields": {
+                    "angle_deg": -90,
+                    "npc": 18
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -22,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 28
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 22,
+                  "y": 1,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 17
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": 18,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 19
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 40
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": 24,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 15
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 65,
+                    "r": 31,
+                    "g": 26,
+                    "b": 20
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=46, conv=@conv:radio_gig, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=35, npc=46, script=2)",
+              "script 2\n  money_add(amount=450)\n  message(msg=@msg:radio_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "azotea_hotel",
+      "name": {
+        "es": "Azotea Panorámica",
+        "en": "Hotel Panoramic Rooftop"
+      },
+      "template": 16,
+      "alias": 5,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "AzoteaHotel",
+        "floor_y": 0.0,
+        "size": [
+          120,
+          12,
+          104
+        ],
+        "open_sky": true,
+        "sun": [
+          0.5,
+          0.9,
+          0.3
+        ],
+        "ambient": 0.68,
+        "floor": {
+          "tex": "tile",
+          "c1": "#8c94a0",
+          "c2": "#767e8a",
+          "c3": "#4c5460",
+          "uv": [
+            8,
+            7
+          ]
+        },
+        "walls": {
+          "tex": "metal",
+          "c1": "#687484",
+          "c2": "#546070",
+          "c3": "#f0c838",
+          "trim_color": "#f0c838",
+          "uv": [
+            8,
+            1
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "Helipad",
+            "pos": [
+              0,
+              0.3,
+              -12
+            ],
+            "size": [
+              42,
+              0.6,
+              42
+            ],
+            "tex": "asphalt",
+            "c1": "#3a3e48",
+            "c2": "#2c3038",
+            "c3": "#f8d430",
+            "uv": [
+              2,
+              2
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            38,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 50,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 5,
+                    "object": 4,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hotel_vip_wing",
+                    "entry": 5,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -18,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 45,
+                    "npc": 14
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -40,
+                  "y": 1,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -40,
+                  "y": 1,
+                  "z": -6,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 56
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": -22,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 180
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": 16,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 177
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 40
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 18,
+                  "z": -10,
+                  "fields": {
+                    "radius": 75,
+                    "r": 30,
+                    "g": 28,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              [],
+              [
+                {
+                  "type": 1,
+                  "x": 16,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -45,
+                    "npc": 1
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=14, conv=@conv:rooftop_xizzle, b2=88, b3=0, flag=0)\n  if_time(h1=7, m1=0, h2=19, m2=0, group=1, script=0, else_group=2, else_script=2)",
+              "script 2\n  npc_set_talk(npc=1, conv=@conv:rooftop_xizzle, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gimnasio_solar",
+      "name": {
+        "es": "Gimnasio Músculo Solar",
+        "en": "Solar Muscle Gym"
+      },
+      "template": 12,
+      "alias": 12,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "GimnasioSolar",
+        "floor_y": 0.0,
+        "size": [
+          104,
+          28,
+          92
+        ],
+        "sun": [
+          0.45,
+          0.88,
+          0.3
+        ],
+        "ambient": 0.66,
+        "floor": {
+          "tex": "carpet",
+          "c1": "#2860a8",
+          "c2": "#1e4c88",
+          "c3": "#f8d038",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "stripes",
+          "c1": "#f0ece0",
+          "c2": "#e87828",
+          "c3": "#2860a8",
+          "trim_color": "#e87828",
+          "uv": [
+            6,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "metal",
+          "c1": "#dce2ea",
+          "c2": "#c4ccd8",
+          "c3": "#98a4b4",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "TrainingMat",
+            "pos": [
+              0,
+              0.25,
+              -4
+            ],
+            "size": [
+              44,
+              0.5,
+              34
+            ],
+            "tex": "checker",
+            "c1": "#e84838",
+            "c2": "#f8c838",
+            "c3": "#202020",
+            "uv": [
+              4,
+              3
+            ],
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            34,
+            180
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 44,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 2,
+                    "object": 8,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 40,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:parque_autobuses",
+                    "entry": 2,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 0,
+                  "y": 1,
+                  "z": -18,
+                  "fields": {
+                    "angle_deg": 0,
+                    "npc": 19
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 183
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 183
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -24,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 183
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 183
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -34,
+                  "y": 1,
+                  "z": 20,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 178
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 34,
+                  "y": 1,
+                  "z": 20,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 197
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 18,
+                  "y": 1,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 246
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -18,
+                  "y": 1,
+                  "z": -36,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 247
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 22,
+                  "z": 0,
+                  "fields": {
+                    "radius": 68,
+                    "r": 31,
+                    "g": 29,
+                    "b": 25
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  npc_set_talk(npc=19, conv=@conv:gym_comp, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=45, npc=19, script=2)",
+              "script 2\n  money_add(amount=500)\n  message(msg=@msg:gym_reward, script=0, queued=1)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "complejo_omega",
+      "name": {
+        "es": "Complejo Omega (Ratman)",
+        "en": "Omega Complex (Ratman HQ)"
+      },
+      "template": 0,
+      "alias": 0,
+      "price": 0,
+      "score": 0,
+      "scene": {
+        "name": "ComplejoOmega",
+        "floor_y": 0.0,
+        "size": [
+          116,
+          32,
+          104
+        ],
+        "sun": [
+          0.35,
+          0.9,
+          0.25
+        ],
+        "ambient": 0.56,
+        "floor": {
+          "tex": "circuit",
+          "c1": "#181828",
+          "c2": "#ff3848",
+          "c3": "#40e8ff",
+          "uv": [
+            7,
+            6
+          ]
+        },
+        "walls": {
+          "tex": "metal",
+          "c1": "#2a3040",
+          "c2": "#1c202e",
+          "c3": "#ff4048",
+          "trim_color": "#ff3848",
+          "uv": [
+            7,
+            2
+          ]
+        },
+        "ceiling": {
+          "tex": "circuit",
+          "c1": "#121420",
+          "c2": "#38c8ff",
+          "c3": "#ff4048",
+          "uv": [
+            4,
+            4
+          ]
+        },
+        "parts": [
+          {
+            "shape": "box",
+            "name": "OmegaCore",
+            "pos": [
+              0,
+              10,
+              -38
+            ],
+            "size": [
+              36,
+              20,
+              10
+            ],
+            "tex": "neon",
+            "c1": "#181030",
+            "c2": "#ff3040",
+            "c3": "#40f0ff",
+            "uv": [
+              4,
+              2
+            ]
+          },
+          {
+            "shape": "cyl",
+            "name": "CorePillarL",
+            "pos": [
+              -32,
+              15,
+              -20
+            ],
+            "r": 3.0,
+            "h": 30,
+            "tex": "neon",
+            "c1": "#201838",
+            "c2": "#40e8ff",
+            "c3": "#ff4050",
+            "tag": "nocol"
+          },
+          {
+            "shape": "cyl",
+            "name": "CorePillarR",
+            "pos": [
+              32,
+              15,
+              -20
+            ],
+            "r": 3.0,
+            "h": 30,
+            "tex": "neon",
+            "c1": "#201838",
+            "c2": "#40e8ff",
+            "c3": "#ff4050",
+            "tag": "nocol"
+          }
+        ]
+      },
+      "layout": {
+        "entries": [
+          [
+            0,
+            0,
+            1,
+            38,
+            180
+          ],
+          [
+            1,
+            -38,
+            1,
+            0,
+            90
+          ]
+        ],
+        "blocks": [
+          {
+            "groups": [
+              [
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 50,
+                  "fields": {
+                    "angle_deg": 180,
+                    "dest": "@loc:sector_51",
+                    "entry": 1,
+                    "object": 29,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 0,
+                  "y": 0,
+                  "z": 46,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:sector_51",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -54,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:bunker_42",
+                    "entry": 1,
+                    "object": 23,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -50,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:bunker_42",
+                    "entry": 1,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": -14,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": 30,
+                    "npc": 39
+                  }
+                },
+                {
+                  "type": 1,
+                  "x": 14,
+                  "y": 1,
+                  "z": -14,
+                  "fields": {
+                    "angle_deg": -30,
+                    "npc": 15
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": -18,
+                  "fields": {
+                    "angle_deg": 0,
+                    "prop": 53
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": 45,
+                    "prop": 5
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -34,
+                  "fields": {
+                    "angle_deg": -45,
+                    "prop": 5
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -38,
+                  "y": 1,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 47
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 38,
+                  "y": 1,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 48
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 0,
+                  "y": 1,
+                  "z": 20,
+                  "fields": {
+                    "angle_deg": 180,
+                    "prop": 46
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": 36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": -90,
+                    "prop": 103
+                  }
+                },
+                {
+                  "type": 2,
+                  "x": -36,
+                  "y": 1,
+                  "z": -4,
+                  "fields": {
+                    "angle_deg": 90,
+                    "prop": 52
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 24,
+                  "z": -10,
+                  "fields": {
+                    "radius": 75,
+                    "r": 31,
+                    "g": 18,
+                    "b": 24
+                  }
+                },
+                {
+                  "type": 5,
+                  "x": 0,
+                  "y": 18,
+                  "z": 20,
+                  "fields": {
+                    "radius": 55,
+                    "r": 20,
+                    "g": 28,
+                    "b": 31
+                  }
+                }
+              ]
+            ],
+            "scripts": [
+              "script 1\n  nop_0b()"
+            ]
+          },
+          {
+            "groups": [
+              []
+            ],
+            "scripts": [
+              "script 1\n  if_flag(flag=@flag:omega_finale_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 2\n  set_flag(flag=@flag:omega_finale_done, value=1)\n  money_add(amount=1500)\n  npc_set_talk(npc=15, conv=@conv:omega_finale, b2=88, b3=0, flag=0)\n  npc_set_talk(npc=39, conv=@conv:omega_finale, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:omega_finale, group=1, script=3)",
+              "script 3\n  message(msg=@msg:omega_reward, script=0, queued=1)",
+              "script 4\n  npc_set_talk(npc=15, conv=@conv:omega_finale, b2=88, b3=0, flag=0)\n  npc_set_talk(npc=39, conv=@conv:omega_finale, b2=88, b3=0, flag=0)"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "boot_tests": [
+    {
+      "tag": "hospital",
+      "location": "@loc:hospital_rarezas",
+      "entry": 0
+    },
+    {
+      "tag": "supermercado",
+      "location": "@loc:supermercado_mercado",
+      "entry": 0
+    },
+    {
+      "tag": "ruinas",
+      "location": "@loc:ruinas_desierto",
+      "entry": 0
+    },
+    {
+      "tag": "azotea",
+      "location": "@loc:azotea_hotel",
+      "entry": 0
+    },
+    {
+      "tag": "omega",
+      "location": "@loc:complejo_omega",
+      "entry": 0
+    }
+  ]
+}

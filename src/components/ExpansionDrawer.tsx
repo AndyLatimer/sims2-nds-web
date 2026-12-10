@@ -5,6 +5,7 @@ import {
   Home,
   Layers,
   RefreshCw,
+  Shirt,
   Sparkles,
   Wrench,
   X,
@@ -22,6 +23,7 @@ interface ExpansionDrawerProps {
   onClose: () => void;
   onToggleExpanded: (enabled: boolean) => void;
   onMigrateVanillaSave: () => void;
+  onOpenWardrobe: () => void;
   onOpenDevToolkit: () => void;
 }
 
@@ -61,6 +63,26 @@ const ROUTES_GUIDE = [
     from: 'Desierto (sur → Oasis / oeste → Mina Abandonada)',
     highlight: 'Tu Villa Oasis en el oasis, la Mina con rocas restauradas, el laboratorio alienígena Sector 51 y la escotilla del Búnker 42.',
   },
+  {
+    district: 'Hospital General, Supermercado y Mercado Nocturno',
+    from: 'Avenida de las Rarezas (laterales oeste y este)',
+    highlight: 'Guardia médica con Nieves Pesas (500 $). En el Supermercado: trabajo diurno (07:00–19:00, 350 $) vs Mercado Nocturno clandestino (19:00–07:00) con Giuseppi Ruedi y Tommy el Dedos.',
+  },
+  {
+    district: 'Radio Rareza FM y Gimnasio Músculo Solar',
+    from: 'Parque El Cactus Feliz (puertas oeste y sureste)',
+    highlight: 'Reportaje musical y fotográfico con Marvin Serenata (450 $) y competición atlética con Tanque Reclutas (500 $).',
+  },
+  {
+    district: 'Urbanización Abandonada y Ruinas del Desierto',
+    from: 'Barrio Residencial (oeste) y Oasis (este)',
+    highlight: 'Banda de Vista Cactus (pistas de corrupción municipal) y expedición faraónica con Lord Topo y Horus (650 $).',
+  },
+  {
+    district: 'Azotea Panorámica y Complejo Omega (Gran Final Ratman)',
+    from: 'Ala VIP del Hotel (este → Azotea) y Sector 51 / Búnker 42 → Complejo Omega',
+    highlight: 'Helipuerto del hotel con Alfred Óptimo y cameo nocturno del Emperador Xizzle; desenlace secreto en el Complejo Omega (1.500 $).',
+  },
 ];
 
 export function ExpansionDrawer({
@@ -74,13 +96,14 @@ export function ExpansionDrawer({
   onClose,
   onToggleExpanded,
   onMigrateVanillaSave,
+  onOpenWardrobe,
   onOpenDevToolkit,
 }: ExpansionDrawerProps) {
   if (!open) return null;
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
-      <aside className="drawer" onClick={(e) => e.stopPropagation()}>
+      <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Sparkles size={19} color="#4ade80" />
@@ -252,6 +275,10 @@ export function ExpansionDrawer({
               tus casas.
             </p>
           </div>
+
+          <button type="button" className="btn btn-primary" onClick={onOpenWardrobe}>
+            <Shirt size={15} /> Peluquería y Vestuario CAS en vivo (todas las prendas y RatSim)
+          </button>
 
           {devMode && (
             <button type="button" className="btn btn-amber" onClick={onOpenDevToolkit}>

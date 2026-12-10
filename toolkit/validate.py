@@ -273,6 +273,63 @@ def build_plan(expansions_dir: Path, enabled_ids: list[str] | None = None) -> tu
 
     for pk in packs:
         walk_refs(pk, pk["id"])
+        # Geometric & layout integrity checks on every new location:
+        # 1. type 2 prop ID must fit u8 (0..255)
+        # 2. No entry point may lie inside any type 4 door trigger box (prevents instant bounce-back!)
+        # 3. No solid ground-level scene part may block any entry, door trigger, type-3 trigger, or NPC!
+        for loc in pk.get("new_locations", []):
+            lsym = loc.get("id", "?")
+            sc = loc.get("scene", {})
+            solids = []
+            for p in sc.get("parts", []):
+                if p.get("tag") == "nocol":
+                    continue
+                px, py, pz = p["pos"]
+                if p["shape"] in ("box", "prism"):
+                    hx, hy, hz = p["size"][0] / 2.0, p["size"][1] / 2.0, p["size"][2] / 2.0
+                elif p["shape"] == "cyl":
+                    hx, hy, hz = float(p["r"]), float(p["h"]) / 2.0, float(p["r"])
+                else:
+                    continue
+                if py - hy > 6.0 or py + hy < 0.5:
+                    continue
+                solids.append((p.get("name", "?"), px, pz, hx, hz))
+            lay = loc.get("layout", {})
+            entries = lay.get("entries", [])
+            for ent in entries:
+                eid, ex, ez = ent[0], float(ent[1]), float(ent[3])
+                for nm, px, pz, hx, hz in solids:
+                    if abs(ex - px) < hx + 3.0 and abs(ez - pz) < hz + 3.0:
+                        errors.append(f"{pk['id']}.{lsym}: entry {eid} ({ex},{ez}) blocked by solid part '{nm}'")
+            for bi, blk in enumerate(lay.get("blocks", [])):
+                for gi, grp in enumerate(blk.get("groups", [])):
+                    for ii, it in enumerate(grp):
+                        t = it.get("type")
+                        f = it.get("fields", {})
+                        if t == 2:
+                            pid_num = int(f.get("prop", 0))
+                            if not (0 <= pid_num <= 255):
+                                errors.append(f"{pk['id']}.{lsym} b{bi}g{gi}[{ii}]: type 2 prop {pid_num} out of u8 range 0..255")
+                        elif t == 4:
+                            dx, dz = float(it.get("x", 0)), float(it.get("z", 0))
+                            hx = float(f.get("size_x", 0)) / 2.0
+                            hz = float(f.get("size_z", 0)) / 2.0
+                            for ent in entries:
+                                eid, ex, ey, ez = ent[0], float(ent[1]), float(ent[2]), float(ent[3])
+                                if abs(ex - dx) < hx and abs(ez - dz) < hz:
+                                    errors.append(
+                                        f"{pk['id']}.{lsym}: entry {eid} ({ex},{ez}) overlaps door trigger "
+                                        f"b{bi}g{gi}[{ii}] ({dx},{dz} ±{hx}x{hz} -> {f.get('dest')})"
+                                    )
+                            if f.get("object") == 30:
+                                for nm, px, pz, shx, shz in solids:
+                                    if abs(dx - px) < shx + 2.0 and abs(dz - pz) < shz + 2.0:
+                                        errors.append(f"{pk['id']}.{lsym}: door trigger ({dx},{dz}) blocked by solid part '{nm}'")
+                        elif t in (1, 3):
+                            ix, iz = float(it.get("x", 0)), float(it.get("z", 0))
+                            for nm, px, pz, shx, shz in solids:
+                                if abs(ix - px) < shx + 2.0 and abs(iz - pz) < shz + 2.0:
+                                    errors.append(f"{pk['id']}.{lsym}: item type {t} ({ix},{iz}) blocked by solid part '{nm}'")
 
     plan = {
         "version": "1.0.0",

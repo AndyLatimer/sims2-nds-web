@@ -200,7 +200,7 @@ def main() -> int:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     pub_manifest = {
         "edition": "The Sims 2 DS: Expanded Edition",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "patchFile": "./patches/expanded-edition.bps",
         "patchBytes": len(bps_bytes),
         "patchSha1": hashlib.sha1(bps_bytes).hexdigest(),

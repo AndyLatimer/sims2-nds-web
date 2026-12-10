@@ -6,7 +6,9 @@ import {
   RotateCcw,
   Save,
   Settings,
+  Shirt,
   Sparkles,
+  Wrench,
   X,
 } from 'lucide-react';
 import type {
@@ -31,11 +33,16 @@ interface MobileMenuSheetProps {
   isFullscreen: boolean;
   isIOS: boolean;
   standalone: boolean;
+  expandedActive: boolean;
+  devMode: boolean;
   onClose: () => void;
   onChangeLayout: (layout: ScreenLayout) => void;
   onApplySpeedMode: (mode: 'ultra' | 'balanced' | 'hd') => void;
   onTogglePadStyle: () => void;
   onFlushSram: () => void;
+  onOpenExpansion: () => void;
+  onOpenWardrobe: () => void;
+  onOpenDevToolkit: () => void;
   onOpenSaves: () => void;
   onOpenGuide: () => void;
   onOpenSettings: () => void;
@@ -57,11 +64,16 @@ export function MobileMenuSheet({
   isFullscreen,
   isIOS,
   standalone,
+  expandedActive,
+  devMode,
   onClose,
   onChangeLayout,
   onApplySpeedMode,
   onTogglePadStyle,
   onFlushSram,
+  onOpenExpansion,
+  onOpenWardrobe,
+  onOpenDevToolkit,
   onOpenSaves,
   onOpenGuide,
   onOpenSettings,
@@ -143,6 +155,23 @@ export function MobileMenuSheet({
 
         <div className="sheet-section-label">Partida y Mando</div>
         <div className="sheet-action-grid">
+          <button
+            type="button"
+            className={`sheet-tile ${expandedActive ? 'accent' : ''}`}
+            onClick={run(onOpenExpansion)}
+          >
+            <Sparkles size={19} />
+            <span>{expandedActive ? 'Expanded v2.0' : 'Expansiones'}</span>
+          </button>
+          <button
+            type="button"
+            className="sheet-tile"
+            disabled={!emulatorReady}
+            onClick={run(onOpenWardrobe)}
+          >
+            <Shirt size={19} />
+            <span>Vestuario CAS</span>
+          </button>
           <button type="button" className="sheet-tile accent" onClick={run(onOpenSaves)}>
             <Save size={19} />
             <span>Partidas (6 ranuras)</span>
@@ -167,6 +196,12 @@ export function MobileMenuSheet({
             <BookOpen size={19} />
             <span>Guía y controles</span>
           </button>
+          {devMode && (
+            <button type="button" className="sheet-tile" onClick={run(onOpenDevToolkit)}>
+              <Wrench size={19} />
+              <span>Dev Toolkit</span>
+            </button>
+          )}
           {canFullscreen ? (
             <button type="button" className="sheet-tile" onClick={run(onToggleFullscreen)}>
               {isFullscreen ? <Minimize2 size={19} /> : <Maximize2 size={19} />}

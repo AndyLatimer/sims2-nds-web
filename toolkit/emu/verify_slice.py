@@ -56,6 +56,7 @@ def verify_boot_loc(rom_path: str, expected_loc: int, out_dir: str, tag: str) ->
     h.run(15)
     loc_after = read_world_loc(h)
     shot3 = h.shot(os.path.join(out_dir, f"{tag}_moved.png"))
+    h.cleanup()
     return {
         "tag": tag,
         "expected_loc": expected_loc,
@@ -72,17 +73,26 @@ def main() -> int:
     ev = root / "build" / "evidence" / "verify"
     ev.mkdir(parents=True, exist_ok=True)
 
+    def _fast_exit(rc: int) -> None:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        if sys.platform == "win32":
+            import ctypes
+            ctypes.windll.kernel32.TerminateProcess(ctypes.windll.kernel32.GetCurrentProcess(), rc)
+        os._exit(rc)
+
     # Single-ROM isolated worker mode (DeSmuME native lib is a process singleton!)
     if len(sys.argv) >= 2 and sys.argv[1] == "--title":
         h = Harness(str(root / "build" / "sims2_expanded.nds"))
         h.run(1500)
         title_shot = h.shot(str(ev / "expanded_title.png"))
-        print(json.dumps({"tag": "expanded_title", "ok": True, "shots": [title_shot]}))
-        return 0
+        h.cleanup()
+        print(json.dumps({"tag": "expanded_title", "ok": True, "shots": [title_shot]}), flush=True)
+        _fast_exit(0)
     if len(sys.argv) >= 5 and sys.argv[1] == "--boot":
         res = verify_boot_loc(sys.argv[2], int(sys.argv[3]), str(ev), sys.argv[4])
-        print(json.dumps(res))
-        return 0 if res["ok"] else 1
+        print(json.dumps(res), flush=True)
+        _fast_exit(0 if res["ok"] else 1)
 
     results = []
     p = subprocess.run([sys.executable, __file__, "--title"], capture_output=True, text=True)

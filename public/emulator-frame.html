@@ -1048,14 +1048,24 @@
                   writeU32(wAddr, word);
                 } else if (msg.type === 'DEV_SET_APPEARANCE' && statePtr >= 0x02000000 && statePtr < 0x023f0000) {
                   const rec = statePtr + 0x47ac;
-                  if (typeof msg.hairNode === 'number') writeU8(rec + 0x1c, Math.max(1, Math.min(8, msg.hairNode)));
-                  if (typeof msg.hairColor === 'number') writeU16(rec + 0x16, Math.max(0, Math.min(7, msg.hairColor)));
+                  if (typeof msg.simModel === 'number' && msg.simModel >= 57 && msg.simModel <= 60) {
+                    writeU32(statePtr + 0x47d0, msg.simModel);
+                  }
+                  if (typeof msg.headTex === 'number') writeU16(rec + 0x00, msg.headTex & 0xffff);
+                  if (typeof msg.torsoTex === 'number') writeU16(rec + 0x02, msg.torsoTex & 0xffff);
+                  if (typeof msg.legsTex === 'number') writeU16(rec + 0x04, msg.legsTex & 0xffff);
+                  if (typeof msg.topColor === 'number') writeU16(rec + 0x06, Math.max(0, Math.min(19, msg.topColor)));
+                  if (typeof msg.bottomColor === 'number') writeU16(rec + 0x08, Math.max(0, Math.min(19, msg.bottomColor)));
+                  if (typeof msg.bottomColor2 === 'number') writeU16(rec + 0x0a, Math.max(0, Math.min(31, msg.bottomColor2)));
+                  if (typeof msg.topColor2 === 'number') writeU16(rec + 0x0c, Math.max(0, Math.min(19, msg.topColor2)));
                   if (typeof msg.skinTone === 'number') {
                     writeU16(rec + 0x12, Math.max(0, Math.min(3, msg.skinTone)));
                     writeU16(rec + 0x14, Math.max(0, Math.min(11, msg.skinTone)));
                   }
-                  if (typeof msg.topColor === 'number') writeU16(rec + 0x06, Math.max(0, Math.min(19, msg.topColor)));
-                  if (typeof msg.bottomColor === 'number') writeU16(rec + 0x08, Math.max(0, Math.min(19, msg.bottomColor)));
+                  if (typeof msg.hairColor === 'number') writeU16(rec + 0x16, Math.max(0, Math.min(7, msg.hairColor)));
+                  if (typeof msg.hairNode === 'number') writeU8(rec + 0x1c, Math.max(1, Math.min(8, msg.hairNode)));
+                  if (typeof msg.torsoNode === 'number') writeU8(rec + 0x1d, Math.max(14, Math.min(16, msg.torsoNode)));
+                  if (typeof msg.legsNode === 'number') writeU8(rec + 0x1e, Math.max(10, Math.min(13, msg.legsNode)));
                   // Ensure custom appearance bit is set and reload current room to apply visually
                   writeU8(statePtr, readU8(statePtr) | 1);
                   if (msg.reloadRoom && worldPtr >= 0x02000000 && gamePtr >= 0x02000000) {

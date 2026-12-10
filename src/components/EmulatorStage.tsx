@@ -46,11 +46,19 @@ export interface EmulatorStageHandle {
   devSetMoney: (amount: number) => Promise<LiveDevTelemetry | null>;
   devSetFlag: (flag: number, value: boolean) => Promise<LiveDevTelemetry | null>;
   devSetAppearance: (opts: {
+    simModel?: number;
+    headTex?: number;
+    torsoTex?: number;
+    legsTex?: number;
     hairNode?: number;
+    torsoNode?: number;
+    legsNode?: number;
     hairColor?: number;
     skinTone?: number;
     topColor?: number;
+    topColor2?: number;
     bottomColor?: number;
+    bottomColor2?: number;
     reloadRoom?: boolean;
   }) => Promise<LiveDevTelemetry | null>;
 }

@@ -7,6 +7,7 @@ import {
 } from './components/EmulatorStage';
 import { ExpansionDrawer } from './components/ExpansionDrawer';
 import { GuideDrawer } from './components/GuideDrawer';
+import { WardrobeDrawer } from './components/WardrobeDrawer';
 import { MobileMenuSheet } from './components/MobileMenuSheet';
 import { PhoneAccessModal } from './components/PhoneAccessModal';
 import { RomLoader } from './components/RomLoader';
@@ -109,7 +110,7 @@ export function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const [activeDrawer, setActiveDrawer] = useState<
-    'saves' | 'guide' | 'settings' | 'expansion' | 'dev' | null
+    'saves' | 'guide' | 'settings' | 'expansion' | 'wardrobe' | 'dev' | null
   >(null);
   const [storageStatus, setStorageStatus] = useState<StorageStatus>({
     localDiskAvailable: false,
@@ -927,6 +928,7 @@ export function App() {
                 stageRef.current?.setFastForward(next);
               }}
               onOpenExpansion={() => setActiveDrawer('expansion')}
+              onOpenWardrobe={() => setActiveDrawer('wardrobe')}
               onOpenDevToolkit={() => setActiveDrawer('dev')}
               onOpenSaves={() => setActiveDrawer('saves')}
               onOpenGuide={() => setActiveDrawer('guide')}
@@ -1045,6 +1047,8 @@ export function App() {
             isFullscreen={isFullscreen}
             isIOS={device.isIOS}
             standalone={device.standalone}
+            expandedActive={expandedActive}
+            devMode={Boolean(settings.devMode)}
             onClose={() => setMenuOpen(false)}
             onChangeLayout={handleChangeLayout}
             onApplySpeedMode={(mode) => {
@@ -1090,6 +1094,9 @@ export function App() {
               )
             }
             onFlushSram={handleFlushSram}
+            onOpenExpansion={() => setActiveDrawer('expansion')}
+            onOpenWardrobe={() => setActiveDrawer('wardrobe')}
+            onOpenDevToolkit={() => setActiveDrawer('dev')}
             onOpenSaves={() => setActiveDrawer('saves')}
             onOpenGuide={() => setActiveDrawer('guide')}
             onOpenSettings={() => setActiveDrawer('settings')}
@@ -1141,7 +1148,18 @@ export function App() {
             onClose={() => setActiveDrawer(null)}
             onToggleExpanded={handleToggleExpanded}
             onMigrateVanillaSave={handleMigrateVanillaSave}
+            onOpenWardrobe={() => setActiveDrawer('wardrobe')}
             onOpenDevToolkit={() => setActiveDrawer('dev')}
+          />
+
+          <WardrobeDrawer
+            open={activeDrawer === 'wardrobe'}
+            emulatorReady={emulatorReady}
+            onClose={() => setActiveDrawer(null)}
+            onReadState={() => stageRef.current?.devReadState() ?? Promise.resolve(null)}
+            onApplyAppearance={(opts) =>
+              stageRef.current?.devSetAppearance(opts) ?? Promise.resolve(null)
+            }
           />
 
           <DevToolkitDrawer

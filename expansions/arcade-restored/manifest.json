@@ -344,23 +344,23 @@
                     "entry": 0,
                     "object": 1,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 44,
+                  "y": 0,
+                  "z": 42,
                   "fields": {
                     "angle_deg": 0,
                     "dest": 24,
                     "entry": 0,
                     "object": 30,
-                    "size_x": 14,
-                    "size_y": 3,
-                    "size_z": 8
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -596,11 +596,11 @@
           "block": 0,
           "group": 0,
           "type": 2,
-          "x": -22,
+          "x": 38,
           "y": 1,
-          "z": 52,
+          "z": 20,
           "fields": {
-            "angle_deg": 0,
+            "angle_deg": 180,
             "prop": 174
           }
         },
@@ -616,26 +616,26 @@
             "dest": "@loc:neon_arcade",
             "entry": 0,
             "object": 1,
-            "size_x": 14,
-            "size_y": 3,
-            "size_z": 14
+            "size_x": 16,
+            "size_y": 6,
+            "size_z": 16
           }
         },
         {
           "block": 0,
           "group": 0,
           "type": 4,
-          "x": -41,
-          "y": 1,
+          "x": -39,
+          "y": 0,
           "z": 20,
           "fields": {
             "angle_deg": 0,
             "dest": "@loc:neon_arcade",
             "entry": 0,
             "object": 30,
-            "size_x": 8,
-            "size_y": 3,
-            "size_z": 12
+            "size_x": 14,
+            "size_y": 8,
+            "size_z": 18
           }
         }
       ]

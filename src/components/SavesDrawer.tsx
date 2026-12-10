@@ -9,6 +9,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { inspectSramBytes } from '../lib/sramInspector';
 import type { SaveSlotRecord, SlotId, SramRecord, StorageStatus } from '../types';
 
 interface SavesDrawerProps {
@@ -74,6 +75,7 @@ export function SavesDrawer({
   const slotMap = new Map<SlotId, SaveSlotRecord>();
   for (const s of slots) slotMap.set(s.slotId, s);
   const quickSlot = slotMap.get('quick');
+  const sramInfo = sram ? inspectSramBytes(sram.data) : null;
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
@@ -107,6 +109,16 @@ export function SavesDrawer({
                   Último guardado: <strong>{formatDate(sram.updatedAt)}</strong> (
                   {formatKb(sram.byteLength)}). Se sincroniza automáticamente al guardar dentro
                   del juego y cada pocos segundos.
+                  {sramInfo && (
+                    <div style={{ marginTop: 6, fontSize: '0.74rem', color: '#86efac' }}>
+                      Inspector SRAM: formato <code>{sramInfo.format}</code> · ocupación{' '}
+                      <strong>{sramInfo.occupancyPercent}%</strong> (
+                      {sramInfo.hasSaveData ? 'con datos activos' : 'vacía'})
+                      {sramInfo.detectedProfiles.length > 0 && (
+                        <> · perfiles: {sramInfo.detectedProfiles.slice(0, 3).join(', ')}</>
+                      )}
+                    </div>
+                  )}
                 </>
               ) : (
                 <>

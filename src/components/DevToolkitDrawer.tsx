@@ -120,7 +120,7 @@ export function DevToolkitDrawer({
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
-      <aside className="drawer" onClick={(e) => e.stopPropagation()}>
+      <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Wrench size={18} color="#fcd34d" />

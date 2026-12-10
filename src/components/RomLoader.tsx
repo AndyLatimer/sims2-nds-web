@@ -55,10 +55,11 @@ export function RomLoader({
           <div>
             <h1>Los Sims 2 DS · Expanded Edition</h1>
             <p>
-              Edición ampliada y modernizada en <strong>Español</strong> con <strong>+22 nuevas
-              localizaciones 3D</strong>, sistema de <strong>vivienda propia</strong>, nuevas alas
-              del hotel, misiones inéditas y los <strong>3 juegos recreativos restaurados</strong>.
-              El parche BPS se aplica localmente sobre tu copia legal europea (ASJP).
+              Edición ampliada y modernizada en <strong>Español</strong> con <strong>+30 nuevas
+              localizaciones 3D</strong> (63 en total), sistema de <strong>vivienda propia</strong>,
+              nuevas alas del hotel, simulación día/noche, peluquería CAS y los{' '}
+              <strong>3 juegos recreativos restaurados</strong>. El parche BPS se aplica
+              localmente sobre tu copia legal europea (ASJP).
             </p>
           </div>
         </div>

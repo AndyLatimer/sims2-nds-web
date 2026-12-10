@@ -1,9 +1,9 @@
 {
   "edition": "The Sims 2 DS: Expanded Edition",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "patchFile": "./patches/expanded-edition.bps",
-  "patchBytes": 2385030,
-  "patchSha1": "7fe705902b24b8798681c8387843bfd0201b67fb",
+  "patchBytes": 2473871,
+  "patchSha1": "6155b22e5d4ff6e43b41eb2f0582798f7ddd3941",
   "baseRom": {
     "gameCode": "ASJP",
     "region": "Europe (En,Fr,De,Es,It)",
@@ -11,12 +11,12 @@
     "crc32": "9f04ae42"
   },
   "stats": {
-    "packs": 4,
-    "newLocations": 22,
+    "packs": 5,
+    "newLocations": 30,
     "modifiedLocations": 5,
-    "newConversations": 28,
-    "newMessages": 18,
-    "newStrings": 90,
+    "newConversations": 39,
+    "newMessages": 25,
+    "newStrings": 125,
     "arcadeGames": 3,
     "furnitureEdits": 2
   },
@@ -71,6 +71,19 @@
         "3 viviendas propias adquiribles: Villa Oasis (600 $), Apartamento Mirador (950 $) y Búnker 42 (1200 $)",
         "Mobiliario completamente funcional: camas, duchas, retretes, neveras, televisores, ordenadores y estéreos",
         "Mejora permanente de decoración de lujo en la Boutique Estilo Rareza (400 $)"
+      ]
+    },
+    {
+      "id": "strangetown-finale",
+      "name": "Gran Expansión: Hospital, Mercado, Ruinas y Complejo Omega",
+      "category": "expansion",
+      "description": "Completa las 30 localizaciones nuevas del motor (63 en total) añadiendo el Hospital General, Supermercado y Mercado Nocturno (con rutina día/noche y carrito descartado restaurado), Urbanización Abandonada, Ruinas del Desierto, Radio Rareza FM, Azotea Panorámica del Hotel, Gimnasio Músculo Solar y el Complejo Gubernamental Omega con el gran desenlace secreto de Ratman.",
+      "version": "2.0.0",
+      "highlights": [
+        "8 nuevas localizaciones 3D hasta el límite de 63 mapas totales del motor",
+        "Simulación horaria día/noche (if_time): Supermercado diurno vs Mercado Nocturno clandestino y visitantes nocturnos",
+        "Profesiones adicionales: Médico/Enfermero, Dependiente, Fotógrafo/Locutor y Competición Atlética",
+        "Gran desenlace secreto en el Complejo Omega (1.500 $) con los archivos ocultos de Ratman y Emperador Xizzle"
       ]
     }
   ],
@@ -228,6 +241,62 @@
       "name": "Búnker Subterráneo 42",
       "price": 0,
       "score": 0
+    },
+    {
+      "id": 56,
+      "sym": "hospital_rarezas",
+      "name": "Hospital General",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 57,
+      "sym": "supermercado_mercado",
+      "name": "Supermercado y Mercado",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 58,
+      "sym": "urbanizacion_abandonada",
+      "name": "Urbanización Abandonada",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 59,
+      "sym": "ruinas_desierto",
+      "name": "Ruinas del Desierto",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 60,
+      "sym": "radio_rareza",
+      "name": "Radio Rareza FM",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 61,
+      "sym": "azotea_hotel",
+      "name": "Azotea Panorámica",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 62,
+      "sym": "gimnasio_solar",
+      "name": "Gimnasio Músculo Solar",
+      "price": 0,
+      "score": 0
+    },
+    {
+      "id": 63,
+      "sym": "complejo_omega",
+      "name": "Complejo Omega (Ratman)",
+      "price": 0,
+      "score": 0
     }
   ],
   "arcadeGames": [
@@ -254,6 +323,7 @@
     "locations": {
       "apartamento_mirador": 54,
       "avenida_rarezas": 41,
+      "azotea_hotel": 61,
       "barrio_residencial": 52,
       "biblioteca_clinica": 49,
       "boutique_estilo": 48,
@@ -261,6 +331,9 @@
       "cementerio_rarezas": 51,
       "club_plumbob": 37,
       "comisaria_alguacil": 50,
+      "complejo_omega": 63,
+      "gimnasio_solar": 62,
+      "hospital_rarezas": 56,
       "hotel_cafeteria": 36,
       "hotel_spa_clinic": 38,
       "hotel_vip_wing": 40,
@@ -268,11 +341,15 @@
       "neon_arcade": 39,
       "oasis_palmeras": 44,
       "parque_autobuses": 43,
+      "radio_rareza": 60,
       "restaurante_cactus": 47,
+      "ruinas_desierto": 59,
       "sector_51": 46,
       "suite_ciber": 35,
       "suite_oasis_real": 34,
+      "supermercado_mercado": 57,
       "taller_jebediah": 42,
+      "urbanizacion_abandonada": 58,
       "villa_oasis": 53
     },
     "flags": {
@@ -280,6 +357,7 @@
       "cafe_job_done": 91,
       "club_party_done": 78,
       "ghost_hunt_done": 92,
+      "hospital_job_done": 44,
       "hotel_staff_hired": 77,
       "house_apt_luxury": 25,
       "house_apt_owned": 24,
@@ -290,7 +368,9 @@
       "neon_arcade_welcome": 74,
       "neon_tourney_won": 75,
       "oasis_visitor_invited": 29,
+      "omega_finale_done": 12,
       "ratman_archive_found": 80,
+      "ruins_treasure_done": 63,
       "sector51_clue": 93,
       "sector51_solved": 94,
       "spa_vip_done": 79,

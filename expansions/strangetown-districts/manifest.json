@@ -591,6 +591,20 @@
             1,
             14,
             -90
+          ],
+          [
+            6,
+            -56,
+            1,
+            -26,
+            90
+          ],
+          [
+            7,
+            56,
+            1,
+            -26,
+            -90
           ]
         ],
         "blocks": [
@@ -608,23 +622,23 @@
                     "entry": 1,
                     "object": 21,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 60,
+                  "y": 0,
+                  "z": 58,
                   "fields": {
                     "angle_deg": 0,
                     "dest": 5,
                     "entry": 1,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -638,23 +652,23 @@
                     "entry": 0,
                     "object": 19,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": -44,
-                  "y": 1,
-                  "z": -60,
+                  "x": -46,
+                  "y": 0,
+                  "z": -58,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:restaurante_cactus",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -668,23 +682,23 @@
                     "entry": 0,
                     "object": 21,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": -60,
+                  "y": 0,
+                  "z": -58,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:boutique_estilo",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -698,23 +712,23 @@
                     "entry": 0,
                     "object": 11,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 44,
-                  "y": 1,
-                  "z": -60,
+                  "x": 46,
+                  "y": 0,
+                  "z": -58,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:comisaria_alguacil",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -728,23 +742,23 @@
                     "entry": 0,
                     "object": 2,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": -70,
-                  "y": 1,
-                  "z": 12,
+                  "x": -68,
+                  "y": 0,
+                  "z": 14,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:biblioteca_clinica",
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -758,23 +772,83 @@
                     "entry": 0,
                     "object": 9,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 70,
-                  "y": 1,
-                  "z": 12,
+                  "x": 68,
+                  "y": 0,
+                  "z": 14,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:barrio_residencial",
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -72,
+                  "y": 0,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:hospital_rarezas",
+                    "entry": 0,
+                    "object": 8,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -68,
+                  "y": 0,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:hospital_rarezas",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 72,
+                  "y": 0,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:supermercado_mercado",
+                    "entry": 0,
+                    "object": 21,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 68,
+                  "y": 0,
+                  "z": -26,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:supermercado_mercado",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -1044,23 +1118,23 @@
                     "entry": 5,
                     "object": 24,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 42,
+                  "y": 0,
+                  "z": 40,
                   "fields": {
                     "angle_deg": 0,
                     "dest": 5,
                     "entry": 5,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -1074,14 +1148,14 @@
                     "entry": 0,
                     "object": 26,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 46,
-                  "y": 1,
+                  "x": 44,
+                  "y": 0,
                   "z": 0,
                   "fields": {
                     "angle_deg": 0,
@@ -1089,8 +1163,8 @@
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -1402,6 +1476,20 @@
             1,
             38,
             180
+          ],
+          [
+            1,
+            -44,
+            1,
+            -16,
+            90
+          ],
+          [
+            2,
+            44,
+            1,
+            22,
+            -90
           ]
         ],
         "blocks": [
@@ -1419,23 +1507,23 @@
                     "entry": 7,
                     "object": 9,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 52,
+                  "y": 0,
+                  "z": 50,
                   "fields": {
                     "angle_deg": 0,
                     "dest": 5,
                     "entry": 7,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -1449,23 +1537,23 @@
                     "entry": 0,
                     "object": 21,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": -20,
-                  "y": 1,
-                  "z": -50,
+                  "x": -22,
+                  "y": 0,
+                  "z": -48,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:avenida_rarezas",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -1479,23 +1567,23 @@
                     "entry": 0,
                     "object": 13,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 20,
-                  "y": 1,
-                  "z": -50,
+                  "x": 22,
+                  "y": 0,
+                  "z": -48,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:oasis_palmeras",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -1509,23 +1597,83 @@
                     "entry": 0,
                     "object": 26,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 56,
-                  "y": 1,
-                  "z": -14,
+                  "x": 54,
+                  "y": 0,
+                  "z": -16,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:cementerio_rarezas",
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -58,
+                  "y": 0,
+                  "z": -16,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:radio_rareza",
+                    "entry": 0,
+                    "object": 20,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -54,
+                  "y": 0,
+                  "z": -16,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:radio_rareza",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 58,
+                  "y": 0,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:gimnasio_solar",
+                    "entry": 0,
+                    "object": 8,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 54,
+                  "y": 0,
+                  "z": 22,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:gimnasio_solar",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -1840,6 +1988,13 @@
             1,
             -36,
             0
+          ],
+          [
+            2,
+            46,
+            1,
+            0,
+            -90
           ]
         ],
         "blocks": [
@@ -1857,23 +2012,23 @@
                     "entry": 0,
                     "object": 26,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 54,
+                  "y": 0,
+                  "z": 52,
                   "fields": {
                     "angle_deg": 0,
                     "dest": 9,
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -1887,14 +2042,14 @@
                     "entry": 0,
                     "object": 13,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": -60,
-                  "y": 1,
+                  "x": -58,
+                  "y": 0,
                   "z": 0,
                   "fields": {
                     "angle_deg": 0,
@@ -1902,8 +2057,38 @@
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 62,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:ruinas_desierto",
+                    "entry": 0,
+                    "object": 28,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 58,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:ruinas_desierto",
+                    "entry": 0,
+                    "object": 30,
+                    "size_x": 12,
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -2016,23 +2201,23 @@
                     "entry": 0,
                     "object": 15,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": -54,
+                  "y": 0,
+                  "z": -52,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:villa_oasis",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 }
               ]
@@ -2240,23 +2425,23 @@
                     "entry": 0,
                     "object": 28,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 48,
+                  "y": 0,
+                  "z": 46,
                   "fields": {
                     "angle_deg": 0,
                     "dest": 9,
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -2270,23 +2455,23 @@
                     "entry": 0,
                     "object": 7,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": -48,
+                  "y": 0,
+                  "z": -46,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:sector_51",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -2300,14 +2485,14 @@
                     "entry": 0,
                     "object": 26,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": -52,
-                  "y": 1,
+                  "x": -50,
+                  "y": 0,
                   "z": 0,
                   "fields": {
                     "angle_deg": 0,
@@ -2315,8 +2500,8 @@
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -2421,14 +2606,14 @@
                     "entry": 0,
                     "object": 23,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 52,
-                  "y": 1,
+                  "x": 50,
+                  "y": 0,
                   "z": 0,
                   "fields": {
                     "angle_deg": 0,
@@ -2436,8 +2621,8 @@
                     "entry": 0,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 }
               ]
@@ -2568,6 +2753,13 @@
             1,
             36,
             180
+          ],
+          [
+            1,
+            36,
+            1,
+            0,
+            -90
           ]
         ],
         "blocks": [
@@ -2585,23 +2777,53 @@
                     "entry": 1,
                     "object": 7,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 44,
+                  "y": 0,
+                  "z": 42,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:mina_abandonada",
                     "entry": 1,
                     "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 52,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": -90,
+                    "dest": "@loc:complejo_omega",
+                    "entry": 0,
+                    "object": 29,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": 48,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:complejo_omega",
+                    "entry": 0,
+                    "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -2839,23 +3061,23 @@
                     "entry": 1,
                     "object": 19,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 40,
+                  "y": 0,
+                  "z": 38,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:avenida_rarezas",
                     "entry": 1,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -3099,23 +3321,23 @@
                     "entry": 2,
                     "object": 21,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 42,
+                  "y": 0,
+                  "z": 40,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:avenida_rarezas",
                     "entry": 2,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -3357,23 +3579,23 @@
                     "entry": 4,
                     "object": 2,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 42,
+                  "y": 0,
+                  "z": 40,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:avenida_rarezas",
                     "entry": 4,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -3599,23 +3821,23 @@
                     "entry": 3,
                     "object": 11,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 39,
+                  "y": 0,
+                  "z": 37,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:avenida_rarezas",
                     "entry": 3,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -3899,23 +4121,23 @@
                     "entry": 0,
                     "object": 26,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 48,
+                  "y": 0,
+                  "z": 46,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:parque_autobuses",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -3929,14 +4151,14 @@
                     "entry": 2,
                     "object": 28,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
-                  "x": 52,
-                  "y": 1,
+                  "x": 50,
+                  "y": 0,
                   "z": 0,
                   "fields": {
                     "angle_deg": 0,
@@ -3944,8 +4166,8 @@
                     "entry": 2,
                     "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -4020,14 +4242,28 @@
           },
           {
             "groups": [
-              []
+              [],
+              [
+                {
+                  "type": 1,
+                  "x": 22,
+                  "y": 1,
+                  "z": 6,
+                  "fields": {
+                    "angle_deg": -45,
+                    "npc": 55
+                  }
+                }
+              ]
             ],
             "scripts": [
-              "script 1\n  if_flag(flag=@flag:ghost_hunt_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 1\n  if_time(h1=7, m1=0, h2=19, m2=0, group=1, script=6, else_group=2, else_script=7)",
               "script 2\n  npc_set_talk(npc=50, conv=@conv:ghost_intro, b2=88, b3=0, flag=0)\n  npc_ask_money(amount=75, npc=50, script=3)",
               "script 3\n  set_flag(flag=@flag:ghost_hunt_done, value=1)\n  money_add(amount=600)\n  npc_set_talk(npc=50, conv=@conv:ghost_done, b2=88, b3=0, flag=0)\n  conversation(conv=@conv:ghost_done, group=1, script=5)",
               "script 4\n  npc_set_talk(npc=50, conv=@conv:ghost_done, b2=88, b3=0, flag=0)",
-              "script 5\n  message(msg=@msg:ghost_reward, script=0, queued=1)"
+              "script 5\n  message(msg=@msg:ghost_reward, script=0, queued=1)",
+              "script 6\n  set_weather(mode=1)\n  if_flag(flag=@flag:ghost_hunt_done, group=1, script=4, else_group=1, else_script=2)",
+              "script 7\n  set_weather(mode=2)\n  if_flag(flag=@flag:ghost_hunt_done, group=1, script=4, else_group=1, else_script=2)"
             ]
           }
         ]
@@ -4050,26 +4286,26 @@
             "dest": "@loc:avenida_rarezas",
             "entry": 0,
             "object": 21,
-            "size_x": 16,
-            "size_y": 3,
-            "size_z": 16
+            "size_x": 22,
+            "size_y": 6,
+            "size_z": 22
           }
         },
         {
           "block": 0,
           "group": 0,
           "type": 4,
-          "x": -538,
-          "y": 16,
+          "x": -534,
+          "y": 15,
           "z": -110,
           "fields": {
             "angle_deg": 0,
             "dest": "@loc:avenida_rarezas",
             "entry": 0,
             "object": 30,
-            "size_x": 10,
-            "size_y": 3,
-            "size_z": 12
+            "size_x": 20,
+            "size_y": 8,
+            "size_z": 20
           }
         },
         {
@@ -4084,9 +4320,9 @@
             "dest": "@loc:taller_jebediah",
             "entry": 0,
             "object": 24,
-            "size_x": 16,
-            "size_y": 3,
-            "size_z": 16
+            "size_x": 22,
+            "size_y": 6,
+            "size_z": 22
           }
         },
         {
@@ -4094,16 +4330,16 @@
           "group": 0,
           "type": 4,
           "x": -220,
-          "y": 2,
-          "z": 24,
+          "y": 1,
+          "z": 20,
           "fields": {
             "angle_deg": 0,
             "dest": "@loc:taller_jebediah",
             "entry": 0,
             "object": 30,
-            "size_x": 12,
-            "size_y": 3,
-            "size_z": 8
+            "size_x": 20,
+            "size_y": 8,
+            "size_z": 20
           }
         },
         {
@@ -4118,9 +4354,9 @@
             "dest": "@loc:parque_autobuses",
             "entry": 0,
             "object": 9,
-            "size_x": 16,
-            "size_y": 3,
-            "size_z": 16
+            "size_x": 22,
+            "size_y": 6,
+            "size_z": 22
           }
         },
         {
@@ -4128,16 +4364,16 @@
           "group": 0,
           "type": 4,
           "x": -520,
-          "y": 16,
-          "z": -168,
+          "y": 15,
+          "z": -164,
           "fields": {
             "angle_deg": 0,
             "dest": "@loc:parque_autobuses",
             "entry": 0,
             "object": 30,
-            "size_x": 12,
-            "size_y": 3,
-            "size_z": 8
+            "size_x": 20,
+            "size_y": 8,
+            "size_z": 20
           }
         },
         {
@@ -4171,9 +4407,9 @@
             "dest": "@loc:oasis_palmeras",
             "entry": 0,
             "object": 13,
-            "size_x": 18,
-            "size_y": 3,
-            "size_z": 18
+            "size_x": 24,
+            "size_y": 6,
+            "size_z": 24
           }
         },
         {
@@ -4181,16 +4417,16 @@
           "group": 0,
           "type": 4,
           "x": 50,
-          "y": 7,
-          "z": 405,
+          "y": 6,
+          "z": 400,
           "fields": {
             "angle_deg": 0,
             "dest": "@loc:oasis_palmeras",
             "entry": 0,
             "object": 30,
-            "size_x": 14,
-            "size_y": 3,
-            "size_z": 10
+            "size_x": 22,
+            "size_y": 8,
+            "size_z": 22
           }
         },
         {
@@ -4205,26 +4441,26 @@
             "dest": "@loc:mina_abandonada",
             "entry": 0,
             "object": 28,
-            "size_x": 18,
-            "size_y": 3,
-            "size_z": 18
+            "size_x": 24,
+            "size_y": 6,
+            "size_z": 24
           }
         },
         {
           "block": 0,
           "group": 0,
           "type": 4,
-          "x": -215,
-          "y": 8,
+          "x": -210,
+          "y": 7,
           "z": 150,
           "fields": {
             "angle_deg": 0,
             "dest": "@loc:mina_abandonada",
             "entry": 0,
             "object": 30,
-            "size_x": 10,
-            "size_y": 3,
-            "size_z": 14
+            "size_x": 22,
+            "size_y": 8,
+            "size_z": 22
           }
         },
         {

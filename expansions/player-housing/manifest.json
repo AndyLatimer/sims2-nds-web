@@ -331,6 +331,13 @@
             1,
             -34,
             0
+          ],
+          [
+            2,
+            -46,
+            1,
+            14,
+            90
           ]
         ],
         "blocks": [
@@ -348,23 +355,53 @@
                     "entry": 5,
                     "object": 9,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 52,
+                  "y": 0,
+                  "z": 50,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:avenida_rarezas",
                     "entry": 5,
                     "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -62,
+                  "y": 0,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:urbanizacion_abandonada",
+                    "entry": 0,
+                    "object": 26,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -58,
+                  "y": 0,
+                  "z": 14,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:urbanizacion_abandonada",
+                    "entry": 0,
+                    "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
@@ -477,23 +514,23 @@
                     "entry": 0,
                     "object": 16,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": -52,
+                  "y": 0,
+                  "z": -50,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:apartamento_mirador",
                     "entry": 0,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 }
               ]
@@ -644,23 +681,23 @@
                     "entry": 1,
                     "object": 15,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 42,
+                  "y": 0,
+                  "z": 40,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:oasis_palmeras",
                     "entry": 1,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -954,23 +991,23 @@
                     "entry": 1,
                     "object": 16,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 40,
+                  "y": 0,
+                  "z": 38,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:barrio_residencial",
                     "entry": 1,
                     "object": 30,
-                    "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
                   }
                 },
                 {
@@ -1222,6 +1259,13 @@
             1,
             34,
             180
+          ],
+          [
+            1,
+            -34,
+            1,
+            0,
+            90
           ]
         ],
         "blocks": [
@@ -1239,23 +1283,53 @@
                     "entry": 3,
                     "object": 23,
                     "size_x": 16,
-                    "size_y": 3,
+                    "size_y": 6,
                     "size_z": 16
                   }
                 },
                 {
                   "type": 4,
                   "x": 0,
-                  "y": 1,
-                  "z": 42,
+                  "y": 0,
+                  "z": 40,
                   "fields": {
                     "angle_deg": 0,
                     "dest": "@loc:mina_abandonada",
                     "entry": 3,
                     "object": 30,
+                    "size_x": 18,
+                    "size_y": 8,
+                    "size_z": 12
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -50,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 90,
+                    "dest": "@loc:complejo_omega",
+                    "entry": 1,
+                    "object": 29,
+                    "size_x": 16,
+                    "size_y": 6,
+                    "size_z": 16
+                  }
+                },
+                {
+                  "type": 4,
+                  "x": -46,
+                  "y": 0,
+                  "z": 0,
+                  "fields": {
+                    "angle_deg": 0,
+                    "dest": "@loc:complejo_omega",
+                    "entry": 1,
+                    "object": 30,
                     "size_x": 12,
-                    "size_y": 3,
-                    "size_z": 10
+                    "size_y": 8,
+                    "size_z": 18
                   }
                 },
                 {
