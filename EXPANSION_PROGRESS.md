@@ -156,3 +156,11 @@ npm run dev
 2. **Inyección de texturas personalizadas de ropa/pelo en `rom.bin` + Overlay 3**: añadir nuevas prendas y sombreros originales al catálogo nativo de *Crear un Sim* y exponerlos también en `WardrobeDrawer.tsx`.
 3. **Remapeo de teclado personalizado y perfiles ultrapanorámicos** en `SettingsDrawer.tsx` + `emulator-frame.html`.
 4. **Parches BPS modulares por paquete**: permitir activar/desactivar paquetes individuales generando o componiendo el parche desde un servidor local de desarrollo.
+
+## 8. Siguiente trabajo acordado con el usuario (2026-12-11)
+
+- Al usuario le gustan las novedades, pero considera raras algunas posiciones y quiere avanzar con cambios más sencillos y pulidos. Las 30 localizaciones añadidas usan escenas 3D procedurales y reutilizan props, modelos y NPCs originales; sus posiciones todavía requieren revisión visual en el emulador.
+- La siguiente idea es una habitación del hotel que puedan alquilar los huéspedes y que genere ingresos. El usuario aclaró que quiere seguir la mecánica que ya existe en el juego original, no inventar un pago único o una renta diaria distinta.
+- Se propuso como piloto reutilizar la **Suite Oasis Real (ID 34)**, ya existente y comprable en el Ayuntamiento. No añadir otra localización: el motor ya está en el límite de **63/63**.
+- **No implementar todavía**: el usuario pidió explícitamente pausar el trabajo y documentar el contexto para retomarlo después. Antes de programar, investigar en el ROM/decompilado cómo funcionan exactamente el alquiler, los huéspedes y los ingresos del juego original; confirmar el flujo esperado y revisar las posiciones de la suite.
+- Estado técnico para retomar: commit desplegado `52dc0d1`; BPS estable de Expanded Edition v2.0, tamaño `2.473.871`, SHA-1 `6155b22e5d4ff6e43b41eb2f0582798f7ddd3941`. Se retiraron las 44 ediciones experimentales de muebles porque dejaban la ROM en blanco al arrancar. La ROM estable volvió a mostrar imagen en DeSmuME; Vitest pasó `15/15`, y las cuatro verificaciones interactivas informaron `ok: true`.
