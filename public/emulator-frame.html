@@ -592,6 +592,9 @@
           const unlockAudio = () => {
             try {
               const emu = getEmulator();
+              if (emu && typeof emu.play === 'function') {
+                try { emu.play(); } catch {}
+              }
               const al = emu && emu.Module && emu.Module.AL;
               if (al && al.contexts) {
                 for (const ctx of Object.values(al.contexts)) {
@@ -637,6 +640,16 @@
 
             const emu = getEmulator();
             if (emu) {
+              setTimeout(() => {
+                try {
+                  if (typeof emu.play === 'function') emu.play();
+                  const al = emu.Module && emu.Module.AL;
+                  const ctx = al && (al.currentCtx?.audioCtx || null);
+                  if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+                    ctx.resume().catch(() => {});
+                  }
+                } catch {}
+              }, 100);
               emu.enableMouseLock = false;
               // Desactiva el polling interno de mando de EmulatorJS para evitar doble pulsación:
               // nuestro hook useGamepad gestiona D-Pad + stick analógico + lápiz táctil + atajos
