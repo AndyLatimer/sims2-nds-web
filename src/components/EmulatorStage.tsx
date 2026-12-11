@@ -464,9 +464,9 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                       Cargando núcleo{' '}
                       <strong>
                         {settings.core === 'desmume2015'
-                          ? 'DeSmuME 2015 Turbo'
+                          ? 'DeSmuME moderno'
                           : settings.core === 'desmume'
-                            ? 'DeSmuME'
+                            ? 'DeSmuME moderno'
                             : 'melonDS'}
                       </strong>{' '}
                       y restaurando tu partida persistente.

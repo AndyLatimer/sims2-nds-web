@@ -1055,29 +1055,29 @@ export function App() {
               if (mode === 'ultra') {
                 handleUpdateSettings(
                   {
-                    core: 'desmume2015',
+                    core: 'desmume',
                     internalResolution: '256x192',
                     shader: 'disabled',
                     frameskip: '2',
                     vsync: false,
                   },
-                  settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                  settings.core !== 'desmume' || settings.internalResolution !== '256x192',
                 );
               } else if (mode === 'balanced') {
                 handleUpdateSettings(
                   {
-                    core: 'desmume2015',
+                    core: 'desmume',
                     internalResolution: '256x192',
                     shader: 'bicubic',
                     frameskip: '1',
                     vsync: false,
                   },
-                  settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                  settings.core !== 'desmume' || settings.internalResolution !== '256x192',
                 );
               } else {
                 handleUpdateSettings(
                   {
-                    core: 'desmume2015',
+                    core: 'desmume',
                     internalResolution: '512x384',
                     shader: '2xScaleHQ.glslp',
                     frameskip: '1',

@@ -430,7 +430,8 @@
           });
 
           window.EJS_player = '#game';
-          window.EJS_core = payload.core || 'desmume2015';
+          window.EJS_core =
+            payload.core === 'desmume2015' ? 'desmume' : (payload.core || 'desmume');
           window.EJS_gameUrl = romFile;
           window.EJS_gameName = payload.gameName || 'Los Sims 2';
           window.EJS_gameID = payload.gameId || 2026;

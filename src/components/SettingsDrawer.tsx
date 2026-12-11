@@ -86,13 +86,13 @@ export function SettingsDrawer({
                 onClick={() =>
                   onUpdateSettings(
                     {
-                      core: 'desmume2015',
+                      core: 'desmume',
                       internalResolution: '256x192',
                       shader: 'disabled',
                       frameskip: '2',
                       vsync: false,
                     },
-                    settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                    settings.core !== 'desmume' || settings.internalResolution !== '256x192',
                   )
                 }
               >
@@ -108,13 +108,13 @@ export function SettingsDrawer({
                 onClick={() =>
                   onUpdateSettings(
                     {
-                      core: 'desmume2015',
+                      core: 'desmume',
                       internalResolution: '256x192',
                       shader: 'bicubic',
                       frameskip: '1',
                       vsync: false,
                     },
-                    settings.core !== 'desmume2015' || settings.internalResolution !== '256x192',
+                    settings.core !== 'desmume' || settings.internalResolution !== '256x192',
                   )
                 }
               >
@@ -128,7 +128,7 @@ export function SettingsDrawer({
                 onClick={() =>
                   onUpdateSettings(
                     {
-                      core: 'desmume2015',
+                      core: 'desmume',
                       internalResolution: '512x384',
                       shader: '2xScaleHQ.glslp',
                       frameskip: '1',
@@ -248,9 +248,6 @@ export function SettingsDrawer({
                   onUpdateSettings({ core: e.target.value as EmulatorCore }, true)
                 }
               >
-                <option value="desmume2015">
-                  DeSmuME 2015 Turbo (Recomendado · Más rápido + Español)
-                </option>
                 <option value="desmume">
                   DeSmuME Moderno (Mayor precisión · Más pesado)
                 </option>
