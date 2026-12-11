@@ -414,6 +414,22 @@
 
         function bootEmulator(payload) {
           if (booted) return;
+          try {
+            const webglProbe = document.createElement('canvas');
+            if (!webglProbe.getContext('webgl2') && !webglProbe.getContext('webgl')) {
+              postToParent({
+                type: 'ERROR',
+                message: 'Este navegador tiene WebGL desactivado o no disponible. Activa aceleración por hardware y vuelve a abrir el juego.',
+              });
+              return;
+            }
+          } catch {
+            postToParent({
+              type: 'ERROR',
+              message: 'No se pudo crear un contexto WebGL. Activa aceleración por hardware en el navegador.',
+            });
+            return;
+          }
           booted = true;
           if (readyTimer) {
             clearInterval(readyTimer);
