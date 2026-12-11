@@ -464,7 +464,7 @@ export const EmulatorStage = forwardRef<EmulatorStageHandle, EmulatorStageProps>
                       Cargando núcleo{' '}
                       <strong>
                         {settings.core === 'desmume2015'
-                          ? 'DeSmuME moderno'
+                          ? 'DeSmuME 2015 Turbo'
                           : settings.core === 'desmume'
                             ? 'DeSmuME moderno'
                             : 'melonDS'}

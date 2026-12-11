@@ -52,6 +52,14 @@
     <div id="game"></div>
     <script>
       (function () {
+        // EmulatorJS puede solicitar Wake Lock incluso en pestañas/headless; no debe abortar Emscripten.
+        try {
+          if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+            navigator.wakeLock.request = function () {
+              return Promise.resolve({ type: 'screen', released: false, release: function () { return Promise.resolve(); } });
+            };
+          }
+        } catch {}
         // 1) Evita que EmulatorJS/Emscripten secuestren u oculten el cursor del ratón en PC (Edge/Chrome/Firefox)
         try {
           const noopLock = function () {
@@ -446,8 +454,7 @@
           });
 
           window.EJS_player = '#game';
-          window.EJS_core =
-            payload.core === 'desmume2015' ? 'desmume' : (payload.core || 'desmume');
+          window.EJS_core = payload.core || 'desmume2015';
           window.EJS_gameUrl = romFile;
           window.EJS_gameName = payload.gameName || 'Los Sims 2';
           window.EJS_gameID = payload.gameId || 2026;

@@ -17,7 +17,7 @@ const STORE_SRAM = 'sram';
 const STORE_SLOTS = 'slots';
 const STORE_SETTINGS = 'settings';
 
-export const CURRENT_SETTINGS_VERSION = 6;
+export const CURRENT_SETTINGS_VERSION = 5;
 
 export function getDefaultSettings(): UserSettings {
   const hasWindow = typeof window !== 'undefined';
@@ -30,8 +30,8 @@ export function getDefaultSettings(): UserSettings {
   const mobile = coarse || !wideScreen;
   return {
     settingsVersion: CURRENT_SETTINGS_VERSION,
-    // DeSmuME moderno evita el fallo WebGL GLctx del núcleo 2015 en navegadores actuales
-    core: 'desmume',
+    // Mantener el núcleo 2015 probado originalmente por el proyecto
+    core: 'desmume2015',
     // Vertical en móvil: dos pantallas limpias apiladas; horizontal/PC: dos pantallas limpias lado a lado (cero duplicados)
     layout: mobile && portrait ? 'top/bottom' : 'left/right',
     pointerType: 'touch',
@@ -244,14 +244,12 @@ export async function loadSettings(): Promise<UserSettings> {
           ? {
               ...defaults,
               ...stored,
-              core: stored.core === 'desmume2015' ? 'desmume' : stored.core,
               gamepadLayout: 'modern',
               gamepadRumble: true,
               settingsVersion: CURRENT_SETTINGS_VERSION,
             }
           : {
               ...defaults,
-              core: stored.core === 'desmume2015' ? 'desmume' : stored.core,
               volume: typeof stored.volume === 'number' ? stored.volume : defaults.volume,
               muted: typeof stored.muted === 'boolean' ? stored.muted : defaults.muted,
               autoSaveIntervalSec:
@@ -267,10 +265,9 @@ export async function loadSettings(): Promise<UserSettings> {
     const merged: UserSettings = {
       ...defaults,
       ...stored,
-      core: stored.core === 'desmume2015' ? 'desmume' : stored.core,
       settingsVersion: CURRENT_SETTINGS_VERSION,
     };
-    if (stored.core === 'desmume2015' || stored.settingsVersion !== CURRENT_SETTINGS_VERSION) {
+    if (stored.settingsVersion !== CURRENT_SETTINGS_VERSION) {
       await saveSettings(merged).catch(() => {});
     }
     return merged;
