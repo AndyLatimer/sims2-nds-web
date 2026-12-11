@@ -2,8 +2,8 @@
   "edition": "The Sims 2 DS: Expanded Edition",
   "version": "2.0.0",
   "patchFile": "./patches/expanded-edition.bps",
-  "patchBytes": 2474489,
-  "patchSha1": "a417e89522337d7d9b459a65a4e9c4894e241daa",
+  "patchBytes": 2473871,
+  "patchSha1": "6155b22e5d4ff6e43b41eb2f0582798f7ddd3941",
   "baseRom": {
     "gameCode": "ASJP",
     "region": "Europe (En,Fr,De,Es,It)",
@@ -18,8 +18,7 @@
     "newMessages": 25,
     "newStrings": 125,
     "arcadeGames": 3,
-    "furnitureEdits": 44,
-    "freeHousingDecorSlots": 14
+    "furnitureEdits": 2
   },
   "packs": [
     {

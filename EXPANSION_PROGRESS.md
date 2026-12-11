@@ -152,7 +152,7 @@ npm run dev
 
 ## 7. Próximas Acciones Concretas (Fase 3)
 
-1. **Grid de decoración libre en viviendas propias**: trabajo iniciado — el compilador añade 3 slots ARM9 persistentes (`53..55`) sobre 9 slots totales, amplía las entradas de mobiliario a 14 por vivienda y registra rejillas reutilizables para Villa Oasis, Apartamento Mirador y Búnker 42. Falta la prueba visual/emulador de colocación completa y el editor nativo pieza a pieza.
+1. **Grid de decoración libre en viviendas propias**: aplazado. La prueba de ampliar las tablas ARM9 a 9 slots y 14 muebles por vivienda dejó la ROM sin imagen al arrancar; se retiró del parche publicado. La edición v2.0 anterior vuelve a arrancar y sus pruebas interactivas pasan. No reactivar hasta validar los límites reales del motor y probar un ROM frío en DeSmuME.
 2. **Inyección de texturas personalizadas de ropa/pelo en `rom.bin` + Overlay 3**: añadir nuevas prendas y sombreros originales al catálogo nativo de *Crear un Sim* y exponerlos también en `WardrobeDrawer.tsx`.
 3. **Remapeo de teclado personalizado y perfiles ultrapanorámicos** en `SettingsDrawer.tsx` + `emulator-frame.html`.
 4. **Parches BPS modulares por paquete**: permitir activar/desactivar paquetes individuales generando o componiendo el parche desde un servidor local de desarrollo.
