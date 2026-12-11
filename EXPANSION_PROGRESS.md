@@ -152,7 +152,7 @@ npm run dev
 
 ## 7. Próximas Acciones Concretas (Fase 3)
 
-1. **Grid de decoración libre en viviendas propias**: desensamblar `func_02073b48`, `func_02073f8c` y `func_02073fdc` junto a la tabla `0x0211F9D4` para extender el modo compra/colocación de muebles del hotel a *Villa Oasis* y *Apartamento Mirador*.
+1. **Grid de decoración libre en viviendas propias**: trabajo iniciado — el compilador añade 3 slots ARM9 persistentes (`53..55`) sobre 9 slots totales, amplía las entradas de mobiliario a 14 por vivienda y registra rejillas reutilizables para Villa Oasis, Apartamento Mirador y Búnker 42. Falta la prueba visual/emulador de colocación completa y el editor nativo pieza a pieza.
 2. **Inyección de texturas personalizadas de ropa/pelo en `rom.bin` + Overlay 3**: añadir nuevas prendas y sombreros originales al catálogo nativo de *Crear un Sim* y exponerlos también en `WardrobeDrawer.tsx`.
 3. **Remapeo de teclado personalizado y perfiles ultrapanorámicos** en `SettingsDrawer.tsx` + `emulator-frame.html`.
 4. **Parches BPS modulares por paquete**: permitir activar/desactivar paquetes individuales generando o componiendo el parche desde un servidor local de desarrollo.
